@@ -384,6 +384,14 @@ Rào cản có thể đến từ ứng dụng cũ, giao thức không tương th
 
 Tiêu chí lựa chọn nên bắt đầu từ rủi ro và nhu cầu thay vì số lượng tính năng. Một tổ chức cần đánh giá được cơ chế nào giải quyết đúng vấn đề, ai vận hành và dữ liệu nào chứng minh hệ thống làm việc như thiết kế.
 
+## 6.7 Định lượng lợi ích bằng phạm vi quyền và thời gian thu hồi
+
+Lợi ích về quyền tối thiểu có thể đánh giá bằng số tài nguyên thực sự tiếp cận được từ một danh tính thí điểm. Trước chuyển đổi, nhóm lập danh sách các dịch vụ mà danh tính đó kết nối được qua đường truy cập hiện có và đánh dấu dịch vụ cần cho nhiệm vụ. Sau chuyển đổi, nhóm lặp lại cùng các kiểm tra với danh tính tương đương. Kết quả cần tách ba trường hợp gồm quyền đúng nhu cầu, quyền thừa còn tồn tại và quyền hợp lệ bị chặn. Cách đọc này giúp nhận ra việc giảm số kết nối có đi kèm mất khả năng làm việc hay không. Khi chỉ kiểm tra đường mạng, kết luận giới hạn ở khả năng tạo kết nối. Quyền thao tác trên một bản ghi cần phép thử ở lớp ứng dụng.
+
+Bề mặt tiếp cận có thể theo dõi bằng số điểm vào trực tiếp còn tồn tại cho từng nguồn đã thỏa thuận. Ví dụ, nhóm kiểm kê một đường HTTPS qua gateway, một đường HTTP cũ tới host và một đường quản trị trong mạng riêng. Sau chuyển đổi, hai luồng hợp lệ cần được xác nhận từ đúng nguồn, còn đường HTTP cũ cần đối chiếu bằng cấu hình và kết quả kết nối. Giảm được một điểm vào trực tiếp là bằng chứng về thay đổi kiến trúc. Để đánh giá khả năng giới hạn lây lan trong một hệ thống lớn hơn, còn cần thử các đường giữa workload và các tài nguyên ngoài phạm vi quyền của danh tính [1, 17].
+
+Lợi ích khi thu hồi quyền xuất hiện khi thời gian từ lúc sự kiện phát sinh đến khi điểm thực thi chặn yêu cầu giảm. Có thể tách ba mốc gồm lúc hệ thống nguồn phát hiện thay đổi, lúc chính sách có hiệu lực và lúc client quan sát được kết quả. Chênh lệch lớn ở đoạn đầu dẫn đến việc xem lại quy trình cập nhật nhóm hoặc dữ liệu thiết bị. Chênh lệch ở đoạn sau dẫn đến việc xem tần suất làm mới policy, vòng đời session và độ trễ đường điều khiển. Với các mốc này, đội vận hành có thể xác định nơi cần cải thiện dựa trên dữ liệu quan sát.
+
 # Chương 7 Lộ trình áp dụng Zero Trust
 
 ## 7.1 Tiếp cận theo tài nguyên và rủi ro
@@ -479,6 +487,21 @@ Thay đổi policy nên đi từ bản đề xuất có lý do và phạm vi, qu
 Khi báo cáo thiết bị không còn tuân thủ, nhóm endpoint xác nhận độ mới và chất lượng của tín hiệu. Nhóm IAM hoặc nhóm an ninh áp dụng biện pháp đã định, ví dụ thu hồi quyền vượt qua PEP hoặc yêu cầu xác minh lại. Nhóm vận hành kiểm chứng cả lần kết nối mới và phiên hiện hữu, sau đó ghi thời điểm khôi phục nếu nguyên nhân được xử lý. Khi một nguồn tín hiệu gặp lỗi diện rộng, cần phân biệt tình trạng thiếu dữ liệu với kết quả thiết bị thực sự không tuân thủ. Chính sách xử lý nên xác định khoảng thời gian tín hiệu được chấp nhận và kênh khắc phục theo mức nhạy cảm của từng tài nguyên.
 
 Kiểm thử khả dụng nên bao gồm ngắt một connector trong cụm, kiểm tra đường dự phòng, thử khôi phục policy từ bản sao lưu và đối chiếu log sau phục hồi. Trên cổng quan trọng, theo dõi số kết nối lỗi và số lần chặn nhầm trong mỗi đợt chuyển đổi. Quyết định mở rộng dựa trên cả hành vi bảo mật lẫn khả năng hoàn thành nghiệp vụ, vì một kiểm soát hiệu quả trên luồng mẫu có thể cần điều chỉnh khi quy mô hoặc phụ thuộc thay đổi.
+
+## 7.11 Tình huống chuyển đổi cổng hồ sơ nội bộ
+
+Giả sử cổng hồ sơ hiện phục vụ ba nhóm. Nhân viên chỉ sử dụng trình duyệt để xem và cập nhật hồ sơ theo phòng ban. Nhân sự hỗ trợ dùng giao diện quản trị để xử lý sự cố. Một tiến trình đồng bộ gọi API định kỳ bằng danh tính dịch vụ. Với cấu hình cũ, cả ba luồng có thể cùng đi vào một địa chỉ nội bộ. Thiết kế đích đưa luồng trình duyệt qua gateway ZTNA, dành đường quản trị riêng có phê duyệt và thời hạn, đồng thời giới hạn tiến trình đồng bộ đến API cần thiết. Quyền dữ liệu được kiểm tra tại ứng dụng theo phòng ban và thao tác.
+
+Trong đợt đầu, chọn nhóm thí điểm có người dùng ở các điều kiện mạng thường gặp, bao gồm người làm việc tại văn phòng và từ xa. Chạy thử đăng nhập, mở danh sách hồ sơ, xem hồ sơ thuộc nhóm và thử một thao tác ngoài phạm vi quyền. Đồng thời, xác nhận luồng API định kỳ vẫn chạy bằng danh tính dịch vụ. Nếu kết nối gateway thành công nhưng người dùng thấy hồ sơ của phòng ban khác, cần xử lý ở lớp phân quyền nghiệp vụ. Nếu tất cả nhóm báo không truy cập được sau đổi DNS, xem lại kết nối và chứng chỉ trước khi sửa chính sách cấp quyền.
+
+Ở đợt chuyển chính, trước hết lưu phiên bản cấu hình cũ và xác định ai có thể quay lui. Sau đó chuyển nhóm đã kiểm tra sang đường mới, quan sát lỗi theo từng luồng và chỉ đóng đường trực tiếp sau khi xác nhận phụ thuộc còn hoạt động. Một phép kiểm tra sau chuyển đổi gồm mở cổng từ danh tính hợp lệ, thử từ danh tính ngoài nhóm, thử kết nối trực tiếp từ mạng người dùng và xác nhận kết nối quản trị vẫn đi đúng đường đã duyệt. Khi xảy ra lỗi nghiêm trọng, phục hồi phần thay đổi cần thiết cho luồng bị ảnh hưởng, ghi thời hạn ngoại lệ và theo dõi log trong thời gian đó.
+
+| Sự cố trong đợt chuyển | Bằng chứng phân biệt | Hành động vận hành |
+|---|---|---|
+| Người dùng đến sai địa chỉ | Bản ghi phân giải và đường kết nối khác cấu hình đích | Sửa phân giải hoặc điều hướng. Kiểm tra lại từ đúng nhóm trước khi mở rộng. |
+| Người dùng đúng nhóm bị từ chối | Có sự kiện đến PEP nhưng thuộc tính nhóm hoặc thiết bị thiếu | Đối chiếu IdP và nguồn thiết bị. Xác định sai lệch rồi áp dụng lại chính sách. |
+| Gateway cho phép nhưng ứng dụng báo lỗi | Có quyết định cho phép, song lỗi tại backend hoặc API | Rà log ứng dụng, chứng chỉ và kết nối connector. Thử lại luồng nghiệp vụ. |
+| Đồng bộ định kỳ gián đoạn | Identity dịch vụ không tạo được phiên, hoặc API trả lỗi riêng | Xác minh đúng danh tính và endpoint. Khôi phục phạm vi kết nối cần cho tác vụ. |
 
 # Chương 8 Minh họa kiểm soát truy cập bằng OpenZiti
 
@@ -579,6 +602,21 @@ bash lab/openziti/scripts/05-collect-evidence.sh
 
 Khi kết thúc, đối chiếu trạng thái client và log với từng phép thử trong Phụ lục A. Lưu riêng các ảnh thực nghiệm với thời điểm và điều kiện đi kèm. Các Hình 1–3 là sơ đồ thiết kế. Ảnh chụp chạy thật cần được thêm sau khi nhóm có bằng chứng và đã rà soát nội dung nhạy cảm.
 
+## 8.8 Luồng Alice, Bob và các điểm quan sát
+
+Đối với Alice, trạng thái mong đợi bắt đầu từ Desktop Edge đã enroll và kết nối Controller. Nếu chính sách chọn Alice cho service portal-zt, Desktop Edge có cấu hình intercept cho tên portal.ziti.internal trên TCP 80. Khi trình duyệt gửi yêu cầu đến tên này, Desktop Edge đưa yêu cầu vào đường OpenZiti. Edge Router được cấp Bind, áp dụng cấu hình portal-host và chuyển tới Nginx trong Docker bridge. Một mã HTTP thành công xác nhận chuỗi hoạt động cho yêu cầu đó. Advisor và trạng thái client bổ sung bằng chứng rằng chuỗi sử dụng đúng identity, service và đường đã thiết kế [14, 25, 26].
+
+Bob dùng cùng Windows client và Controller. Trạng thái enroll thành công hoặc kết nối Controller cung cấp bằng chứng về xác thực, còn quyền portal-zt phải đối chiếu bằng policy advisor và cấu hình thực tế. Khi chỉ bật Bob, ghi rõ trang không mở được theo cách nào và ở thời điểm nào. Nếu Desktop Edge không hiển thị service đã cấp cho Alice, công cụ HTTP có thể báo lỗi rất sớm ở bước phân giải tên. Khi kết nối thất bại nhưng tên đã được phân giải, kiểm tra ảnh hưởng của cache và trạng thái các identity đang bật. Lặp lại Alice trên cùng hạ tầng để xác nhận backend và đường overlay vẫn hoạt động.
+
+Sau revoke, câu hỏi thực nghiệm là Alice có thể thiết lập kết nối mới tới service hay không. Giữ identity Alice, cùng URL và đường mạng, tạo yêu cầu mới rồi đối chiếu với thời điểm xác nhận thay đổi policy. Nếu Alice còn truy cập được, kiểm tra yêu cầu có dùng lại kết nối cũ hoặc có policy khác cấp Dial không. Sau restore, xác nhận advisor và trạng thái client trước khi ghi kết quả. Chuỗi trước thay đổi, sau thu hồi và sau khôi phục có giá trị vì chỉ policy là biến dự kiến thay đổi.
+
+| Điểm quan sát | Dữ liệu cần ghi | Kết luận trong phạm vi dữ liệu |
+|---|---|---|
+| Desktop Edge | Identity đang bật, trạng thái Controller, thời điểm | Xác định danh tính và khả năng kết nối control plane. |
+| Advisor và policy | Service, quyền Dial thực nhận, quyền Bind, trạng thái thay đổi | Xác định ai được cấp đường dịch vụ và thành phần nào cung cấp service. |
+| Máy khách HTTP | URL, mã HTTP hoặc loại lỗi, lần thử mới | Xác định hành vi nhìn từ client và điểm cần đối chiếu thêm. |
+| Docker và Nginx | Kiểm tra HTTP nội bộ, PortBindings và log đã lọc | Xác định backend còn hoạt động, cấu hình publish và yêu cầu quan sát được. |
+
 # Chương 9 Phương pháp thực nghiệm và diễn giải kết quả
 
 ## 9.1 Giả thuyết và cách kiểm soát biến
@@ -612,6 +650,14 @@ Có thể đo độ trễ bằng cùng một máy Windows, lệnh HTTP, trang Ng
 
 Ma trận TC01–TC10 vẫn ghi NOT RUN [14]. Bằng chứng hiện có là cấu hình và mã hỗ trợ chạy lại. Các dấu hiệu trong Bảng 5 là dự đoán dùng để thiết kế phép thử. Có thể dùng ma trận ở Phụ lục A để đối chiếu bằng chứng khi lab được chạy. Cần giữ riêng trường hợp bị chặn bởi policy, trường hợp hạ tầng không sẵn sàng và trường hợp chưa thử.
 
+## 9.5 Ghi dữ liệu và xử lý kết quả không nhất quán
+
+Mỗi lần thử ghi cùng một tập trường gồm mã phép thử, phiên bản và image digest, thời gian có múi giờ, VM và client dùng trong thử nghiệm, identity đang bật, trạng thái policy, lệnh hoặc thao tác, mã phản hồi hoặc lỗi và liên kết đến bằng chứng. Khi đối chiếu log giữa Windows và VM, hai đồng hồ cần có mốc thời gian nhất quán hoặc phải ghi độ lệch ước lượng. Ghi kết quả theo lần thử trước khi tổng hợp để phân biệt lần thất bại do quá trình khởi động, do đường mạng hoặc do thay đổi policy.
+
+Một lần thử Bob bị từ chối và Alice thành công có thể hỗ trợ giả thuyết H1. Nếu cả hai thất bại, dữ liệu chỉ cho biết kết nối chưa hoạt động trong điều kiện đó. Khi lặp lại, giữ các điều kiện chính và ghi rõ những gì đã sửa. Nếu sau revoke kết quả xen kẽ giữa thành công và thất bại, ghi toàn bộ chuỗi yêu cầu, kiểm tra yêu cầu cũ và mới, kiểm tra hiện diện của chính sách khác rồi mới diễn giải. Nếu TCP/80 của VM mở do một dịch vụ ngoài lab, đối chiếu phản hồi hoặc cấu hình để xác định chủ thể đang phục vụ tại cổng đó.
+
+Khi đã có dữ liệu, trình bày mỗi giả thuyết cùng các phép thử điều kiện tiên quyết, kết quả quan sát được và cách diễn giải. Giữ các lần thử thất bại trong nhật ký để người đọc hiểu những điều kiện nào làm thay đổi kết quả. Phụ lục A tóm tắt phạm vi bằng chứng, còn log chia sẻ cần lược bỏ thông tin xác thực và chỉ trích phần liên quan.
+
 # Chương 10 Thảo luận và giới hạn nghiên cứu
 
 ## 10.1 Giá trị của cách tiếp cận Zero Trust
@@ -637,6 +683,16 @@ Minh họa dùng một VM và một Windows client nên phạm vi hẹp. Chưa t
 Một tổ chức cần biết tài nguyên nào quan trọng, ai sở hữu quyền, dữ liệu nào hỗ trợ quyết định và cách vận hành khi hệ thống gặp lỗi. Kết nối mới phải được đánh giá cùng các đường cũ để tránh giữ một lối đi không kiểm soát. Chính sách phải được review theo thay đổi nhân sự, ứng dụng và mức rủi ro.
 
 Do đó khả năng áp dụng không chỉ phụ thuộc tính năng nền tảng. Nó còn phụ thuộc chất lượng thông tin, phân công trách nhiệm, hỗ trợ người dùng và năng lực khôi phục sự cố. Đây là các yếu tố nên đo trong một nghiên cứu triển khai tiếp theo.
+
+## 10.5 Chuyển kết quả của lab thành câu hỏi triển khai
+
+Nếu kết quả Alice/Bob đúng như dự kiến, thiết kế lab cho thấy hai danh tính hợp lệ trên cùng một máy có thể nhận hai kết quả khác nhau khi yêu cầu cùng một dịch vụ. Để áp dụng kết luận này vào cổng hồ sơ, cần chuyển từ một service đại diện sang danh mục tài nguyên thực tế. Một danh tính được mở cổng hồ sơ có thể cần thêm API đính kèm trên một hostname khác, nhưng không cần giao diện quản trị. Khi đặt cả cổng và giao diện quản trị dưới cùng một chính sách kết nối, việc quan sát Alice thành công ở lab không giúp phát hiện quyền thừa đó. Kiểm thử trên nhiều service sẽ cho biết phạm vi cấp quyền có phân biệt được các luồng hay không.
+
+Phép thử TCP/80 trên Windows cũng đặt ra câu hỏi về phạm vi quan sát. Nó kiểm tra một nguồn, một địa chỉ và một cổng. Trong doanh nghiệp, hệ thống có thể có thêm địa chỉ nội bộ, một proxy dành cho vận hành, đường đi từ mạng của connector hoặc đường tích hợp API. Nhóm có thể lập ma trận nguồn và đích được phép rồi thực hiện đối chứng ở mỗi vùng liên quan. Nếu một luồng tích hợp hợp lệ buộc phải tiếp cận backend theo đường riêng, ghi chủ sở hữu và kiểm soát của luồng đó. Kết quả về giảm bề mặt tiếp cận cần nêu rõ những đường đã kiểm tra và các đường còn được giữ cho nghiệp vụ.
+
+Một thay đổi policy có thể ảnh hưởng người dùng đồng thời ở nhiều phiên. Lab mới dự kiến kiểm tra yêu cầu mới của Alice sau khi quyền Dial thay đổi. Trong doanh nghiệp, quyết định ứng cứu còn phụ thuộc vào phiên tải tệp, kết nối API dài và thời điểm điểm thực thi nhận trạng thái đã cập nhật. Thử nghiệm tiếp theo có thể giữ một kết nối đang mở, chạy riêng loạt yêu cầu tạo kết nối mới, rồi ghi trạng thái của hai luồng trên cùng dòng thời gian. Khi thêm tín hiệu thiết bị, vẫn dùng thiết kế đối chứng này và chỉ thay điều kiện posture. Nhờ vậy có thể phân biệt chặn vì đổi nhóm quyền với chặn vì dữ liệu thiết bị.
+
+Để mở rộng phần quan sát, bản ghi của điểm thực thi cần ghép được với log ứng dụng bằng dấu thời gian và một mã yêu cầu phù hợp. Khi PEP từ chối, việc không thấy mã yêu cầu trong log ứng dụng là một dấu hiệu hỗ trợ nếu hệ thống log đang thu đủ dữ liệu. Khi PEP cho phép nhưng ứng dụng trả lỗi, mã yêu cầu giúp xác định lỗi tại lớp nghiệp vụ hoặc phụ thuộc backend. Thiết kế thu thập cần loại bỏ token và giá trị nhạy cảm, đồng thời giữ đủ ngữ cảnh để một người khác có thể lặp lại phép thử. Trong một chương trình Zero Trust, so sánh các mốc này qua nhiều đợt giúp phát hiện nơi thực thi khác với chính sách đã duyệt [1, 2, 17].
 
 # Chương 11 Kết luận và hướng phát triển
 
