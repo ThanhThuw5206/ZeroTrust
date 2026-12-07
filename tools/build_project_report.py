@@ -7,6 +7,7 @@ from math import atan2, cos, sin
 import re
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
@@ -107,7 +108,7 @@ def add_table(doc, rows):
     borders=OxmlElement('w:tblBorders')
     for side in ('top','bottom','left','right','insideH','insideV'):
         el=OxmlElement('w:'+side)
-        for key,value in [('val','single'),('sz','5'),('color','D9D9D9')]:el.set(qn('w:'+key),value)
+        for key,value in [('val','single'),('sz','4'),('color','D1D5DB')]:el.set(qn('w:'+key),value)
         borders.append(el)
     props.append(borders)
     margins=OxmlElement('w:tblCellMar')
@@ -120,12 +121,81 @@ def add_table(doc, rows):
         rp.append(OxmlElement('w:cantSplit'))
         if ri==0:rp.append(OxmlElement('w:tblHeader'))
         for ci,val in enumerate(values):
-            cell=row.cells[ci];cell.width=Cm(widths[ci]);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            p=cell.paragraphs[0];p.paragraph_format.space_after=Pt(2);p.paragraph_format.space_before=Pt(2);p.paragraph_format.line_spacing=1.05
+            cell=row.cells[ci];cell.width=Cm(widths[ci]);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
+            p=cell.paragraphs[0]
+            p.style='Report Table Text'
             if ri == 0:
                 p.paragraph_format.keep_with_next = True
-            r=p.add_run(val);r.font.size=Pt(10.5);r.bold=ri==0
-            sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E4EBF2' if ri==0 else 'F7F8FA' if ri%2==0 else 'FFFFFF');cell._tc.get_or_add_tcPr().append(sh)
+            r=p.add_run(val);r.bold=ri==0
+            if ri==0:
+                sh=OxmlElement('w:shd')
+                sh.set(qn('w:fill'),'E8EBEF')
+                cell._tc.get_or_add_tcPr().append(sh)
+
+
+def configure_styles(d):
+    presets = [
+        ('Normal', 12), ('Title', 19), ('Heading 1', 16), ('Heading 2', 13),
+        ('List Bullet', 12), ('TOC Heading', 15), ('TOC 1', 11), ('Report Front Heading', 15),
+        ('Caption', 11), ('Report Table Caption', 11), ('Report Table Text', 10.5),
+        ('Report Reference', 11), ('Report Code', 10), ('Report Front Text', 12),
+        ('Footer', 11),
+    ]
+    for name, size in presets:
+        style=d.styles[name] if name in d.styles else d.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        style.font.name='Consolas' if name=='Report Code' else 'Times New Roman'
+        style.font.size=Pt(size);style.font.color.rgb=RGBColor(0,0,0)
+        style._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Times New Roman')
+        for attr in ('asciiTheme','eastAsiaTheme','hAnsiTheme','cstheme'):
+            style._element.get_or_add_rPr().rFonts.attrib.pop(qn('w:'+attr),None)
+        for border in style.element.xpath('./w:pPr/w:pBdr'):
+            border.getparent().remove(border)
+        fmt=style.paragraph_format
+        fmt.line_spacing=1.1
+        fmt.first_line_indent=Cm(0)
+        fmt.widow_control=True
+        fmt.space_before=Pt(0)
+        fmt.space_after=Pt(5)
+
+    normal=d.styles['Normal'].paragraph_format
+    normal.first_line_indent=Cm(.5)
+    normal.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
+    for name in ('Title', 'Heading 1', 'Heading 2', 'TOC Heading', 'Report Front Heading'):
+        style=d.styles[name]
+        style.font.bold=True
+        style.font.italic=False
+        style.paragraph_format.keep_with_next=True
+        style.paragraph_format.keep_together=True
+        style.paragraph_format.space_before=Pt(8)
+    d.styles['Title'].paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    d.styles['Title'].paragraph_format.space_after=Pt(12)
+    toc=d.styles['TOC 1'].paragraph_format
+    toc.line_spacing=1.0
+    toc.space_after=Pt(3)
+    for name in ('Caption', 'Report Table Caption'):
+        style=d.styles[name]
+        style.font.italic=True
+        style.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
+        style.paragraph_format.keep_together=True
+        style.paragraph_format.space_before=Pt(4)
+        style.paragraph_format.space_after=Pt(4)
+    d.styles['Report Table Caption'].paragraph_format.keep_with_next=True
+    table_text=d.styles['Report Table Text'].paragraph_format
+    table_text.alignment=WD_ALIGN_PARAGRAPH.LEFT
+    table_text.line_spacing=1.0
+    table_text.space_before=Pt(1)
+    table_text.space_after=Pt(1)
+    reference=d.styles['Report Reference'].paragraph_format
+    reference.left_indent=Cm(.8)
+    reference.first_line_indent=Cm(-.8)
+    reference.space_after=Pt(3)
+    reference.line_spacing=1.0
+    reference.keep_together=True
+    code=d.styles['Report Code'].paragraph_format
+    code.left_indent=Cm(.5)
+    code.keep_together=True
+    code.line_spacing=1.0
+    d.styles['Report Front Text'].paragraph_format.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
 
 
 def build():
@@ -135,40 +205,19 @@ def build():
     sec.page_width=Cm(21);sec.page_height=Cm(29.7)
     sec.top_margin=Cm(2.2);sec.bottom_margin=Cm(2.0);sec.left_margin=Cm(2.5);sec.right_margin=Cm(2.2)
     sec.header_distance=Cm(.8);sec.footer_distance=Cm(.9)
-    for name,size in [('Normal',12),('Title',19),('Heading 1',15),('Heading 2',12)]:
-        style=d.styles[name];style.font.name='Times New Roman';style.font.size=Pt(size);style.font.color.rgb=RGBColor(0,0,0)
-        style._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Times New Roman')
-        for attr in ('asciiTheme','eastAsiaTheme','hAnsiTheme','cstheme'):
-            style._element.get_or_add_rPr().rFonts.attrib.pop(qn('w:'+attr),None)
-        for border in style.element.xpath('./w:pPr/w:pBdr'):
-            border.getparent().remove(border)
-        style.paragraph_format.line_spacing=1.1
-        if name.startswith('Heading'):
-            style.font.bold=True;style.paragraph_format.keep_with_next=True
-            style.paragraph_format.space_before=Pt(10);style.paragraph_format.space_after=Pt(5)
-    normal=d.styles['Normal'];normal.paragraph_format.space_after=Pt(5)
-    normal.paragraph_format.widow_control=True
-    bullets=d.styles['List Bullet']
-    bullets.font.name='Times New Roman'
-    bullets.font.size=Pt(12)
-    bullets.paragraph_format.space_after=Pt(3)
+    configure_styles(d)
     f=sec.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER
     field(f,'PAGE')
     lines=SOURCE.read_text(encoding='utf-8-sig').splitlines()
     title=lines[0][2:]
-    p=d.add_paragraph(title,style='Title');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.keep_with_next=True
-    p.paragraph_format.space_after=Pt(12)
+    d.add_paragraph(title,style='Title')
     i=1
     in_toc=False
     while i<len(lines):
         line=lines[i].strip()
         if not line:i+=1;continue
         if line == '<!-- chapter-toc -->':
-            heading=d.add_paragraph('Mục lục')
-            heading.runs[0].bold=True
-            heading.runs[0].font.size=Pt(15)
-            heading.paragraph_format.keep_with_next=True
+            d.add_paragraph('Mục lục', style='TOC Heading')
             field(d.add_paragraph(),'TOC \\o "1-1" \\h \\z')
             in_toc=True
             i+=1
@@ -193,43 +242,40 @@ def build():
             while i<len(lines) and not lines[i].startswith('```'):
                 content.append(lines[i])
                 i+=1
-            p=d.add_paragraph('\n'.join(content))
-            p.paragraph_format.keep_together=True
-            p.paragraph_format.space_before=Pt(4)
-            for r in p.runs:
-                r.font.name='Consolas'
-                r.font.size=Pt(10)
+            d.add_paragraph('\n'.join(content), style='Report Code')
         elif line.startswith('!['):
             description, path = line[2:-1].split('](', 1)
-            p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True
+            p=d.add_paragraph()
+            p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.first_line_indent=Cm(0)
+            p.paragraph_format.keep_with_next=True
             run=p.add_run();run.add_picture(str(SOURCE.parent/path),width=Cm(16.0))
             for el in run._r.xpath('.//wp:docPr'):el.set('descr',description)
-        elif line.startswith('# '):
-            heading=d.add_heading(line[2:],level=1)
-            if line.startswith('# Chương 1 '):
-                heading.paragraph_format.page_break_before=True
         elif line in ('## Tóm tắt', '## Cấu trúc báo cáo'):
-            d.add_heading(line[3:],level=1)
+            d.add_paragraph(line[3:], style='Report Front Heading')
         elif line.startswith('## '):
-            d.add_heading(line[3:],level=2)
+            heading=d.add_heading(line[3:],level=1)
+            if line.startswith('## Chương 1. '):
+                heading.paragraph_format.page_break_before=True
+        elif line.startswith('### '):
+            d.add_heading(line[4:],level=2)
         elif line.startswith('- '):
             d.add_paragraph(line[2:].replace('**', ''),style='List Bullet')
         else:
             reference = re.fullmatch(r'(\[\d+\] .+?) (https://\S+)', line)
-            p=d.add_paragraph(reference[1] + ' ' if reference else line.replace('**', ''))
-            p.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
-            if re.match(r'^Bảng \d+\.', line):
-                p.paragraph_format.keep_with_next=True
-            if re.match(r'^(Hình|Bảng) \d+\.', line):
-                p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                p.paragraph_format.keep_together=True
-                for r in p.runs:r.italic=True;r.font.size=Pt(10.5)
             if reference:
+                p=d.add_paragraph(reference[1] + ' ', style='Report Reference')
                 add_source_link(p, 'Nguồn trực tuyến', reference[2])
-                p.alignment=WD_ALIGN_PARAGRAPH.LEFT
-                for r in p.runs:r.font.size=Pt(10)
-                p.paragraph_format.line_spacing=1.0
-                p.paragraph_format.space_after=Pt(3)
+            elif re.match(r'^Bảng (?:[AB]\.)?\d+\.', line):
+                d.add_paragraph(line, style='Report Table Caption')
+            elif re.match(r'^Hình \d+\.', line):
+                d.add_paragraph(line, style='Caption')
+            elif line.startswith('**Từ khóa.**'):
+                p=d.add_paragraph(style='Report Front Text')
+                p.add_run('Từ khóa.').bold=True
+                p.add_run(line.removeprefix('**Từ khóa.**'))
+            else:
+                d.add_paragraph(line.replace('**', ''))
         i+=1
     d.core_properties.title=title
     d.core_properties.subject='Kiến trúc Zero Trust và nghiên cứu tình huống OpenZiti'

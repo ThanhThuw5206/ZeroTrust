@@ -601,7 +601,7 @@
       "note": "Các hướng phát triển là đề xuất, chưa thuộc nội dung đã triển khai."
     },
     {
-      "section": "Phụ lục A Phạm vi kiểm chứng của phần minh họa",
+      "section": "Phụ lục A. Phạm vi kiểm chứng của phần minh họa",
       "sources": [
         "repo-matrix"
       ],
@@ -609,7 +609,7 @@
       "note": "Bảng phụ lục rút gọn từ ma trận; toàn bộ trạng thái vẫn chưa thực hiện."
     },
     {
-      "section": "Phụ lục B Danh mục thuật ngữ",
+      "section": "Phụ lục B. Danh mục thuật ngữ",
       "sources": [
         "1",
         "3",
