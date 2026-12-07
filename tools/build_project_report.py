@@ -148,6 +148,10 @@ def build():
             style.paragraph_format.space_before=Pt(10);style.paragraph_format.space_after=Pt(5)
     normal=d.styles['Normal'];normal.paragraph_format.space_after=Pt(5)
     normal.paragraph_format.widow_control=True
+    bullets=d.styles['List Bullet']
+    bullets.font.name='Times New Roman'
+    bullets.font.size=Pt(12)
+    bullets.paragraph_format.space_after=Pt(3)
     f=sec.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER
     field(f,'PAGE')
     lines=SOURCE.read_text(encoding='utf-8-sig').splitlines()
@@ -156,9 +160,26 @@ def build():
     p.paragraph_format.keep_with_next=True
     p.paragraph_format.space_after=Pt(12)
     i=1
+    in_toc=False
     while i<len(lines):
         line=lines[i].strip()
         if not line:i+=1;continue
+        if line == '<!-- chapter-toc -->':
+            heading=d.add_paragraph('Mục lục')
+            heading.runs[0].bold=True
+            heading.runs[0].font.size=Pt(15)
+            heading.paragraph_format.keep_with_next=True
+            field(d.add_paragraph(),'TOC \\o "1-1" \\h \\z')
+            in_toc=True
+            i+=1
+            continue
+        if line == '<!-- /chapter-toc -->':
+            in_toc=False
+            i+=1
+            continue
+        if in_toc or line == '## Mục lục':
+            i+=1
+            continue
         if line.startswith('|'):
             rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
@@ -166,22 +187,40 @@ def build():
                 if not all(re.fullmatch(r':?-+:?',c.replace(' ','')) for c in cells):rows.append(cells)
                 i+=1
             add_table(d,rows);continue
-        if line.startswith('!['):
+        if line.startswith('```'):
+            i+=1
+            content=[]
+            while i<len(lines) and not lines[i].startswith('```'):
+                content.append(lines[i])
+                i+=1
+            p=d.add_paragraph('\n'.join(content))
+            p.paragraph_format.keep_together=True
+            p.paragraph_format.space_before=Pt(4)
+            for r in p.runs:
+                r.font.name='Consolas'
+                r.font.size=Pt(10)
+        elif line.startswith('!['):
             description, path = line[2:-1].split('](', 1)
             p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True
             run=p.add_run();run.add_picture(str(SOURCE.parent/path),width=Cm(16.0))
             for el in run._r.xpath('.//wp:docPr'):el.set('descr',description)
-        elif line.startswith('## '):
+        elif line.startswith('# '):
+            heading=d.add_heading(line[2:],level=1)
+            if line.startswith('# Chương 1 '):
+                heading.paragraph_format.page_break_before=True
+        elif line in ('## Tóm tắt', '## Cấu trúc báo cáo'):
             d.add_heading(line[3:],level=1)
-        elif line.startswith('### '):
-            d.add_heading(line[4:],level=2)
+        elif line.startswith('## '):
+            d.add_heading(line[3:],level=2)
+        elif line.startswith('- '):
+            d.add_paragraph(line[2:].replace('**', ''),style='List Bullet')
         else:
             reference = re.fullmatch(r'(\[\d+\] .+?) (https://\S+)', line)
             p=d.add_paragraph(reference[1] + ' ' if reference else line.replace('**', ''))
             p.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
-            if line.startswith('Bảng '):
+            if re.match(r'^Bảng \d+\.', line):
                 p.paragraph_format.keep_with_next=True
-            if line.startswith(('Hình ', 'Bảng ')):
+            if re.match(r'^(Hình|Bảng) \d+\.', line):
                 p.alignment=WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.keep_together=True
                 for r in p.runs:r.italic=True;r.font.size=Pt(10.5)
