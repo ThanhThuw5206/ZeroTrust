@@ -1,0 +1,679 @@
+{
+  "review_date": "2026-11-28",
+  "author": "Rà soát nguồn",
+  "sources": {
+    "1": {
+      "title": "Rose, S., Borchert, O., Mitchell, S., và Connelly, S. NIST SP 800-207 Zero Trust Architecture. NIST, 2020",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf"
+    },
+    "2": {
+      "title": "CISA. Zero Trust Maturity Model Version 2.0. 2023",
+      "url": "https://www.cisa.gov/sites/default/files/2023-04/zero_trust_maturity_model_v2_508.pdf"
+    },
+    "3": {
+      "title": "OpenZiti. Ziti identities",
+      "url": "https://netfoundry.io/docs/openziti/learn/core-concepts/identities/overview/"
+    },
+    "4": {
+      "title": "OpenZiti. Ziti services",
+      "url": "https://netfoundry.io/docs/openziti/learn/core-concepts/services/overview/"
+    },
+    "5": {
+      "title": "OpenZiti. OpenZiti security",
+      "url": "https://netfoundry.io/docs/openziti/learn/core-concepts/security/overview/"
+    },
+    "6": {
+      "title": "OpenZiti. Policies",
+      "url": "https://netfoundry.io/docs/openziti/learn/core-concepts/security/authorization/policies/overview/"
+    },
+    "7": {
+      "title": "Microsoft Learn. Learn about Microsoft Entra Private Access",
+      "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access"
+    },
+    "8": {
+      "title": "Zscaler. Zscaler Private Access Data Sheet. 2025",
+      "url": "https://www.zscaler.com/resources/data-sheets/zscaler-private-access.pdf"
+    },
+    "9": {
+      "title": "Cloudflare. Secure private apps",
+      "url": "https://developers.cloudflare.com/cloudflare-one/setup/secure-private-apps/"
+    },
+    "10": {
+      "title": "Palo Alto Networks. Onboarding Workflow for Prisma Access ZTNA Connector",
+      "url": "https://docs.paloaltonetworks.com/prisma-access/activation-and-onboarding/onboard-prisma-access/onboarding-workflow-for-ztna-connector"
+    },
+    "11": {
+      "title": "Cisco. Cisco Secure Access Data Sheet",
+      "url": "https://www.cisco.com/c/en/us/products/collateral/security/secure-access/secure-access-ds.html"
+    },
+    "12": {
+      "title": "Fortinet. FortiSASE Architecture Guide Version 23.3.16. 2023",
+      "url": "https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/963dbfc4-36da-11ee-8e6d-fa163e15d75b/FortiSASE-23.3.16-Architecture_Guide.pdf"
+    },
+    "13": {
+      "title": "Docker. Docker Engine installation overview",
+      "url": "https://docs.docker.com/engine/install/"
+    },
+    "14": {
+      "title": "Tài liệu và mã nguồn dự án ZeroTrust, commit 48b1c686bc86d85aa014983c17480fe2a3554f17. README.md, docs/DEPLOYMENT_RUNBOOK.md, evidence/TEST_MATRIX.md và lab/",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/tree/48b1c686bc86d85aa014983c17480fe2a3554f17"
+    },
+    "15": {
+      "title": "Microsoft Learn. Zero Trust as a security foundation",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview"
+    },
+    "16": {
+      "title": "NIST SP 800-207A. A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Cloud Environments. 2023",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/a/final"
+    },
+    "17": {
+      "title": "NIST SP 1800-35. Implementing a Zero Trust Architecture. 2025",
+      "url": "https://csrc.nist.gov/pubs/sp/1800/35/final"
+    },
+    "18": {
+      "title": "NIST SP 800-63B-4. Digital Identity Guidelines Authentication and Authenticator Management. 2025",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    "19": {
+      "title": "NIST SP 800-162. Guide to Attribute Based Access Control Definition and Considerations. 2014, cập nhật 2019",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-162.pdf"
+    },
+    "20": {
+      "title": "OpenZiti. Public key infrastructure PKI",
+      "url": "https://netfoundry.io/docs/openziti/learn/core-concepts/pki/"
+    },
+    "21": {
+      "title": "NIST SP 800-53 Rev. 5. Security and Privacy Controls for Information Systems and Organizations. 2020, cập nhật 2020",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+    },
+    "22": {
+      "title": "Docker. Port publishing and mapping",
+      "url": "https://docs.docker.com/engine/network/port-publishing/"
+    },
+    "23": {
+      "title": "Microsoft Learn. Align Microsoft services with the CISA Zero Trust Maturity Model. Nguồn đối chiếu bổ sung khi rà soát",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/cisa-zero-trust-maturity-model-intro"
+    },
+    "repo-config": {
+      "title": "Mã nguồn dự án lab/openziti/scripts/02-configure-demo.sh",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/openziti/scripts/02-configure-demo.sh"
+    },
+    "repo-toggle": {
+      "title": "Mã nguồn dự án lab/openziti/scripts/04-policy-toggle.sh",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/openziti/scripts/04-policy-toggle.sh"
+    },
+    "repo-matrix": {
+      "title": "Mã nguồn dự án evidence/TEST_MATRIX.md",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/evidence/TEST_MATRIX.md"
+    },
+    "repo-env": {
+      "title": "Mã nguồn dự án lab/openziti/lab.env.example",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/openziti/lab.env.example"
+    },
+    "repo-client": {
+      "title": "Mã nguồn dự án lab/client/Test-ZitiAccess.ps1",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/client/Test-ZitiAccess.ps1"
+    },
+    "repo-compose": {
+      "title": "Mã nguồn dự án lab/openziti/compose.yml",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/openziti/compose.yml"
+    }
+  },
+  "comments": [
+    {
+      "section": "1.1 Bối cảnh và lý do chọn đề tài",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 1 và 2",
+      "note": "Đoạn tổng hợp bối cảnh từ tài liệu kiến trúc; ví dụ và lý do chọn đề tài là phần diễn giải của nhóm."
+    },
+    {
+      "section": "1.5 Phương pháp và đóng góp",
+      "sources": [
+        "1",
+        "17"
+      ],
+      "locator": "Phạm vi nghiên cứu và cách sử dụng nguồn",
+      "note": "Mục tiêu, câu hỏi nghiên cứu và phương pháp là lựa chọn của nhóm; các nguồn là cơ sở lý thuyết, không chứng minh đã làm thực nghiệm."
+    },
+    {
+      "section": "2.1 Khái niệm và nguyên tắc",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 2 Zero Trust Basics và 2.1 Tenets of Zero Trust",
+      "note": "Định nghĩa ZTA dựa trên NIST. ZTNA được dùng theo phạm vi truy cập ứng dụng; không đồng nhất với toàn bộ ZTA."
+    },
+    {
+      "section": "2.2 Xác thực và phân quyền",
+      "sources": [
+        "5"
+      ],
+      "locator": "Authentication and authorization high level flow",
+      "note": "Đối chiếu sự khác nhau giữa API session, service session và service policy. Tài liệu Latest không thay thế kiểm tra phiên bản chạy thực tế."
+    },
+    {
+      "section": "2.3 So sánh kiểm soát theo mạng và tài nguyên",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 2 và 3.1",
+      "note": "Bảng do nhóm tổng hợp theo hai cách thiết kế; không phải bảng chấm điểm mọi VPN và không phải benchmark."
+    },
+    {
+      "section": "2.4 Bề mặt tấn công và ranh giới bảo vệ",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 5 Threats Associated with Zero Trust Architecture",
+      "note": "Diễn giải giới hạn bảo vệ; không suy ra hệ thống không thể bị xâm nhập."
+    },
+    {
+      "section": "2.5 Quan hệ với các biện pháp khác",
+      "sources": [
+        "2",
+        "23"
+      ],
+      "locator": "Cấu trúc năm trụ cột và ba năng lực xuyên suốt của ZTMM v2",
+      "note": "PDF CISA là nguồn gốc; lần rà soát này máy chủ trả HTTP 403 khi tải trực tiếp. Đã đối chiếu thông tin cấu trúc bằng nội dung được lập chỉ mục của CISA và trang Microsoft Learn bổ sung; không tuyên bố đã đọc lại toàn bộ PDF trong lần này."
+    },
+    {
+      "section": "2.6 Ba nguyên tắc trong thiết kế bảo mật",
+      "sources": [
+        "15"
+      ],
+      "locator": "Zero Trust principles",
+      "note": "Ba nguyên tắc ở đây theo hướng dẫn Microsoft, không phải danh sách nguyên tắc mang cùng tên trong NIST. Tên assume compromise trên trang hiện tại trước đây dùng assume breach."
+    },
+    {
+      "section": "2.7 Trust và vòng đời quyết định truy cập",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 2.1 và 3.3 Trust Algorithm",
+      "note": "Phần trước, trong và sau phiên là cách nhóm tổ chức phân tích, không khẳng định mọi giải pháp tái xác thực trên từng gói tin."
+    },
+    {
+      "section": "2.8 Những cách hiểu cần tránh",
+      "sources": [
+        "15"
+      ],
+      "locator": "Challenging traditional assumptions và Key shifts",
+      "note": "Diễn giải của nhóm về giới hạn của một sản phẩm hoặc một lần đăng nhập."
+    },
+    {
+      "section": "3.1 Các thành phần quyết định và thực thi",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 3 Logical Components và Figure 2",
+      "note": "PE ra quyết định, PA điều phối và PEP thực thi. Sơ đồ trong báo cáo không phải hình sao chép nguyên bản từ NIST."
+    },
+    {
+      "section": "Hình 1",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 3, Figure 2 Core Zero Trust Logical Components",
+      "note": "Hình do nhóm tự vẽ để diễn giải; chỉ thể hiện các chức năng và đường kết nối chính. Không phải sơ đồ chứng nhận hoặc hình nguyên bản của NIST.",
+      "anchor": "Hình 1 Mô hình chức năng quyết định và thực thi truy cập do nhóm diễn giải"
+    },
+    {
+      "section": "3.2 Từ nguyên tắc tới thiết kế",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 2.1 Tenets of Zero Trust",
+      "note": "Đoạn tóm tắt các nguyên tắc; tình huống ứng dụng nhân sự phía sau là ví dụ tự xây dựng."
+    },
+    {
+      "section": "3.3 Tài sản và mô hình đe dọa",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 5.1 đến 5.5",
+      "note": "Bảng đe dọa là tổng hợp của nhóm theo phạm vi báo cáo, không phải danh sách đầy đủ mọi tấn công."
+    },
+    {
+      "section": "3.4 Luồng xử lý yêu cầu",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 3 và 3.3",
+      "note": "Trình tự diễn giải của nhóm; hiệu lực thu hồi đối với phiên cũ phải kiểm tra theo sản phẩm và phiên bản."
+    },
+    {
+      "section": "3.5 Chính sách và ngữ cảnh của yêu cầu",
+      "sources": [
+        "19"
+      ],
+      "locator": "Executive Summary và phần khái niệm ABAC",
+      "note": "Bộ chủ thể, tài nguyên, hành động và môi trường có căn cứ từ ABAC; ví dụ nhà thầu là tình huống giả định của nhóm."
+    },
+    {
+      "section": "3.6 Nguồn tín hiệu và chất lượng thông tin",
+      "sources": [
+        "1",
+        "19"
+      ],
+      "locator": "NIST 800-207 mục 3.3 và 3.4; NIST 800-162 phần quản lý thuộc tính",
+      "note": "Danh mục tín hiệu và câu hỏi chất lượng là cách nhóm tổng hợp, không phải yêu cầu thu thập mọi trường dữ liệu."
+    },
+    {
+      "section": "3.7 Lựa chọn điểm thực thi",
+      "sources": [
+        "1",
+        "16"
+      ],
+      "locator": "NIST 800-207 mục 3.2; NIST 800-207A Abstract",
+      "note": "Đối chiếu mô hình agent/gateway, portal và danh tính dịch vụ. Không suy rộng quyền người dùng sang mọi workload."
+    },
+    {
+      "section": "3.8 Khả dụng của kiến trúc bảo mật",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 5.1 và 5.2",
+      "note": "Nhận định về rủi ro control plane và gián đoạn; không xác nhận lab có HA."
+    },
+    {
+      "section": "4.1 Quản lý danh tính và vòng đời tài khoản",
+      "sources": [
+        "21"
+      ],
+      "locator": "AC-2 Account Management và IA-5 Authenticator Management",
+      "note": "Nguồn bổ sung khi rà soát cho tạo, sửa, hết hạn và thu hồi tài khoản. Đề xuất vận hành trong báo cáo chưa được thực thi tại doanh nghiệp."
+    },
+    {
+      "section": "4.2 Xác thực nhiều yếu tố và truy cập có điều kiện",
+      "sources": [
+        "18"
+      ],
+      "locator": "Mục 2.2 AAL2 và 3 Authenticator Requirements",
+      "note": "Đã làm rõ MFA phải sử dụng các loại yếu tố khác nhau. Ví dụ truy cập có điều kiện là đề xuất; lab chưa cấu hình MFA."
+    },
+    {
+      "section": "4.3 Quản lý quyền theo vai trò và thuộc tính",
+      "sources": [
+        "19"
+      ],
+      "locator": "Executive Summary và phần RBAC và ABAC",
+      "note": "Đã chuẩn hóa định nghĩa RBAC và ABAC. Các ví dụ trong bảng do nhóm xây dựng, không phải phân quyền thực của một tổ chức."
+    },
+    {
+      "section": "4.4 Trạng thái thiết bị và kiểm soát endpoint",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 2.1 và 3.3, thông tin trạng thái tài sản",
+      "note": "Các điều kiện thiết bị chỉ là ví dụ lựa chọn theo rủi ro; chưa triển khai posture trong lab."
+    },
+    {
+      "section": "4.5 Phân đoạn và truy cập ứng dụng",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 3.1 Approaches và 3.2 Deployed Variations",
+      "note": "Phần chọn giao thức và client là phân tích thiết kế; không coi phân đoạn mạng tự động tạo tin cậy cho thiết bị bên trong."
+    },
+    {
+      "section": "4.6 PKI và bảo vệ đường truyền",
+      "sources": [
+        "20",
+        "4"
+      ],
+      "locator": "OpenZiti PKI và Services phần Proxied applications",
+      "note": "Nguồn PKI bổ sung khi rà soát. Đoạn proxy tới ứng dụng cần bảo vệ riêng; TLS tới proxy không tự mã hóa đoạn cuối."
+    },
+    {
+      "section": "4.7 Quan sát và phản ứng với sự cố",
+      "sources": [
+        "21"
+      ],
+      "locator": "AU-3 Content of Audit Records, AU-8 Time Stamps, AU-9 Protection of Audit Information và IR-4 Incident Handling",
+      "note": "Nguồn bổ sung khi rà soát cho log và phản ứng. Các phản ứng tự động là phương án đề xuất, không phải năng lực đã bật."
+    },
+    {
+      "section": "4.8 Bảo vệ dữ liệu và phân quyền nghiệp vụ",
+      "sources": [
+        "21"
+      ],
+      "locator": "AC-3 Access Enforcement và AC-6 Least Privilege",
+      "note": "Ba lớp đánh giá là cách nhóm tổ chức lập luận. Quyền kết nối của OpenZiti không thay thế phân quyền dữ liệu bên trong ứng dụng."
+    },
+    {
+      "section": "5.1 Tiêu chí khảo sát",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 7.3.5 Identifying Candidate Solutions",
+      "note": "Tiêu chí so sánh do nhóm chọn. Nội dung hãng chứng minh thiết kế được công bố, không phải đánh giá độc lập về hiệu quả."
+    },
+    {
+      "section": "5.2 Microsoft",
+      "sources": [
+        "7"
+      ],
+      "locator": "Overview; Quick Access and Global Secure Access apps",
+      "note": "Nguồn hỗ trợ truy cập per-app, private network connector, gán user/group và Conditional Access. Phần phù hợp với tổ chức là nhận định của nhóm."
+    },
+    {
+      "section": "5.3 Zscaler",
+      "sources": [
+        "8"
+      ],
+      "locator": "Data Sheet, phần ZPA App Connector và ZPA Public Service Edge, trang PDF 10",
+      "note": "Đã thay link trợ giúp chỉ trả trang yêu cầu JavaScript bằng data sheet chính thức đọc được. Không dùng các tuyên bố quảng bá trong data sheet làm kết quả đo."
+    },
+    {
+      "section": "5.4 Cloudflare",
+      "sources": [
+        "9"
+      ],
+      "locator": "Secure private apps",
+      "note": "Nguồn hỗ trợ clientless browser access, tunnel và access policies. Phạm vi ví dụ web không đại diện mọi giao thức."
+    },
+    {
+      "section": "5.5 Palo Alto Networks",
+      "sources": [
+        "10"
+      ],
+      "locator": "Onboarding Workflow for Prisma Access ZTNA Connector",
+      "note": "Nguồn hỗ trợ vai trò connector nối tới private apps. Bố trí và tiêu chí đánh giá còn lại là phân tích của nhóm."
+    },
+    {
+      "section": "5.6 Cisco",
+      "sources": [
+        "11"
+      ],
+      "locator": "Bảng Cisco Secure Access capabilities, dòng ZTNA và Hybrid Private Access",
+      "note": "Data sheet cập nhật 17/11/2026 công bố lựa chọn cloud hoặc local enforcement; báo cáo không xác nhận bằng thử nghiệm Cisco."
+    },
+    {
+      "section": "5.7 Fortinet",
+      "sources": [
+        "12"
+      ],
+      "locator": "Architecture Guide 23.3.16, trang in 19 và 31, Secure private access using ZTNA",
+      "note": "Đã thay link Latest trả 403 bằng PDF chính thức có phiên bản. Chỉ mô tả kiến trúc trong bản 23.3.16, không xác nhận toàn bộ tính năng FortiSASE năm 2026."
+    },
+    {
+      "section": "5.8 Tổng hợp theo nhu cầu đồ án",
+      "sources": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "6"
+      ],
+      "locator": "Tổng hợp các nguồn của mục 5.2 đến 5.7 và OpenZiti Policies",
+      "note": "Bảng phân loại và cột điểm cần đánh giá do nhóm tổng hợp; không có xếp hạng hay benchmark."
+    },
+    {
+      "section": "6.1 Các tình huống áp dụng",
+      "sources": [
+        "1",
+        "16"
+      ],
+      "locator": "NIST 800-207 mục 4 Deployment Scenarios; NIST 800-207A Abstract",
+      "note": "Tình huống là phân tích áp dụng; không phải dữ liệu khảo sát tỷ lệ triển khai."
+    },
+    {
+      "section": "6.2 Khảo sát thị trường theo nhóm giải pháp",
+      "sources": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "locator": "Các kiến trúc sản phẩm ở chương 5",
+      "note": "Cách chia nhóm do nhóm đề xuất, có giao thoa. Không có nguồn doanh thu, CAGR hoặc thị phần; báo cáo không công bố các con số đó."
+    },
+    {
+      "section": "6.3 Lợi ích về kiểm soát quyền",
+      "sources": [
+        "15",
+        "21"
+      ],
+      "locator": "Use least privilege access; AC-2 và AC-6",
+      "note": "Lợi ích suy ra từ mô hình và quản lý quyền; chưa đo mức giảm sự cố."
+    },
+    {
+      "section": "6.4 Lợi ích về giới hạn ảnh hưởng",
+      "sources": [
+        "15",
+        "21"
+      ],
+      "locator": "Zero Trust outcomes; AC-6 và AU-9",
+      "note": "Nhận định về giới hạn phạm vi ảnh hưởng; không khẳng định loại bỏ hoàn toàn di chuyển ngang."
+    },
+    {
+      "section": "6.5 Chi phí và rào cản",
+      "sources": [
+        "19"
+      ],
+      "locator": "Mục 3.1.2 Business Case for Implementing ABAC Capabilities",
+      "note": "Tham khảo vấn đề quản lý thuộc tính và chuyển đổi; danh mục chi phí tổng thể là phân tích của nhóm, chưa có số liệu TCO."
+    },
+    {
+      "section": "6.6 Đánh đổi bảo mật và khả dụng",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 5 Threats Associated with ZTA",
+      "note": "Bảng đánh đổi được tổng hợp cho đồ án. Chưa kiểm thử sự cố hoặc định lượng tính sẵn sàng."
+    },
+    {
+      "section": "7.1 Tiếp cận theo tài nguyên và rủi ro",
+      "sources": [
+        "1",
+        "17"
+      ],
+      "locator": "NIST 800-207 mục 7.3.3; NIST SP 1800-35 Abstract",
+      "note": "Lộ trình đề xuất dựa trên phân tích rủi ro và tài nguyên. Không bê nguyên một mô hình mẫu để áp dụng mọi tổ chức."
+    },
+    {
+      "section": "7.2 Lập danh mục và mô tả dòng truy cập",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 7.3.1 đến 7.3.3",
+      "note": "Nhóm cụ thể hóa các trường của danh mục; danh sách này là đề xuất cho bài toán, không trích nguyên văn chuẩn."
+    },
+    {
+      "section": "7.3 Thiết kế chính sách ban đầu",
+      "sources": [
+        "1",
+        "21"
+      ],
+      "locator": "NIST 800-207 mục 7.3.4; NIST 800-53 AC-2(2) và AC-6",
+      "note": "Ví dụ đối tác và bảo trì là giả định. Quyền tạm thời cần được xác định thời hạn và trách nhiệm."
+    },
+    {
+      "section": "7.4 Thí điểm và chuyển đổi",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 7.2 và 7.3.5 đến 7.3.7",
+      "note": "Bảng sáu giai đoạn là tổng hợp của nhóm; không phải danh sách giai đoạn sao chép nguyên bản từ NIST."
+    },
+    {
+      "section": "7.5 Quản trị và phân công trách nhiệm",
+      "sources": [
+        "21"
+      ],
+      "locator": "AC-5 Separation of Duties, CM-3 Configuration Change Control và CP-9 System Backup",
+      "note": "Vai trò được đề xuất cho tổ chức giả định; không mô tả cơ cấu nhân sự đã tồn tại."
+    },
+    {
+      "section": "7.6 Tiêu chí theo dõi sau áp dụng",
+      "sources": [
+        "17"
+      ],
+      "locator": "Practice Guide về triển khai và tích hợp ZTA",
+      "note": "Các chỉ số cụ thể do nhóm đề xuất. Nguồn không cung cấp các giá trị đo của đồ án."
+    },
+    {
+      "section": "8.1 Mục đích minh họa",
+      "sources": [
+        "6",
+        "repo-config"
+      ],
+      "locator": "Service policies và script 02-configure-demo.sh",
+      "note": "Đã sửa câu văn để nêu đây là quyền dự kiến theo mã cấu hình. Chưa xác nhận trạng thái runtime."
+    },
+    {
+      "section": "8.2 Kiến trúc và ranh giới",
+      "sources": [
+        "repo-env",
+        "repo-compose",
+        "repo-config",
+        "22"
+      ],
+      "locator": "Cổng quảng bá, host.v1, Docker run và Docker port publishing",
+      "note": "Các giá trị cổng và tên đối tượng lấy từ mã dự án, không phải cổng bắt buộc của mọi OpenZiti. Không publish port không bảo đảm chặn direct routing trong mọi chế độ Docker."
+    },
+    {
+      "section": "8.3 Các đối tượng chính sách",
+      "sources": [
+        "repo-config",
+        "3",
+        "4",
+        "6"
+      ],
+      "locator": "Các lệnh tạo identity, config, service, Dial và Bind",
+      "note": "Bảng ghi ý định của script. Quyền hiệu lực còn phụ thuộc đối tượng đã tồn tại, policy khác và router hoạt động."
+    },
+    {
+      "section": "8.4 Chuỗi kiểm chứng",
+      "sources": [
+        "repo-toggle",
+        "repo-client",
+        "repo-matrix"
+      ],
+      "locator": "Mã thu hồi, client test và ma trận TC01 đến TC10",
+      "note": "Xóa portal-dial tác động mọi identity được policy đó cấp quyền. Lưu ý rà soát mã: nhánh Bob có Write-Error trong try và catch cũng trả PASS candidate; vì vậy không dùng riêng exit code của client script để xác nhận Bob bị chặn."
+    },
+    {
+      "section": "8.5 Trạng thái và giá trị minh họa",
+      "sources": [
+        "repo-matrix"
+      ],
+      "locator": "Trạng thái thực tế trong TEST_MATRIX.md",
+      "note": "Đối chiếu ngày 28/11/2026: mọi TC vẫn NOT RUN. Đây là bằng chứng về trạng thái tài liệu, không phải bằng chứng chạy hệ thống."
+    },
+    {
+      "section": "9.1 Đánh giá tính đúng đắn của nội dung nghiên cứu",
+      "sources": [
+        "1",
+        "17"
+      ],
+      "locator": "Khái niệm kiến trúc và practice guide triển khai",
+      "note": "Tiêu chí đánh giá do nhóm xây dựng, không phải bộ kiểm định tuân thủ chính thức."
+    },
+    {
+      "section": "9.2 Khung tiêu chí đánh giá",
+      "sources": [
+        "1",
+        "17"
+      ],
+      "locator": "Tổng hợp khung đánh giá của đồ án",
+      "note": "Bảng gồm tiêu chí và loại bằng chứng đề xuất; nguồn không cung cấp điểm hay kết quả đã đo."
+    },
+    {
+      "section": "9.3 Đánh giá phần minh họa",
+      "sources": [
+        "repo-matrix",
+        "repo-client"
+      ],
+      "locator": "Ma trận nghiệm thu và điều kiện đối chứng",
+      "note": "Kết quả phải đọc cùng output, identity active và policy. Exit code của script riêng lẻ không đủ chứng minh PASS."
+    },
+    {
+      "section": "9.4 Chỉ số tùy chọn và giới hạn đo",
+      "sources": [
+        "repo-matrix"
+      ],
+      "locator": "Phương pháp đo đề xuất cho phần minh họa",
+      "note": "Đo độ trễ và thời gian thu hồi là đề xuất của nhóm. Không có số mẫu hoặc kết quả từ nguồn ngoài để điền thay phép đo thật."
+    },
+    {
+      "section": "10.1 Giá trị của cách tiếp cận Zero Trust",
+      "sources": [
+        "15"
+      ],
+      "locator": "Zero Trust principles và outcomes",
+      "note": "Kết luận phân tích của nhóm; không phải kết quả so sánh thực nghiệm."
+    },
+    {
+      "section": "10.2 Trả lời các câu hỏi nghiên cứu",
+      "sources": [
+        "1",
+        "16",
+        "17"
+      ],
+      "locator": "Tổng hợp các chương 2 đến 9",
+      "note": "Câu trả lời RQ tổng hợp từ nghiên cứu. Riêng kết quả OpenZiti chưa được chứng minh bằng thực nghiệm."
+    },
+    {
+      "section": "10.3 Hạn chế của nghiên cứu",
+      "sources": [
+        "repo-matrix"
+      ],
+      "locator": "Phạm vi hiện thực và trạng thái nghiệm thu của dự án",
+      "note": "Giới hạn do nhóm tự đánh giá: không benchmark thương mại, chưa định lượng thị trường, chưa xác nhận runtime."
+    },
+    {
+      "section": "10.4 Điều kiện để áp dụng thực tế",
+      "sources": [
+        "1"
+      ],
+      "locator": "Mục 7 Migrating to a Zero Trust Architecture",
+      "note": "Điều kiện vận hành được nhóm tổng hợp; chưa có nghiên cứu triển khai doanh nghiệp dài hạn."
+    },
+    {
+      "section": "11.1 Kết luận của đồ án",
+      "sources": [
+        "1",
+        "17",
+        "repo-matrix"
+      ],
+      "locator": "Tổng hợp lý thuyết, triển khai tham khảo và trạng thái dự án",
+      "note": "Tách rõ kết luận nghiên cứu với kết quả runtime chưa xác nhận."
+    },
+    {
+      "section": "11.2 Hướng nghiên cứu tiếp theo",
+      "sources": [
+        "16",
+        "18"
+      ],
+      "locator": "Danh tính workload và authentication assurance",
+      "note": "Các hướng phát triển là đề xuất, chưa thuộc nội dung đã triển khai."
+    },
+    {
+      "section": "Phụ lục A Phạm vi kiểm chứng của phần minh họa",
+      "sources": [
+        "repo-matrix"
+      ],
+      "locator": "TC01 đến TC10",
+      "note": "Bảng phụ lục rút gọn từ ma trận; toàn bộ trạng thái vẫn chưa thực hiện."
+    },
+    {
+      "section": "Phụ lục B Danh mục thuật ngữ",
+      "sources": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "locator": "Thuật ngữ ZTA và các đối tượng OpenZiti",
+      "note": "Các định nghĩa ngắn nhằm thống nhất cách dùng trong báo cáo, không phải bản dịch thuật ngữ tiêu chuẩn đầy đủ."
+    }
+  ]
+}

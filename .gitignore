@@ -15,4 +15,5 @@ evidence/**/*.pcap*
 .tmp/
 .DS_Store
 Thumbs.db
+~$*.docx
 

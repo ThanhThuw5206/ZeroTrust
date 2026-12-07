@@ -61,6 +61,8 @@ bash lab/openziti/scripts/05-collect-evidence.sh
 
 ## Tài liệu vận hành
 
+- [Kế hoạch và kịch bản demo chi tiết](docs/Zero_Trust_OpenZiti_Project_Plan_and_Demo.md)
+- [Báo cáo đồ án Zero Trust](docs/BAO_CAO_ZERO_TRUST.md) — nội dung nghiên cứu đầy đủ; [bản Word](Bao_cao_do_an_Zero_Trust.docx).
 - [Runbook triển khai](docs/DEPLOYMENT_RUNBOOK.md)
 - [Ánh xạ phạm vi nghiên cứu](docs/RESEARCH_SCOPE.md)
 - [Ma trận nghiệm thu](evidence/TEST_MATRIX.md)
