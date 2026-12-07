@@ -1,8 +1,9 @@
-"""Build the Vietnamese Zero Trust project report from its editable source.
+"""Build the Vietnamese Zero Trust paper from its editable source.
 
 Run with the Python runtime returned by load_workspace_dependencies.
 """
 from pathlib import Path
+from math import atan2, cos, sin
 import re
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
@@ -11,7 +12,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from PIL import Image, ImageDraw, ImageFont
-from project_report_comments import annotate_report
+from project_report_comments import add_source_link, annotate_report
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/BAO_CAO_ZERO_TRUST.md'
@@ -25,51 +26,71 @@ def field(p, instruction):
     p._p.append(item)
 
 
-def architecture():
-    ASSETS.mkdir(exist_ok=True)
-    im=Image.new('RGB',(1600,840),'white')
-    draw=ImageDraw.Draw(im)
-    font_path=Path('C:/Windows/Fonts/arial.ttf')
-    regular=ImageFont.truetype(str(font_path),29)
-    small=ImageFont.truetype(str(font_path),25)
-    bold=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',31)
+def deployment_figures():
+    regular = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 32)
+    bold = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 37)
+    ink, control = '#152B44', '#257375'
+    surface, private = '#EAF2FA', '#E8F4F1'
 
-    def box(rect, lines, title=False):
-        draw.rounded_rectangle(rect, radius=12, fill='#F3F5F7', outline='#424B57', width=3)
-        x0,y0,x1,y1=rect
-        line_h=42
-        top=(y0+y1-len(lines)*line_h)/2
-        for n,t in enumerate(lines):
-            f=bold if title and n==0 else regular
-            draw.text(((x0+x1)/2,top+n*line_h),t,font=f,fill='black',anchor='mt')
+    enterprise = Image.new('RGB', (1600, 625), 'white')
+    lab = Image.new('RGB', (1600, 645), 'white')
 
-    def arrow(a,b,dashed=False):
-        if dashed:
-            x0,y0=a;x1,y1=b
-            import math
-            length=math.hypot(x1-x0,y1-y0)
-            for j in range(0,int(length)-15,20):
-                draw.line((x0+(x1-x0)*j/length,y0+(y1-y0)*j/length,x0+(x1-x0)*min(j+12,length)/length,y0+(y1-y0)*min(j+12,length)/length),fill='#333333',width=4)
-        else: draw.line([a,b],fill='#333333',width=5)
-        import math
-        theta=math.atan2(b[1]-a[1],b[0]-a[0])
-        draw.polygon([b,(b[0]-19*math.cos(theta-.5),b[1]-19*math.sin(theta-.5)),(b[0]-19*math.cos(theta+.5),b[1]-19*math.sin(theta+.5))],fill='#333333')
+    def box(draw, bounds, title, *details, fill=surface):
+        x0, y0, x1, y1 = bounds
+        draw.rounded_rectangle(bounds, radius=18, fill=fill, outline=ink, width=3)
+        center = (x0 + x1) / 2
+        top = (y0 + y1 - (len(details) + 1) * 42) / 2
+        draw.text((center, top), title, font=bold, fill=ink, anchor='mt')
+        for index, detail in enumerate(details, 1):
+            draw.text((center, top + index * 42), detail, font=regular, fill=ink, anchor='mt')
 
-    draw.text((800,30),'QUYẾT ĐỊNH VÀ THỰC THI TRUY CẬP',font=bold,fill='black',anchor='mt')
-    box((50,145,440,310),['Thông tin ngữ cảnh','Danh tính và thiết bị','Tài nguyên và rủi ro'],True)
-    box((600,145,1080,310),['Policy Engine','Đánh giá chính sách'],True)
-    arrow((440,225),(600,225))
-    box((600,370,1080,505),['Policy Administrator','Điều phối thực thi'],True)
-    arrow((840,310),(840,370))
-    box((610,610,1070,755),['Policy Enforcement Point','Kiểm soát đường truy cập'],True)
-    arrow((840,505),(840,610),True)
-    box((50,620,425,745),['Chủ thể','Người dùng hoặc dịch vụ'],True)
-    box((1230,620,1550,745),['Tài nguyên','Ứng dụng và dữ liệu'],True)
-    arrow((425,680),(610,680))
-    arrow((1070,680),(1230,680))
-    draw.text((1160,430),'Đường điều khiển',font=small,fill='black')
-    draw.text((450,780),'Đường dữ liệu đi qua điểm thực thi truy cập',font=small,fill='black')
-    im.save(ASSETS/'zero_trust_architecture.png')
+    def arrow(draw, start, end, color=ink):
+        draw.line((start, end), width=5, fill=color)
+        x, y = end
+        angle = atan2(y - start[1], x - start[0])
+        draw.polygon([end, *[(x - 21*cos(angle + delta), y - 21*sin(angle + delta))
+                              for delta in (-.53, .53)]], fill=color)
+
+    def label(draw, position, value, color=ink, is_bold=False):
+        draw.text(position, value, font=bold if is_bold else regular, fill=color, anchor='mt')
+
+    draw = ImageDraw.Draw(enterprise)
+    box(draw, (30, 18, 430, 156), 'Tín hiệu ngữ cảnh', 'IdP, MFA, MDM/EDR', fill=private)
+    box(draw, (555, 18, 1045, 156), 'Quyết định truy cập', 'PE/PA và chính sách tài nguyên', fill=private)
+    box(draw, (1170, 18, 1570, 156), 'Log tập trung', 'Quyết định và sự kiện', fill=private)
+    arrow(draw, (430, 85), (555, 85), control)
+    arrow(draw, (1045, 85), (1170, 85), control)
+    draw.rounded_rectangle((557, 308, 1580, 559), radius=24, fill='#F5F8FB', outline='#8094A7', width=3)
+    label(draw, (920, 212), 'Điều phối truy cập', control)
+    arrow(draw, (705, 156), (705, 382), control)
+    label(draw, (1068, 333), 'Ranh giới triển khai', is_bold=True)
+    box(draw, (30, 383, 441, 523), 'Thiết bị người dùng', 'Yêu cầu mở cổng nội bộ')
+    box(draw, (583, 383, 851, 523), 'PEP', 'Gateway ZTNA')
+    box(draw, (900, 383, 1180, 523), 'Connector', 'Chuyển tiếp TLS')
+    box(draw, (1229, 383, 1552, 523), 'Cổng nội bộ', 'API và dữ liệu')
+    for start, end in [(441, 583), (851, 900), (1180, 1229)]:
+        arrow(draw, (start, 454), (end, 454))
+    label(draw, (800, 590), 'Đường dữ liệu chỉ đi qua điểm kết nối được phê duyệt')
+    enterprise.save(ASSETS / 'zero_trust_enterprise.png')
+
+    draw = ImageDraw.Draw(lab)
+    draw.rounded_rectangle((678, 18, 1572, 628), radius=24, fill='#F5F8FB', outline='#8094A7', width=3)
+    label(draw, (1125, 40), 'Linux VM', is_bold=True)
+    draw.rounded_rectangle((713, 103, 1539, 593), radius=20, fill='white', outline='#8094A7', width=3)
+    label(draw, (1126, 124), 'Docker bridge')
+    box(draw, (29, 214, 404, 458), 'Windows client', 'Ziti Desktop Edge', 'Alice hoặc Bob')
+    box(draw, (742, 185, 1506, 306), 'Controller và ZAC', 'Xác thực, quản lý danh tính và policy', fill=private)
+    box(draw, (742, 396, 1100, 550), 'Edge Router', 'Tunneler có Bind', 'service portal-zt')
+    box(draw, (1194, 396, 1506, 550), 'Nginx', 'zt-demo-web:80', 'Không publish cổng')
+    arrow(draw, (404, 246), (742, 246), control)
+    label(draw, (535, 194), 'TCP 1280', control)
+    draw.line(((404, 419), (540, 419), (540, 475)), fill=ink, width=5)
+    arrow(draw, (540, 475), (742, 475))
+    label(draw, (590, 510), 'TCP 3022')
+    arrow(draw, (921, 306), (921, 396), control)
+    arrow(draw, (1100, 475), (1194, 475))
+    label(draw, (295, 520), 'portal.ziti.internal')
+    lab.save(ASSETS / 'openziti_lab_deployment.png')
 
 
 def add_table(doc, rows):
@@ -78,9 +99,8 @@ def add_table(doc, rows):
     t.alignment=WD_TABLE_ALIGNMENT.CENTER
     t.autofit=False
     widths = [4.0,6.0,6.3] if n==3 else [16.3/n]*n
-    if n==3 and rows[0][0] in ('Mã','Giai đoạn','Nhóm'):
-        widths=[2.4,7.4,6.5]
-    if n==3 and rows[0][0] == 'Tiêu chí': widths=[3.1,6.6,6.6]
+    if n==3 and rows[0][0] == 'Giai đoạn':
+        widths=[3.2,7.1,6.0]
     if n==2: widths=[4.1,12.2]
     for c,w in zip(t.columns,widths):c.width=Cm(w)
     props=t._tbl.tblPr
@@ -102,21 +122,20 @@ def add_table(doc, rows):
         for ci,val in enumerate(values):
             cell=row.cells[ci];cell.width=Cm(widths[ci]);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
             p=cell.paragraphs[0];p.paragraph_format.space_after=Pt(2);p.paragraph_format.space_before=Pt(2);p.paragraph_format.line_spacing=1.05
-            if ci==0 and rows[0][0] in ('Mã','Giai đoạn'):p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+            if ri == 0:
+                p.paragraph_format.keep_with_next = True
             r=p.add_run(val);r.font.size=Pt(10.5);r.bold=ri==0
             sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E4EBF2' if ri==0 else 'F7F8FA' if ri%2==0 else 'FFFFFF');cell._tc.get_or_add_tcPr().append(sh)
-    doc.add_paragraph().paragraph_format.space_after=Pt(2)
 
 
 def build():
-    architecture()
+    deployment_figures()
     d=Document()
     sec=d.sections[0]
     sec.page_width=Cm(21);sec.page_height=Cm(29.7)
     sec.top_margin=Cm(2.2);sec.bottom_margin=Cm(2.0);sec.left_margin=Cm(2.5);sec.right_margin=Cm(2.2)
     sec.header_distance=Cm(.8);sec.footer_distance=Cm(.9)
-    sec.different_first_page_header_footer=True
-    for name,size in [('Normal',12),('Title',23),('Heading 1',16),('Heading 2',13),('Heading 3',12)]:
+    for name,size in [('Normal',12),('Title',19),('Heading 1',15),('Heading 2',12)]:
         style=d.styles[name];style.font.name='Times New Roman';style.font.size=Pt(size);style.font.color.rgb=RGBColor(0,0,0)
         style._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Times New Roman')
         for attr in ('asciiTheme','eastAsiaTheme','hAnsiTheme','cstheme'):
@@ -129,29 +148,14 @@ def build():
             style.paragraph_format.space_before=Pt(10);style.paragraph_format.space_after=Pt(5)
     normal=d.styles['Normal'];normal.paragraph_format.space_after=Pt(5)
     normal.paragraph_format.widow_control=True
-    for name in ('List Bullet','List Number','Subtitle'):
-        d.styles[name].font.name='Times New Roman';d.styles[name].font.size=Pt(12)
-        d.styles[name].font.italic=False;d.styles[name].font.color.rgb=RGBColor(0,0,0)
-        for border in d.styles[name].element.xpath('./w:pPr/w:pBdr'):
-            border.getparent().remove(border)
-    h=sec.header.paragraphs[0];h.alignment=WD_ALIGN_PARAGRAPH.RIGHT
-    r=h.add_run('ĐỒ ÁN AN TOÀN MẠNG     ZERO TRUST');r.font.size=Pt(8);r.font.color.rgb=RGBColor(0,0,0)
     f=sec.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.CENTER
     field(f,'PAGE')
-    lines=SOURCE.read_text(encoding='utf-8').splitlines()
-    first=next(i for i,l in enumerate(lines) if l.startswith('## '))
-    for _ in range(4):d.add_paragraph()
-    p=d.add_paragraph('BÁO CÁO ĐỒ ÁN',style='Subtitle');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-    for r in p.runs:r.font.color.rgb=RGBColor(0,0,0);r.font.size=Pt(16);r.bold=True
-    p=d.add_paragraph(lines[0][2:],style='Title');p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_after=Pt(28)
-    for line in lines[1:first]:
-        if not line or line=='BÁO CÁO ĐỒ ÁN MÔN AN TOÀN MẠNG':continue
-        p=d.add_paragraph(line);p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_after=Pt(14)
-    d.add_page_break()
-    p=d.add_paragraph('Mục lục');p.runs[0].bold=True;p.runs[0].font.size=Pt(16)
-    field(d.add_paragraph(),'TOC \\o "1-1" \\h \\z \\u')
-    d.add_page_break()
-    i=first
+    lines=SOURCE.read_text(encoding='utf-8-sig').splitlines()
+    title=lines[0][2:]
+    p=d.add_paragraph(title,style='Title');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.keep_with_next=True
+    p.paragraph_format.space_after=Pt(12)
+    i=1
     while i<len(lines):
         line=lines[i].strip()
         if not line:i+=1;continue
@@ -162,43 +166,37 @@ def build():
                 if not all(re.fullmatch(r':?-+:?',c.replace(' ','')) for c in cells):rows.append(cells)
                 i+=1
             add_table(d,rows);continue
-        if line.startswith('```'):
-            content=[];i+=1
-            while i<len(lines) and not lines[i].startswith('```'):content.append(lines[i]);i+=1
-            # This report has one compact topology illustration, not operational command blocks.
-            p=d.add_paragraph('\n'.join(content));p.paragraph_format.line_spacing=1.05
-            p.paragraph_format.keep_together=True
-            for r in p.runs:r.font.name='Consolas';r.font.size=Pt(10)
-        elif line.startswith('!['):
-            path=line.split('](',1)[1].rstrip(')')
+        if line.startswith('!['):
+            description, path = line[2:-1].split('](', 1)
             p=d.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True
-            run=p.add_run();run.add_picture(str(SOURCE.parent/path),width=Cm(14.5))
-            for el in run._r.xpath('.//wp:docPr'):el.set('descr','Chủ thể truy cập tài nguyên qua PEP; PE và PA điều khiển quyết định dựa trên tín hiệu ngữ cảnh')
-        elif line.startswith('# '):
-            p=d.add_heading(line[2:],level=1);p.paragraph_format.page_break_before=True
+            run=p.add_run();run.add_picture(str(SOURCE.parent/path),width=Cm(16.0))
+            for el in run._r.xpath('.//wp:docPr'):el.set('descr',description)
         elif line.startswith('## '):
-            d.add_heading(line[3:],level=2)
+            d.add_heading(line[3:],level=1)
         elif line.startswith('### '):
-            d.add_heading(line[4:],level=3)
-        elif line.startswith('- '):
-            d.add_paragraph(line[2:],style='List Bullet')
+            d.add_heading(line[4:],level=2)
         else:
-            p=d.add_paragraph(line)
+            reference = re.fullmatch(r'(\[\d+\] .+?) (https://\S+)', line)
+            p=d.add_paragraph(reference[1] + ' ' if reference else line.replace('**', ''))
             p.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
-            if line.startswith('Hình '):
+            if line.startswith('Bảng '):
+                p.paragraph_format.keep_with_next=True
+            if line.startswith(('Hình ', 'Bảng ')):
                 p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_together=True
                 for r in p.runs:r.italic=True;r.font.size=Pt(10.5)
-            if re.match(r'^\[\d+\]',line):
+            if reference:
+                add_source_link(p, 'Nguồn trực tuyến', reference[2])
                 p.alignment=WD_ALIGN_PARAGRAPH.LEFT
                 for r in p.runs:r.font.size=Pt(10)
                 p.paragraph_format.line_spacing=1.0
                 p.paragraph_format.space_after=Pt(3)
         i+=1
-    d.core_properties.title='Nghiên cứu kiến trúc Zero Trust trong bảo mật hệ thống thông tin'
-    d.core_properties.subject='Đồ án môn An toàn mạng NT140.R11.ANTT'
-    d.core_properties.author='Nhóm đồ án'
+    d.core_properties.title=title
+    d.core_properties.subject='Kiến trúc Zero Trust và nghiên cứu tình huống OpenZiti'
+    d.core_properties.author='Nhóm nghiên cứu'
     d.core_properties.keywords='Zero Trust, ZTA, ZTNA, OpenZiti'
-    # Word updates the table of contents and page fields during final rendering.
+    # Word updates the page numbers during rendering.
     settings=d.settings._element
     update=OxmlElement('w:updateFields');update.set(qn('w:val'),'true');settings.append(update)
     update_styles=OxmlElement('w:updateStylesOnOpen');update_styles.set(qn('w:val'),'false');settings.append(update_styles)
