@@ -8,6 +8,17 @@ load_lab_config
 docker compose version >/dev/null
 docker info >/dev/null 2>&1 || die "Docker daemon chưa chạy hoặc user chưa có quyền truy cập."
 
+if [[ -f "${COMPOSE_FILE}" && -f "${LAB_DIR}/.env" ]]; then
+  running_container_id="$(compose ps -q "${ZITI_COMPOSE_SERVICE}")"
+  if [[ -n "${running_container_id}" ]]; then
+    info "Dùng lại OpenZiti đang chạy; giữ nguyên cấu hình hiện có."
+    compose ps
+    ziti list identities >/dev/null \
+      || die "Lab đang chạy nhưng controller/phiên quản trị CLI chưa sẵn sàng."
+    exit 0
+  fi
+fi
+
 if ss -lnt 2>/dev/null | grep -Eq ":(${ZITI_CTRL_PORT}|${ZITI_ROUTER_PORT})[[:space:]]"; then
   die "Port ${ZITI_CTRL_PORT} hoặc ${ZITI_ROUTER_PORT} đang được sử dụng."
 fi
@@ -35,6 +46,7 @@ ZITI_CTRL_ADVERTISED_ADDRESS=${ZITI_ADVERTISED_ADDRESS}
 ZITI_ROUTER_ADVERTISED_ADDRESS=${ZITI_ADVERTISED_ADDRESS}
 ZITI_CTRL_ADVERTISED_PORT=${ZITI_CTRL_PORT}
 ZITI_ROUTER_PORT=${ZITI_ROUTER_PORT}
+ZITI_ROUTER_NAME=${ZITI_ROUTER_NAME}
 ZITI_INTERFACE=0.0.0.0
 ZITI_PWD=${ZITI_PWD}
 ENV
@@ -53,7 +65,10 @@ for _ in $(seq 1 60); do
   if ziti list identities >/dev/null 2>&1; then ready=1; break; fi
   sleep 2
 done
-[[ "${ready}" == 1 ]] || { compose logs --tail=120; die "Controller chưa sẵn sàng sau 120 giây."; }
+[[ "${ready}" == 1 ]] || {
+  compose logs --tail=120 2>&1 | redact_logs
+  die "Controller chưa sẵn sàng sau 120 giây."
+}
 
 info "Bootstrap xong. ZAC: https://${ZITI_ADVERTISED_ADDRESS}:${ZITI_CTRL_PORT}/zac/"
 

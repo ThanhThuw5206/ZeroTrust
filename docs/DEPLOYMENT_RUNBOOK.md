@@ -25,6 +25,8 @@ ss -lntp | grep -E ':(1280|3022)\b' || true
 
 Sửa `lab/openziti/lab.env`, sau đó chạy lần lượt:
 
+Lượt chạy ngày 08/12/2026 dùng `ZITI_ADVERTISED_ADDRESS=10.0.2.8.sslip.io` cho VM `10.0.2.8`. Quickstart v2.0.9 tạo chứng chỉ thiếu IP SAN khi dùng IP thuần, nên cần hostname DNS phân giải về VM trên cả hai máy. ZAC dùng CA riêng của lab nên trình duyệt có thể cảnh báo chứng chỉ.
+
 ```bash
 bash lab/openziti/scripts/01-bootstrap.sh
 bash lab/openziti/scripts/02-configure-demo.sh

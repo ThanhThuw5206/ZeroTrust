@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)]
     [ValidateSet('Alice', 'Bob')]
     [string]$Mode,
@@ -12,12 +12,6 @@ Write-Host 'Đảm bảo chỉ identity tương ứng đang bật trong Ziti Des
 
 try {
     $response = Invoke-WebRequest -Uri $Url -Method Head -TimeoutSec 15 -UseBasicParsing
-    Write-Host "HTTP status: $([int]$response.StatusCode)"
-    if ($Mode -eq 'Alice') {
-        Write-Host 'PASS candidate: Alice truy cập được. Cần lưu ảnh client identity và policy-advisor.'
-        exit 0
-    }
-    Write-Error 'FAIL: Bob truy cập được dù kỳ vọng không có Dial policy.'
 }
 catch {
     Write-Host "Request failed: $($_.Exception.Message)"
@@ -28,3 +22,9 @@ catch {
     Write-Error 'FAIL: Alice không truy cập được; chưa được dùng lỗi Bob để chứng minh policy.'
 }
 
+Write-Host "HTTP status: $([int]$response.StatusCode)"
+if ($Mode -eq 'Alice') {
+    Write-Host 'PASS candidate: Alice truy cập được. Cần lưu ảnh client identity và policy-advisor.'
+    exit 0
+}
+Write-Error 'FAIL: Bob truy cập được dù kỳ vọng không có Dial policy.'
