@@ -359,18 +359,6 @@ Khi triển khai, xác định tài nguyên quan trọng, người phụ trách 
 
 Khi đánh giá khả năng vận hành, hãy đo chất lượng tín hiệu, khả năng xử lý yêu cầu hỗ trợ và thời gian khôi phục. Các yếu tố này ảnh hưởng trực tiếp đến việc chính sách được thực thi ra sao.
 
-### 4.5 Cách đánh giá lợi ích sau khi triển khai
-
-Trước khi chuyển đổi, liệt kê các dịch vụ mà một danh tính thí điểm có thể kết nối, rồi đánh dấu dịch vụ cần cho công việc. Sau chuyển đổi, dùng danh tính tương đương để thử lại cùng danh sách. Ghi riêng quyền đúng nhu cầu, quyền còn thừa và quyền hợp lệ bị chặn. So sánh này giúp đánh giá liệu phạm vi truy cập có hẹp hơn mà người dùng vẫn làm được việc không. Nếu cần kiểm tra quyền đọc hoặc sửa một bản ghi, phải thử thêm tại ứng dụng.
-
-Để đo bề mặt tiếp cận, đếm số đường vào trực tiếp từ các nguồn đã xác định. Giả sử trước khi chuyển đổi có một đường HTTPS qua gateway, một đường HTTP cũ tới máy chủ và một đường quản trị trong mạng riêng. Sau chuyển đổi, thử hai đường hợp lệ từ đúng nguồn và đối chiếu trạng thái đường HTTP cũ bằng cấu hình cùng kết quả kết nối. Nếu muốn đánh giá khả năng giới hạn lây lan trong hệ thống lớn hơn, cần thử cả các đường giữa workload và tới những tài nguyên ngoài phạm vi quyền [1, 17].
-
-Để đo thời gian thu hồi, ghi lúc nguồn phát hiện thay đổi, lúc chính sách có hiệu lực và lúc máy khách thấy yêu cầu bị chặn. Nếu chậm ở đoạn đầu, xem lại cập nhật nhóm hoặc dữ liệu thiết bị. Nếu chậm ở đoạn sau, kiểm tra chu kỳ cập nhật chính sách, thời hạn phiên và đường điều khiển.
-
-Theo dõi số tài nguyên có người phụ trách, số quyền thừa đã thu hồi, thời gian xử lý quyền, tỷ lệ chặn nhầm và thời gian phát hiện đường truy cập ngoài thiết kế. Với mỗi chỉ số, ghi rõ cách tính, khoảng thời gian và nguồn dữ liệu.
-
-Ghi riêng công tích hợp, vận hành, hỗ trợ người dùng và khôi phục sự cố. Nếu đường vào được kiểm soát tốt hơn nhưng yêu cầu hợp lệ thường xuyên thất bại, cần tìm nguyên nhân và điều chỉnh trước khi mở rộng.
-
 ## Chương 5. Triển khai và kiểm chứng lab OpenZiti
 
 ### 5.1 Mục tiêu, phạm vi và lựa chọn mã nguồn mở
