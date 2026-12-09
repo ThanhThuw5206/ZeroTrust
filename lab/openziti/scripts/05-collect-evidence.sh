@@ -9,7 +9,7 @@ mkdir -p "${out}"
 
 compose ps > "${out}/compose-ps.txt"
 compose logs --tail=200 2>&1 \
-  | sed -E 's/(token|password|secret|jwt)[=:][^[:space:]]+/\1=[REDACTED]/Ig' \
+  | redact_logs \
   > "${out}/openziti-logs-redacted.txt"
 docker logs --tail=100 zt-demo-web > "${out}/nginx-logs.txt" 2>&1
 docker inspect zt-demo-web --format '{{json .HostConfig.PortBindings}}' > "${out}/backend-port-bindings.json"

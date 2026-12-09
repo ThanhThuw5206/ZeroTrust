@@ -9,7 +9,9 @@ Repo này triển khai demo trong tài liệu nghiên cứu theo mô hình:
 
 ## Trạng thái hiện tại
 
-Bộ triển khai và bản Compose chính thức tải ngày 22/11/2026 đã được đặt sẵn trong repo, nhưng **chưa được đánh dấu chạy thành công** trên máy này: Docker chưa có trong `PATH` và WSL đang trả về `Wsl/E_ACCESSDENIED`. Kết quả kỳ vọng trong tài liệu không được coi là kết quả thực nghiệm.
+Đã chạy kiểm thử thực tế ngày 08/12/2026 trên Kali `Halyn` trong VMware và Windows client: Alice truy cập HTTP 200, Bob bị chặn, thu hồi policy chặn request mới và khôi phục policy cho phép Alice truy cập lại. Backend không publish port; TCP/80 của VM từ Windows bị từ chối. Kết quả và bằng chứng được ghi trong [ma trận nghiệm thu](evidence/TEST_MATRIX.md).
+
+Lab hiện có tại `/home/halyn/ZeroTrust-local-demo-20261208` trên Kali `10.0.2.8`. ZAC: `https://10.0.2.8.sslip.io:1280/zac/`; ứng dụng: `http://portal.ziti.internal/`. Windows đã enroll Alice/Bob bằng Ziti Desktop Edge 2.12.0.0; trạng thái bàn giao là Alice bật, Bob tắt, policy đã khôi phục.
 
 ## Topology
 
@@ -26,6 +28,8 @@ Nginx zt-demo-web:80
 ## Chạy nhanh trên Linux VM
 
 Yêu cầu: Ubuntu 22.04/24.04 hoặc Kali, Docker Engine, Compose plugin, `curl`, và IP/DNS của VM phải truy cập được từ Windows client.
+
+Với quickstart OpenZiti v2.0.9 đã kiểm thử, dùng hostname DNS cho `ZITI_ADVERTISED_ADDRESS`, chẳng hạn `10.0.2.8.sslip.io`. Cấu hình IP thuần đã tạo chứng chỉ thiếu IP SAN và làm router không kết nối được; hostname phải phân giải về IP của VM từ cả Kali lẫn Windows.
 
 ```bash
 git clone https://github.com/ThanhThuw5206/ZeroTrust.git

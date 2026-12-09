@@ -23,13 +23,14 @@ docker run --rm --network "${network_name}" curlimages/curl:latest --fail --sile
   --head http://zt-demo-web:80/ >/dev/null
 
 create_identity() {
-  local name="$1" role="$2" jwt_host="${RUNTIME_DIR}/enrollments/${name}.jwt"
+  local name="$1" role="$2"
+  local jwt_host="${RUNTIME_DIR}/enrollments/${name}.jwt"
   if entity_exists identities "${name}"; then
     info "Identity ${name} đã tồn tại; không sinh lại enrollment token."
     return
   fi
   info "Tạo identity ${name}"
-  ziti create identity user "${name}" --role-attributes "${role}" --jwt-output-file "/tmp/${name}.jwt"
+  ziti create identity "${name}" --role-attributes "${role}" --jwt-output-file "/tmp/${name}.jwt"
   docker cp "${container_id}:/tmp/${name}.jwt" "${jwt_host}"
   chmod 600 "${jwt_host}"
   compose exec -T "${ZITI_COMPOSE_SERVICE}" rm -f "/tmp/${name}.jwt"
@@ -53,9 +54,9 @@ if ! entity_exists service-policies portal-dial; then
   ziti create service-policy portal-dial Dial --service-roles '@portal-zt' --identity-roles '#demo-allowed'
 fi
 
-info "Gắn role demo-host cho router tunneler"
-if ! ziti update edge-router "${ZITI_ROUTER_NAME}" --role-attributes demo-host; then
-  die "Không cập nhật được router ${ZITI_ROUTER_NAME}. Kiểm tra tên/router tunneler capability trước khi tiếp tục."
+info "Gắn role demo-host cho identity của router tunneler"
+if ! ziti update identity "${ZITI_ROUTER_NAME}" --role-attributes demo-host; then
+  die "Không cập nhật được identity ${ZITI_ROUTER_NAME}. Kiểm tra tên/router tunneler capability trước khi tiếp tục."
 fi
 if ! entity_exists service-policies portal-bind; then
   ziti create service-policy portal-bind Bind --service-roles '@portal-zt' --identity-roles '#demo-host'

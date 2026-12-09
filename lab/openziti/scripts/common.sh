@@ -34,7 +34,13 @@ ziti() {
 }
 
 entity_exists() {
-  local kind="$1" name="$2"
-  ziti list "${kind}" 2>/dev/null | grep -Fq "${name}"
+  local kind="$1" name="$2" result
+  result="$(ziti list "${kind}" "name = \"${name}\"" --csv)" \
+    || die "Không truy vấn được ${kind}: ${name}."
+  printf '%s\n' "${result}" | awk 'NR > 1 && NF { found = 1 } END { exit !found }'
+}
+
+redact_logs() {
+  sed -E 's/((token|password|secret|jwt)([[:space:]]*[=:][[:space:]]*|[[:space:]]+))[^[:space:]]+/\1[REDACTED]/Ig'
 }
 

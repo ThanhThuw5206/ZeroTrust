@@ -19,10 +19,28 @@ bindings="$(docker inspect zt-demo-web --format '{{json .HostConfig.PortBindings
 printf 'PortBindings=%s\n' "${bindings}"
 
 info "Policy advisor"
-advisor="$(ziti policy-advisor services portal-zt)"
+advisor="$(ziti policy-advisor services portal-zt -q)"
 printf '%s\n' "${advisor}"
-grep -Fq 'alice-lab' <<<"${advisor}" || die "Không thấy Alice trong policy advisor."
-grep -Fq 'bob-lab' <<<"${advisor}" || info "Bob có thể không hiện vì không có Dial; đối chiếu list identities/service policies."
+
+advisor_line() {
+  awk -v name="$1" 'index($0, ": " name " (") { print }' <<<"${advisor}"
+}
+
+alice_line="$(advisor_line alice-lab)"
+[[ "${alice_line}" =~ ^OKAY[[:space:]]*: ]] \
+  && grep -Eq 'Dial:[[:space:]]+Y([[:space:]]|$)' <<<"${alice_line}" \
+  || die "Alice chưa có Dial và đường đi qua router online tới portal-zt."
+
+host_line="$(advisor_line "${ZITI_ROUTER_NAME}")"
+[[ "${host_line}" =~ ^OKAY[[:space:]]*: ]] \
+  && grep -Eq 'Bind:[[:space:]]+Y([[:space:]]|$)' <<<"${host_line}" \
+  || die "Identity host chưa có Bind và đường đi qua router online tới portal-zt."
+
+entity_exists identities bob-lab || die "Chưa có identity bob-lab."
+bob_line="$(advisor_line bob-lab)"
+if grep -Eq 'Dial:[[:space:]]+Y([[:space:]]|$)' <<<"${bob_line}"; then
+  die "Bob đang có Dial tới portal-zt; không đúng kịch bản deny."
+fi
 
 info "Kiểm tra listener host (TCP/80 và 8080 phải không có listener do lab tạo)"
 if command -v ss >/dev/null 2>&1; then ss -lntp | grep -E ':(80|8080)\b' || true; fi

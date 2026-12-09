@@ -3,6 +3,14 @@
 .runtime/
 *.jwt
 *.json.identity
+*.identity.json
+identities/
+credentials/
+alice-client.json
+bob-client.json
+server-host.json
+alice-lab.json
+bob-lab.json
 *.pem
 *.key
 *.p12
