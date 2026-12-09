@@ -2,7 +2,7 @@
 
 ## Tóm tắt
 
-Zero Trust xét quyền theo danh tính, tài nguyên và điều kiện truy cập. Báo cáo giải thích mô hình của NIST, đối chiếu các giải pháp của sáu hãng, khảo sát thị trường liên quan và phân tích ưu, nhược điểm khi áp dụng. Phần thực nghiệm dùng OpenZiti mã nguồn mở trên một VM Kali và máy khách Windows. Trên cùng máy khách, Alice mở được Portal, còn Bob có danh tính hợp lệ nhưng thiếu quyền Dial nên không truy cập được. Khi thu hồi Dial, yêu cầu mới của Alice bị chặn. Cấp lại quyền cho phép Alice truy cập trở lại [27].
+Zero Trust xét quyền theo danh tính, tài nguyên và điều kiện truy cập. Báo cáo giải thích mô hình của NIST, đối chiếu các giải pháp của sáu hãng, khảo sát thị trường liên quan và phân tích ưu, nhược điểm khi áp dụng. Phần thực nghiệm dùng OpenZiti mã nguồn mở trên một VM Kali và máy khách Windows. Alice truy cập Portal theo quyền thường trực và được cấp quyền riêng vào Ops Console trong 60 giây. Cùng máy khách, Bob có danh tính hợp lệ nhưng thiếu Dial và bị chặn. Khi thu hồi quyền Ops, yêu cầu mới của Alice tới Ops thất bại trong khi Portal vẫn trả HTTP 200. Sau khi bổ sung thao tác làm mới dịch vụ trên Windows, ba lượt thử ghi nhận HTTP 200 của Ops trong khoảng 1,13 đến 4,04 giây kể từ phản hồi cấp quyền [27].
 
 **Từ khóa.** Zero Trust, ZTA, ZTNA, OpenZiti, quyền tối thiểu.
 
@@ -57,7 +57,7 @@ Phạm vi gồm chủ thể, tài nguyên, chính sách và tín hiệu ngữ c�
 
 Nhóm khảo sát Microsoft, Zscaler, Cloudflare, Palo Alto Networks, Cisco, Fortinet và OpenZiti dựa trên tài liệu công bố. Phạm vi khảo sát giới hạn ở cách các hệ thống kiểm soát truy cập. Nghiên cứu chưa đo hiệu năng, xếp hạng nhà cung cấp, đánh giá tuân thủ hay đo hiệu quả tại doanh nghiệp.
 
-Lab kiểm chứng truy cập một dịch vụ theo danh tính và chính sách. MFA, kiểm tra trạng thái thiết bị, ngăn thất thoát dữ liệu (DLP), quản lý sự kiện bảo mật (SIEM), nhiều router và khả dụng cao (HA) được phân tích ở mức kiến trúc.
+Lab kiểm chứng truy cập Portal và Ops Console theo danh tính và chính sách. Ops bổ sung quyền có thời hạn. MFA, kiểm tra trạng thái thiết bị, ngăn thất thoát dữ liệu (DLP), quản lý sự kiện bảo mật (SIEM), nhiều router và khả dụng cao (HA) được phân tích ở mức kiến trúc.
 
 Nhóm đọc tài liệu kỹ thuật của các nhà cung cấp, sau đó dùng cùng một bộ tiêu chí để so sánh các giải pháp. Nhóm thiết kế một tình huống áp dụng và một lab để kiểm tra quyền kết nối. Tài liệu nhà cung cấp là nguồn mô tả tính năng. Nhóm chỉ báo cáo hiệu quả đối với các phép thử đã thực hiện.
 
@@ -210,7 +210,7 @@ Bảng 6. Đối chiếu các giải pháp hỗ trợ Zero Trust.
 
 Nhóm chọn OpenZiti vì có thể quan sát trực tiếp danh tính, dịch vụ và chính sách trong mã lab. Phạm vi so sánh ở đây là cơ chế cấp quyền truy cập ứng dụng.
 
-OpenZiti cung cấp Controller, Router, máy khách và cơ chế Dial/Bind. Mã nguồn lõi phát hành theo giấy phép Apache 2.0 [29]. Nhóm dùng OpenZiti cho phép thử truy cập một ứng dụng nội bộ qua overlay. Tiêu chí đánh giá là hành vi của chính sách trong lab.
+OpenZiti cung cấp Controller, Router, máy khách và cơ chế Dial/Bind. Mã nguồn lõi phát hành theo giấy phép Apache 2.0 [29]. Nhóm dùng OpenZiti để thử quyền thường trực vào Portal và quyền có thời hạn vào Ops qua overlay. Thực nghiệm dựa trên các thay đổi chính sách và kết quả HTTP trên máy khách [27].
 
 ### 2.9 Danh tính, MFA và chính sách theo vai trò
 
@@ -363,19 +363,19 @@ Khi đánh giá khả năng vận hành, hãy đo chất lượng tín hiệu, k
 
 ### 5.1 Mục tiêu, phạm vi và lựa chọn mã nguồn mở
 
-Lab kiểm tra một tình huống ZTNA: hai danh tính hợp lệ yêu cầu cùng một dịch vụ nhưng có quyền khác nhau. Cấu hình cấp Dial cho Alice, không cấp Dial cho Bob và giữ cổng HTTP của Nginx trong mạng Docker.
+Lab dùng hai ứng dụng web để kiểm tra hai mức quyền. Portal đại diện cho cổng nội bộ dùng hằng ngày. Ops Console đại diện cho tài nguyên vận hành chỉ nên mở khi có việc. Alice được dùng Portal theo policy thường trực. Ops mặc định đóng và cần phê duyệt của người vận hành để mở riêng cho Alice trong 60 giây. Bob là danh tính đối chứng. Cả hai dùng cùng một máy Windows và cùng URL để nhóm quan sát tác động của quyền Dial [14, 27].
 
-Hai danh tính dùng cùng một máy Windows, cùng đường mạng và cùng địa chỉ Portal để so sánh tác động của Dial Policy [14, 27].
+Thực nghiệm trả lời ba câu hỏi. Alice và Bob nhận kết quả gì khi cùng yêu cầu một tài nguyên? Sau khi Controller cấp Dial, mất bao lâu máy Windows mới nhận được HTTP 200 của Ops? Khi thu hồi hoặc hết hạn, yêu cầu mới đến Ops có bị chặn trong khi Portal vẫn hoạt động không? OpenZiti được chọn vì mã nguồn mở và có thể dựng Controller, Router và hai backend trên một VM [27, 29].
 
 ### 5.2 Sơ đồ và ranh giới mạng
 
-Lab gồm một máy ảo Linux chạy Docker Compose và một máy Windows chạy Ziti Desktop Edge. Quickstart trên VM chạy Controller, Ziti Administration Console (ZAC) và Edge Router có tunneler. Máy Windows dùng TCP/1280 để kết nối Controller và TCP/3022 để đến Edge Router. Router chuyển tiếp đến Nginx qua mạng Docker. Nginx dùng HTTP trên TCP/80 nội bộ và cổng này không được mở ra máy chủ. Đoạn HTTP cuối cần được xem xét riêng khi đánh giá bảo vệ đường truyền [24], [25], [26], [14], [22].
+Lab gồm một máy ảo Kali chạy Docker Compose và một máy Windows chạy Ziti Desktop Edge. Quickstart trên VM chạy Controller, Ziti Administration Console (ZAC) và Edge Router có tunneler. Windows dùng TCP/1280 để kết nối Controller và TCP/3022 để đến Edge Router. Router chuyển tiếp đến hai backend Nginx trong mạng Docker bridge. Cả hai backend chạy HTTP trên TCP/80 nội bộ và Docker không publish cổng của chúng ra VM. Chặng từ Router đến backend dùng HTTP [14, 22, 24, 25, 26, 27].
 
 ![Topology OpenZiti trên Linux VM và Windows client](assets/openziti_lab_deployment.png)
 
-Hình 2. Topology dựng từ cấu hình lab. TCP 1280 và TCP 3022 phục vụ OpenZiti. TCP 80 của Nginx nằm trong mạng Docker [14].
+Hình 2. Topology Portal và Ops Console. Dashboard dùng SSH tunnel. Yêu cầu đến ứng dụng đi qua Ziti Desktop Edge và Edge Router [14, 27].
 
-Controller quản lý danh tính, chính sách và thông tin dịch vụ. Desktop Edge và Router thiết lập rồi thực thi đường kết nối, tương ứng với các vai trò ở Chương 1. Đường từ Router đến Nginx nằm trong mạng Docker bridge của VM. Bản thân VM và các container cùng mạng vẫn ở gần backend, nên cần đối chiếu cấu hình mạng với phép thử kết nối trước khi kết luận về khả năng tiếp cận trực tiếp [14, 22, 26].
+Controller quản lý danh tính, chính sách và thông tin dịch vụ. Desktop Edge và Router thiết lập rồi thực thi đường kết nối. Dashboard JIT chạy trên VM tại 127.0.0.1:8787, gọi OpenZiti CLI để cấp hoặc gỡ một policy đã định trước. Trình duyệt và watcher trên Windows đến dashboard bằng SSH tunnel. Quyền vận hành dashboard dựa trên quyền vào VM hoặc tunnel. Các container cùng mạng Docker vẫn có thể ở gần backend, nên phép thử đường trực tiếp phải ghi rõ máy nguồn, địa chỉ và cổng [14, 22, 26, 27].
 
 ### 5.3 Danh tính, dịch vụ và chính sách
 
@@ -383,15 +383,15 @@ Bảng 12. Đối tượng chính sách trong lab OpenZiti.
 
 | Đối tượng | Cấu hình trong minh họa | Ý nghĩa bảo mật |
 |---|---|---|
-| alice-lab | Vai trò demo-allowed | Danh tính được cấp Dial |
-| bob-lab | Vai trò demo-denied | Danh tính đối chứng thiếu Dial |
-| portal-zt | Dịch vụ ứng dụng | Tài nguyên được áp quyền kết nối |
-| portal-dial | Chọn demo-allowed | Quy định ai được dùng dịch vụ |
-| portal-bind | Chọn demo-host | Quy định ai được cung cấp dịch vụ |
-| portal-intercept | portal.ziti.internal TCP 80 | Địa chỉ và cổng mà máy khách yêu cầu |
-| portal-host | zt-demo-web TCP 80 | Đích mà Router chuyển tiếp tới |
+| alice-lab | Vai trò demo-allowed | Dial thường trực vào Portal, có thể được cấp Dial tạm vào Ops |
+| bob-lab | Vai trò demo-denied | Danh tính đối chứng thiếu Dial vào cả hai dịch vụ |
+| portal-zt | portal.ziti.internal → zt-demo-web:80 | Cổng nội bộ dùng hằng ngày |
+| portal-dial | Dial cho vai trò demo-allowed | Cấp quyền thường trực vào Portal |
+| ops-zt | ops.ziti.internal → zt-demo-ops:80 | Tài nguyên vận hành có chính sách riêng |
+| portal-bind, ops-bind | Bind cho vai trò demo-host | Cho phép Edge Router cung cấp hai dịch vụ |
+| ops-jit-demo-alice | Dial từ @alice-lab đến @ops-zt | Policy do dashboard tạo khi duyệt và gỡ khi hết hạn hoặc thu hồi |
 
-Danh tính được chọn qua bộ lọc vai trò, còn chính sách router ảnh hưởng đến đường đến dịch vụ [6]. Khi kiểm tra, xem toàn bộ quyền có hiệu lực. Một chính sách riêng lẻ có thể không phản ánh hết các quyền đã cấp.
+Cấu hình intercept.v1 cho Desktop Edge biết tên và cổng cần bắt. Cấu hình host.v1 cho Router biết backend đích. Bind cấp quyền cung cấp dịch vụ còn Dial cấp quyền khởi tạo kết nối. Policy JIT dùng đúng một danh tính và một dịch vụ thay vì dựa vào vai trò demo-allowed. Khi chuẩn bị lab, kiểm tra toàn bộ policy có hiệu lực để chắc chắn Ops không có đường Dial khác [6, 14, 27].
 
 ### 5.4 Các bước dựng lab và chạy phép thử
 
@@ -435,7 +435,33 @@ bash lab/openziti/scripts/04-policy-toggle.sh restore
 bash lab/openziti/scripts/05-collect-evidence.sh
 ```
 
-Đối chiếu kết quả và nhật ký với danh sách phép thử ở Phụ lục A. Các sơ đồ mô tả thiết kế. Ma trận kiểm thử ghi đường dẫn đến ảnh và nhật ký của lần chạy [27].
+Sau khi xác nhận Portal hoạt động, dựng Ops và chạy dashboard trên VM. Cần Python 3 và phiên quản trị OpenZiti CLI còn hiệu lực. Lệnh setup kiểm tra Ops trong mạng Docker, tạo cấu hình, service và Bind. Lệnh serve dọn policy JIT còn sót trước khi nhận yêu cầu. Giữ terminal VM mở suốt buổi demo [27].
+
+```bash
+bash lab/openziti/jit.sh setup
+docker port zt-demo-ops
+bash lab/openziti/jit.sh serve
+```
+
+Mở SSH tunnel trong PowerShell, rồi mở dashboard tại http://127.0.0.1:8787/ trên Windows. Nếu SSH báo cổng đã được dùng, kiểm tra cửa sổ tunnel cũ trước khi chạy lại [27].
+
+```powershell
+$VmSsh = Read-Host 'Tài khoản SSH và địa chỉ VM'
+ssh -N -o ExitOnForwardFailure=yes `
+  -L 127.0.0.1:8787:127.0.0.1:8787 $VmSsh
+```
+
+Ở cửa sổ PowerShell khác, chỉ bật Alice và chạy watcher từ thư mục gốc repo. Chờ Portal trả HTTP 200 và Ops chưa có phản hồi. Bấm Cấp quyền 60 giây, quan sát đồng hồ bắt đầu và chờ dashboard hiện Ops đã phản hồi. Sau đó mở http://ops.ziti.internal/ để xem trang ứng dụng. Giữ watcher chạy đến khi hết hạn để ghi lại lúc Ops không còn truy cập được và Portal vẫn hoạt động [27].
+
+```powershell
+.\lab\client\Watch-ZitiJit.ps1 -Identity Alice -Watch -Record
+```
+
+Ở một lượt mới, cấp quyền Ops cho Alice rồi dừng watcher bằng Ctrl+C trước khi đổi danh tính. Tắt Alice, chỉ bật Bob và chạy phép thử bên dưới trong cửa sổ 60 giây. Kiểm tra Bob còn kết nối Edge Router và đối chiếu với Alice trên cùng hạ tầng. Bật lại Alice có thể chạy lại watcher nếu quyền còn hiệu lực. Bấm Thu hồi ngay để kiểm tra kết thúc sớm. Nếu tiến trình VM đã dừng đột ngột, khởi động lại dashboard để dọn policy cũ hoặc chạy jit.sh revoke khi dashboard đã dừng và Controller hoạt động [27].
+
+```powershell
+.\lab\client\Watch-ZitiJit.ps1 -Identity Bob -Record
+```
 
 ### 5.5 Đường đi của yêu cầu và dữ liệu cần ghi
 
@@ -457,6 +483,13 @@ Bảng 13. Điểm quan sát và bằng chứng trong lab.
 | Policy advisor và chính sách | Dịch vụ, quyền Dial và Bind có hiệu lực, thay đổi quyền | Cho biết ai được dùng và ai được cung cấp dịch vụ. |
 | Máy khách HTTP | URL, mã HTTP hoặc loại lỗi, lần thử mới | Cho biết kết quả phía máy khách và điểm cần kiểm tra thêm. |
 | Docker và Nginx | Kết quả HTTP nội bộ, PortBindings và nhật ký đã lọc | Cho biết backend có hoạt động, cổng nào được mở ra máy chủ và yêu cầu nào đến được Nginx. |
+| Dashboard JIT | Mã lượt cấp quyền, đồng hồ máy chủ, mốc cấp và xác nhận thu hồi | Cho biết policy thay đổi lúc nào và nối được kết quả Windows với đúng lượt. |
+
+**Từ cấp Dial đến phản hồi của Ops.** Dashboard tạo policy và đọc lại từ Controller. Khi Controller xác nhận, máy chủ bắt đầu đếm 60 giây bằng đồng hồ đơn điệu và công bố mã lượt grantId. Watcher chạy với tùy chọn Record nhận mã này, kiểm tra alice-lab là danh tính duy nhất đang bật và yêu cầu Ziti Desktop Edge làm mới danh sách dịch vụ một lần cho lượt đó trong mỗi phiên watcher. Mỗi tiến trình IPC có thời gian chờ 2 giây. Nếu làm mới thất bại, watcher báo lỗi rồi vẫn tiếp tục thử HTTP để quan sát lúc máy khách tự cập nhật [27].
+
+Watcher gửi kết quả HTTP kèm mã lượt đã đọc trước khi thử. Dashboard bắt đầu ở trạng thái đang chờ Ops sẵn sàng. Khi nhận HTTP 200 của Alice cho Ops, mã thoát curl bằng 0 và đúng grantId trước hạn, dashboard ghi nhận Ops đã phản hồi cho lượt đó. Danh sách phép thử vẫn ghi kết quả gần nhất, kể cả khi một yêu cầu sau bị lỗi. Nhãn Alice hoặc Bob do người thao tác khai báo, vì vậy cần đối chiếu với danh tính đang bật trong Desktop Edge. Mã HTTP 0 cho biết curl chưa nhận được mã HTTP [27].
+
+**Từ hết hạn đến thu hồi.** Tiến trình trên VM bắt đầu gỡ policy khi hết 60 giây, dù trình duyệt đã đóng. Controller được hỏi lại để xác nhận policy đã biến mất. Nếu thao tác lỗi, dashboard báo đang chờ thu hồi và tiến trình thử lại. Khi kiểm chứng, ghi riêng thời điểm bắt đầu gỡ, thời điểm Controller xác nhận và lần thử HTTP mới đầu tiên không thành công. Các mốc có thể lệch do thời gian xử lý của Controller, đồng bộ máy khách và chu kỳ thử [27].
 
 ### 5.6 Kết quả quan sát trên Kali và Windows
 
@@ -471,26 +504,40 @@ Bảng 14. Kết quả truy cập Portal trên Kali và Windows.
 | Đường trực tiếp | Nginx không mở cổng ra VM. Windows không kết nối được TCP/80, nhưng vẫn kết nối được TCP/1280 và TCP/3022. | TC03, TC08 |
 | Thu hồi và khôi phục | Giữ Alice đang bật. Sau khi gỡ Dial, hai yêu cầu mới thất bại và Router ghi lỗi thiếu chính sách. Cấp lại quyền cho kết quả HTTP 200. | TC07, TC10 |
 
+Ngày 09/12/2026, nhóm chạy thêm JIT01–JIT06 trên cùng cấu hình Kali và Windows. Trước khi duyệt, Alice vào được Portal còn Ops chưa có phản hồi HTTP. Khi policy JIT có hiệu lực, Alice nhận HTTP 200 của Ops. Bob bị chặn dù có kết nối Edge Router. Đóng tab dashboard vẫn cho thấy tiến trình VM bắt đầu gỡ policy ở giây 60 và Controller xác nhận hoàn tất khoảng giây 62. Thu hồi thủ công và hết hạn đều chặn yêu cầu mới tới Ops, trong khi Portal vẫn hoạt động. Nhóm đã chạy nhánh thu hồi thủ công của JIT06 [27].
+
+Ở một lần cấp lại trên bản JIT ban đầu, Ops trả HTTP 200 khoảng 27 giây sau khi Controller xác nhận quyền. Khoảng chờ này làm giảm thời gian thực tế để thao tác trong cửa sổ 60 giây. Bản tối ưu thêm thao tác làm mới dịch vụ và gắn kết quả thử với từng lượt. Bảng 15 trình bày ba lượt đo trên bản tối ưu, từ lúc dashboard trả phản hồi cấp quyền tới lúc dashboard nhận kết quả Ops HTTP 200 của lượt tương ứng [27].
+
+Bảng 15. Thời gian đến phản hồi HTTP 200 của Ops sau khi cấp quyền [27].
+
+| Lượt đo | Độ trễ quan sát (giây) | Đồng hồ còn lại (giây) |
+|---|---:|---:|
+| 1 | 4,044 | 56 |
+| 2 | 1,395 | 59 |
+| 3 | 1,133 | 59 |
+
+Trung vị của ba lượt là 1,395 giây. Đây là thời gian quan sát qua watcher và dashboard, gồm cả chu kỳ thử. Mốc bắt đầu của lần đo ban đầu và ba lượt tối ưu không hoàn toàn trùng nhau. Cỡ mẫu và cách đo chưa đủ để tính mức cải thiện chung hoặc đưa ra cam kết độ trễ. Lượt tối ưu cũng xác nhận Bob vẫn bị chặn, thu hồi chủ động và tự động vẫn chặn yêu cầu mới, và SIGTERM cho phép dashboard chạy nền dọn policy trước khi dừng. Phép thử đóng tab được ghi ở lượt JIT ban đầu [27].
+
+Khi rà soát để hợp nhất, nhóm chạy lại 15 kiểm thử backend và 6 kiểm thử watcher với các biên OpenZiti mô phỏng. Bản hợp nhất giữ mốc HTTP 200 đã xác nhận cho từng lượt trong suốt thời gian còn hiệu lực và hiển thị riêng kết quả thử mới nhất. Phép thử hồi quy bao gồm kết quả đến trễ, cấp lại và kết quả đến đúng lúc hết hạn. Các số đo ở Bảng 15 thuộc lần chạy thực tế của bản tối ưu ngày 09/12/2026.
+
 ### 5.7 Chức năng Zero Trust được kiểm chứng và giới hạn
 
-Quyền vào Portal phụ thuộc vào danh tính và Dial Policy. Khi nhóm gỡ quyền, yêu cầu mới của Alice bị chặn dù danh tính vẫn hoạt động. Lab chưa kiểm tra việc ngắt phiên đã mở, MFA hay trạng thái thiết bị.
+Portal và Ops minh họa hai cách áp dụng quyền tối thiểu trên cùng một máy khách. Alice có thể nhận Dial vào Portal nhưng vẫn phải được duyệt riêng trước khi dùng Ops. Khi gỡ quyền JIT, quyền vào Portal và danh tính Alice vẫn hoạt động. Bob có danh tính hợp lệ và kết nối được Edge Router nhưng thiếu Dial vào Ops [27].
 
-Nhóm đã thử Ops Console với Controller mô phỏng. Sáu phép thử JIT01–JIT06 cho kịch bản cấp quyền 60 giây vẫn chờ chạy trên hạ tầng thật [27].
-
-Bảng 15. Đối chiếu chức năng Zero Trust với phạm vi lab.
+Bảng 16. Đối chiếu chức năng Zero Trust với phạm vi lab.
 
 | Chức năng Zero Trust | Lab tái hiện đến đâu | Phạm vi diễn giải |
 |---|---|---|
 | Xác minh danh tính | Đăng ký Alice và Bob bằng thông tin xác thực OpenZiti. | Minh họa xác thực danh tính kết nối. MFA và trạng thái thiết bị chưa được thử. |
-| Quyền tối thiểu và mặc định từ chối | Alice có Dial, Router có Bind. Bob có danh tính nhưng thiếu Dial. | Kiểm tra quyền vào một dịch vụ. Quyền API và quyền dữ liệu thuộc lớp ứng dụng. |
-| Giới hạn đường truy cập | Nginx nằm trong mạng Docker. Luồng đã được cấp quyền đi qua overlay. | Đối chiếu với đường trực tiếp tới TCP/80. Chưa đo khả năng hạn chế di chuyển ngang giữa nhiều vùng. |
-| Thu hồi theo thay đổi chính sách | Quản trị viên gỡ rồi cấp lại portal-dial. | Kiểm tra yêu cầu mới. Chưa thử phiên đang mở hoặc thay đổi quyền tự động theo rủi ro. |
-| Quan sát | Đối chiếu policy advisor, trạng thái máy khách, nhật ký và kết quả kết nối. | Chưa đánh giá tương quan sự kiện trên SIEM, điều tra tập trung hay thời gian phản ứng. |
+| Quyền tối thiểu và mặc định từ chối | Ops đóng mặc định. Dial tạm thời chỉ cấp cho Alice vào Ops. Router có Bind. | Kiểm tra quyền kết nối theo danh tính và dịch vụ. Quyền API và dữ liệu thuộc lớp ứng dụng. |
+| Phân đoạn theo tài nguyên | Portal và Ops có Dial riêng. Thu hồi Ops giữ nguyên luồng Portal. | Hai Nginx dùng cùng Docker bridge. Chưa thử di chuyển ngang giữa nhiều vùng hạ tầng. |
+| Cấp quyền và thu hồi theo thời gian | Người vận hành duyệt. Dashboard gỡ Dial khi hết 60 giây hoặc có lệnh thu hồi sớm. | Đã thử yêu cầu mới. Cần kiểm chứng phiên đang mở và tự đánh giá lại theo tín hiệu rủi ro trong phép thử riêng. |
+| Quan sát | Nối mốc Controller với mã lượt và kết quả HTTP của Windows. | Nhật ký cục bộ hỗ trợ đối chiếu quyết định và thực thi. Chưa tích hợp SIEM. |
 | Bảo vệ dữ liệu và khả dụng | Backend HTTP trong mạng Docker. Một VM chứa control plane và router. | Chưa đánh giá DLP, mã hóa ở lớp lưu trữ, TLS tới Nginx, dự phòng hoặc phục hồi dịch vụ. |
 
 Nhóm khảo sát các nền tảng thương mại qua tài liệu công bố và chưa thử trực tiếp sáu sản phẩm. Phần thị trường là phân tích định tính. Lộ trình triển khai cổng nội bộ là đề xuất, chưa có dữ liệu dài hạn từ doanh nghiệp.
 
-Lab dùng một VM, một máy Windows và HTTP nội bộ để kiểm tra kết nối. Chưa tích hợp MFA, kiểm tra trạng thái thiết bị, IdP, DLP hoặc SIEM. Kết quả chỉ hỗ trợ kết luận về các quyền và đường truy cập đã thử.
+Lab dùng một VM, một máy Windows và HTTP nội bộ để kiểm tra kết nối. Việc duyệt quyền dựa vào người vận hành và quyền SSH. Lab chưa tích hợp MFA, kiểm tra trạng thái thiết bị, IdP, DLP hoặc SIEM. Bộ đếm nằm trong tiến trình VM, nên việc dừng cưỡng bức hoặc mất VM có thể để lại policy. Khi triển khai thực tế, cần cơ chế hết hạn hoặc đối soát độc lập với tiến trình duyệt, phê duyệt theo vai trò, nhật ký tập trung và phương án thu hồi khi Controller gián đoạn [1, 17, 27].
 
 ### 5.8 Hướng mở rộng phép thử
 
@@ -502,7 +549,7 @@ Lab chỉ kiểm tra yêu cầu mới của Alice sau khi đổi quyền Dial [2
 
 Dùng mốc thời gian và mã yêu cầu để ghép nhật ký PEP với nhật ký ứng dụng. Khi PEP chặn, việc thiếu mã tương ứng ở ứng dụng hỗ trợ kết luận nếu hệ thống thu log đầy đủ. Khi PEP cho qua mà ứng dụng báo lỗi, mã yêu cầu giúp tìm vấn đề ở ứng dụng hoặc backend. Loại token và dữ liệu nhạy cảm khỏi log dùng để chia sẻ, nhưng giữ đủ điều kiện để người khác tái lập phép thử [1, 2, 17].
 
-Ưu tiên chạy Ops Console trên hạ tầng thật. Khi so sánh hiệu năng, dùng cùng máy khách và nội dung phản hồi, rồi ghi số mẫu, trung vị và p95. Khi đo thu hồi, ghi thời điểm đổi policy, lần đầu yêu cầu mới bị chặn và khoảng cách giữa các lần thử. Có thể mở rộng tiếp sang tín hiệu thiết bị, tình huống mất connector và khôi phục Controller.
+Để đánh giá tác động của làm mới dịch vụ, chạy nhiều lượt có và không có refresh trên cùng cấu hình, luân phiên hai điều kiện và dùng cùng mốc thời gian. Ghi số mẫu, trung vị, p95, tỷ lệ yêu cầu hết hạn trước HTTP 200 và chu kỳ thử. Với thu hồi, đo riêng thời gian xác nhận ở Controller và thời gian đến lần đầu yêu cầu mới bị chặn. Thử thêm dừng cưỡng bức dashboard và khởi động lại để kiểm tra cơ chế dọn policy còn sót.
 
 Có thể bổ sung IdP, MFA và tín hiệu thiết bị để thử quyết định theo rủi ro. Một phép thử cụ thể là giữ thông tin xác thực hợp lệ, đổi trạng thái thiết bị và quan sát quyền có thay đổi không.
 
@@ -514,7 +561,7 @@ Một quyết định Zero Trust cần gắn với chủ thể, tài nguyên, h�
 
 Cách triển khai phù hợp là chọn một tài nguyên có nhu cầu rõ, thí điểm trên phạm vi nhỏ rồi dùng kết quả để quyết định có mở rộng không. Khi chọn công cụ, xét cả khả năng tích hợp và công vận hành để biết hạ tầng còn phải đảm nhận phần kiểm soát nào.
 
-Trong lab Portal, Alice truy cập được, Bob thiếu quyền Dial và không truy cập được. Gỡ Dial chặn yêu cầu mới của Alice, còn cấp lại quyền giúp truy cập hoạt động trở lại. Windows cũng không kết nối được trực tiếp tới backend qua cổng TCP/80 trên VM đã thử [27].
+Thử nghiệm OpenZiti cho thấy quyền có thể cấp theo danh tính, dịch vụ và thời gian trên cùng một máy khách. Alice dùng Portal theo policy thường trực và chỉ dùng được Ops khi có quyền JIT. Bob bị chặn khi quyền của Alice còn hiệu lực. Thu hồi sớm hoặc hết hạn chặn yêu cầu mới tới Ops trong khi Portal vẫn hoạt động. Bản tối ưu ghi ba lần Ops phản hồi trong khoảng 1,13 đến 4,04 giây sau phản hồi cấp quyền. Kết quả này phản ánh môi trường và cách đo của lab [27].
 
 ## Tài liệu tham khảo
 
@@ -572,7 +619,7 @@ Các số trong ngoặc vuông dẫn đến tài liệu kiến trúc, tài liệ
 
 [26] OpenZiti. Data Flow Explainer. https://netfoundry.io/docs/openziti/active/learn/core-concepts/data-flow-explainer/
 
-[27] Nhóm triển khai ZeroTrust. Ma trận kiểm thử OpenZiti trên Kali và Windows, ngày 08/12/2026, và trạng thái phần mở rộng JIT. https://github.com/ThanhThuw5206/ZeroTrust/blob/2f3d51427130e1bfefbcbe55c13f0144420aed4c/evidence/TEST_MATRIX.md
+[27] Nhóm triển khai ZeroTrust. Ma trận kiểm thử Portal và Ops Console trên Kali và Windows, ngày 08–09/12/2026. https://github.com/ThanhThuw5206/ZeroTrust/blob/f8f3baab8b733755921cea8a25a439517588c3ba/evidence/TEST_MATRIX.md
 
 [28] Dell’Oro Group. SASE Revenue Grows Above 20 Percent as SD-WAN Reaccelerates in 2Q 2026. 15/09/2026. https://www.delloro.com/newsroom/sase-revenue-grows-above-20-percent-as-sd-wan-reaccelerates-in-2q-2026/
 
@@ -590,7 +637,8 @@ Bảng A.1. Bằng chứng và tình trạng kiểm chứng.
 | Đối chứng | Phản hồi HTTP của Alice và lỗi DNS của Bob | TC05–TC06 đạt |
 | Thay đổi quyền | Yêu cầu mới sau khi thu hồi và khôi phục | TC07 và TC10 đạt |
 | Bằng chứng | Ảnh và nhật ký đã rà thông tin nhạy cảm | TC09 đạt |
-| Ops Console | Các phép thử cấp quyền 60 giây và thu hồi tự động | JIT01–JIT06 chưa chạy trên hạ tầng thật |
+| Ops Console | Cấp quyền 60 giây, đối chứng Bob và thu hồi | JIT01–JIT05 đạt. JIT06 đạt ở nhánh thu hồi thủ công. |
+| Độ trễ JIT | Ba lượt đo từ phản hồi cấp quyền đến lúc dashboard xác nhận HTTP 200 | Đã ghi số liệu trên bản tối ưu f8f3baa. |
 
 Ma trận kiểm thử [27] ghi phiên bản, thời điểm chạy và đường dẫn tới bằng chứng. Nhóm giữ các tệp gốc cục bộ. Có thể tái lập theo hướng dẫn trong docs/DEPLOYMENT_RUNBOOK.md.
 

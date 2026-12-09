@@ -131,8 +131,8 @@
       "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/openziti/scripts/04-policy-toggle.sh"
     },
     "27": {
-      "title": "Ma trận kiểm thử OpenZiti trên Kali và Windows, ngày 08/12/2026, và trạng thái phần mở rộng JIT.",
-      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/2f3d51427130e1bfefbcbe55c13f0144420aed4c/evidence/TEST_MATRIX.md"
+      "title": "Ma trận kiểm thử Portal và Ops Console trên Kali và Windows, ngày 08–09/12/2026.",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/f8f3baab8b733755921cea8a25a439517588c3ba/evidence/TEST_MATRIX.md"
     },
     "28": {
       "title": "Dell’Oro Group. SASE Revenue Grows Above 20 Percent as SD-WAN Reaccelerates in 2Q 2026. 15/09/2026.",
@@ -542,7 +542,8 @@
       "section": "5.1 Mục tiêu, phạm vi và lựa chọn mã nguồn mở",
       "sources": [
         "6",
-        "repo-config"
+        "repo-config",
+        "27"
       ],
       "locator": "Service policies và script 02-configure-demo.sh",
       "note": "Các vai trò lấy từ cấu hình. Kết quả quan sát được trình bày tại mục 5.6."
@@ -553,7 +554,8 @@
         "repo-env",
         "repo-compose",
         "repo-config",
-        "22"
+        "22",
+        "27"
       ],
       "locator": "Cổng quảng bá, host.v1, Docker run và Docker port publishing",
       "note": "Các giá trị cổng và tên đối tượng lấy từ mã dự án, không phải cổng bắt buộc của mọi OpenZiti. Không publish port không bảo đảm chặn direct routing trong mọi chế độ Docker."
@@ -564,7 +566,8 @@
         "repo-config",
         "3",
         "4",
-        "6"
+        "6",
+        "27"
       ],
       "locator": "Các lệnh tạo identity, config, service, Dial và Bind",
       "note": "Bảng ghi ý định của script. Quyền hiệu lực còn phụ thuộc đối tượng đã tồn tại, policy khác và router hoạt động."
@@ -584,9 +587,9 @@
       "sources": [
         "27"
       ],
-      "locator": "Trạng thái thực tế trong TEST_MATRIX.md",
-      "note": "Ma trận ghi kết quả thực nghiệm ngày 08/12/2026.",
-      "review_date": "09/12/2026"
+      "locator": "TC01–TC10, JIT01–JIT06 và Kiểm tra bản tối ưu local",
+      "note": "Ma trận ghi các lần chạy trên Kali và Windows ngày 08–09/12/2026. Số liệu độ trễ thuộc bản tối ưu f8f3baa.",
+      "review_date": "10/12/2026"
     },
     {
       "section": "4.1 Ưu điểm về quyền tối thiểu và giới hạn ảnh hưởng",
@@ -606,8 +609,8 @@
         "27"
       ],
       "locator": "Tổng hợp các chương 1 đến 5",
-      "note": "Kết luận thực nghiệm giới hạn ở cấu hình OpenZiti Portal đã chạy.",
-      "review_date": "09/12/2026"
+      "note": "Kết luận thực nghiệm giới hạn ở các chính sách và đường truy cập Portal, Ops đã thử.",
+      "review_date": "10/12/2026"
     },
     {
       "section": "5.7 Chức năng Zero Trust được kiểm chứng và giới hạn",
@@ -641,9 +644,9 @@
       "sources": [
         "27"
       ],
-      "locator": "TC01 đến TC10",
-      "note": "TC01–TC10 là demo gốc. JIT01–JIT06 thuộc phần mở rộng.",
-      "review_date": "09/12/2026"
+      "locator": "TC01–TC10, JIT01–JIT06 và Kiểm tra bản tối ưu local",
+      "note": "Ma trận ghi các tệp bằng chứng lưu cục bộ. JIT06 đã kiểm tra thu hồi thủ công.",
+      "review_date": "10/12/2026"
     },
     {
       "section": "Phụ lục B. Danh mục thuật ngữ",
@@ -706,13 +709,13 @@
     },
     {
       "section": "5.7 Chức năng Zero Trust được kiểm chứng và giới hạn",
-      "locator": "Runbook và ma trận thử nghiệm của repo",
+      "locator": "Ma trận thử nghiệm, phần Kiểm thử mở rộng JIT",
       "sources": [
         "27"
       ],
-      "note": "Tách kết quả Portal trên hạ tầng thật khỏi phần mở rộng JIT chỉ thử với Controller mô phỏng.",
-      "review_date": "09/12/2026",
-      "anchor": "Quyền vào Portal phụ thuộc vào danh tính và Dial Policy. Khi nhóm gỡ quyền, yêu cầu mới của Alice bị chặn dù danh tính vẫn hoạt động. Lab chưa kiểm tra việc ngắt phiên đã mở, MFA hay trạng thái thiết bị."
+      "note": "Hết thời gian cấp quyền không tương đương với thời điểm Controller xác nhận gỡ policy. Kết quả HTTP áp dụng cho yêu cầu mới.",
+      "review_date": "10/12/2026",
+      "anchor": "Portal và Ops minh họa hai cách áp dụng quyền tối thiểu trên cùng một máy khách. Alice có thể nhận Dial vào Portal nhưng vẫn phải được duyệt riêng trước khi dùng Ops. Khi gỡ quyền JIT, quyền vào Portal và danh tính Alice vẫn hoạt động. Bob có danh tính hợp lệ và kết nối được Edge Router nhưng thiếu Dial vào Ops [27]."
     },
     {
       "section": "3.3 Quy mô tham chiếu và giới hạn số liệu",

@@ -34,7 +34,7 @@ def deployment_figures():
     surface, private = '#EAF2FA', '#E8F4F1'
 
     enterprise = Image.new('RGB', (1600, 625), 'white')
-    lab = Image.new('RGB', (1600, 645), 'white')
+    lab = Image.new('RGB', (1600, 756), 'white')
 
     def box(draw, bounds, title, *details, fill=surface):
         x0, y0, x1, y1 = bounds
@@ -75,22 +75,26 @@ def deployment_figures():
     enterprise.save(ASSETS / 'zero_trust_enterprise.png')
 
     draw = ImageDraw.Draw(lab)
-    draw.rounded_rectangle((678, 18, 1572, 628), radius=24, fill='#F5F8FB', outline='#8094A7', width=3)
+    draw.rounded_rectangle((650, 18, 1572, 738), radius=24, fill='#F5F8FB', outline='#8094A7', width=3)
     label(draw, (1125, 40), 'Linux VM', is_bold=True)
-    draw.rounded_rectangle((713, 103, 1539, 593), radius=20, fill='white', outline='#8094A7', width=3)
-    label(draw, (1126, 124), 'Docker bridge')
-    box(draw, (29, 214, 404, 458), 'Windows client', 'Ziti Desktop Edge', 'Alice hoặc Bob')
-    box(draw, (742, 185, 1506, 306), 'Controller và ZAC', 'Xác thực, quản lý danh tính và policy', fill=private)
-    box(draw, (742, 396, 1100, 550), 'Edge Router', 'Tunneler có Bind', 'service portal-zt')
-    box(draw, (1194, 396, 1506, 550), 'Nginx', 'zt-demo-web:80', 'Không publish cổng')
-    arrow(draw, (404, 246), (742, 246), control)
-    label(draw, (535, 194), 'TCP 1280', control)
-    draw.line(((404, 419), (540, 419), (540, 475)), fill=ink, width=5)
-    arrow(draw, (540, 475), (742, 475))
-    label(draw, (590, 510), 'TCP 3022')
-    arrow(draw, (921, 306), (921, 396), control)
-    arrow(draw, (1100, 475), (1194, 475))
-    label(draw, (295, 520), 'portal.ziti.internal')
+    draw.rounded_rectangle((680, 273, 1540, 707), radius=20, fill='white', outline='#8094A7', width=3)
+    label(draw, (832, 287), 'Docker bridge')
+    box(draw, (29, 85, 404, 218), 'Windows', 'Trình duyệt và watcher')
+    box(draw, (29, 345, 404, 608), 'Ziti Desktop Edge', 'Alice hoặc Bob', 'portal.ziti.internal', 'ops.ziti.internal')
+    box(draw, (709, 85, 1510, 218), 'Dashboard JIT', '127.0.0.1:8787', fill=private)
+    box(draw, (709, 335, 1510, 450), 'Controller và ZAC', 'Danh tính và policy', fill=private)
+    box(draw, (709, 502, 1050, 671), 'Edge Router', 'Tunneler có Bind')
+    box(draw, (1164, 492, 1510, 681), 'Nginx', 'zt-demo-web:80', 'zt-demo-ops:80', 'Không publish cổng')
+    arrow(draw, (404, 151), (709, 151), control)
+    label(draw, (526, 107), 'SSH tunnel', control)
+    arrow(draw, (1110, 218), (1110, 335), control)
+    label(draw, (1305, 237), 'OpenZiti CLI', control)
+    arrow(draw, (404, 394), (709, 394), control)
+    label(draw, (526, 351), 'TCP 1280', control)
+    arrow(draw, (404, 587), (709, 587))
+    label(draw, (526, 544), 'TCP 3022')
+    arrow(draw, (880, 450), (880, 502), control)
+    arrow(draw, (1050, 587), (1164, 587))
     lab.save(ASSETS / 'openziti_lab_deployment.png')
 
 
@@ -104,6 +108,7 @@ def add_table(doc, rows):
         widths=[3.2,7.1,6.0]
     if rows[0] == ['Phép thử', 'Kết quả quan sát', 'Ma trận']:
         widths=[3.9,9.9,2.5]
+    keep_together = rows[0][0] == 'Lượt đo'
     if n==2: widths=[4.1,12.2]
     for c,w in zip(t.columns,widths):c.width=Cm(w)
     props=t._tbl.tblPr
@@ -126,7 +131,7 @@ def add_table(doc, rows):
             cell=row.cells[ci];cell.width=Cm(widths[ci]);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
             p=cell.paragraphs[0]
             p.style='Report Table Text'
-            if ri == 0:
+            if ri == 0 or (keep_together and ri < len(rows) - 1):
                 p.paragraph_format.keep_with_next = True
             r=p.add_run(val);r.bold=ri==0
             if ri==0:
