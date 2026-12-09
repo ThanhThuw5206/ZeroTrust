@@ -2,13 +2,13 @@
 
 ## Tóm tắt
 
-Kiến trúc Zero Trust kiểm soát truy cập theo tài nguyên, dựa trên danh tính, chính sách và các tín hiệu rủi ro thay vì suy ra quyền từ vị trí mạng. Bài viết tổng hợp mô hình quyết định của NIST và các nhóm năng lực của CISA, sau đó đề xuất phương án đưa một cổng nội bộ lên mô hình truy cập theo dịch vụ. Phương án bao gồm kiểm kê đường truy cập, thiết kế chính sách, triển khai thí điểm, cắt đường truy cập trực tiếp và vận hành sau chuyển đổi. Nghiên cứu tình huống sử dụng OpenZiti, một máy ảo Linux và máy khách Windows để khảo sát xác thực danh tính, giới hạn quyền kết nối và thu hồi quyền cho yêu cầu mới. Phân tích cấu hình xác định các cơ chế cần quan sát. Kết quả khi chạy hệ thống chưa được thu thập, vì vậy bài viết phân biệt các giả thuyết thực nghiệm với những gì cấu hình thể hiện.
+Kiến trúc Zero Trust kiểm soát truy cập theo tài nguyên, dựa trên danh tính, chính sách và các tín hiệu rủi ro thay vì suy ra quyền từ vị trí mạng. Bài viết tổng hợp mô hình quyết định của NIST và các nhóm năng lực của CISA, sau đó đề xuất phương án đưa một cổng nội bộ lên mô hình truy cập theo dịch vụ. Phương án bao gồm kiểm kê đường truy cập, thiết kế chính sách, triển khai thí điểm, cắt đường truy cập trực tiếp và vận hành sau chuyển đổi. Nghiên cứu tình huống dùng OpenZiti, một máy ảo Linux và một máy khách Windows. Trên cùng máy khách, Alice truy cập được Portal, Bob thiếu quyền Dial nên không truy cập được. Thu hồi quyền Dial chặn yêu cầu mới của Alice. Portal truy cập được trở lại sau khi khôi phục quyền [27].
 
 **Từ khóa.** Zero Trust, ZTNA, OpenZiti, kiểm soát truy cập theo dịch vụ, quyền tối thiểu.
 
 ## Cấu trúc báo cáo
 
-Chương 1 xác định câu hỏi và phương pháp nghiên cứu. Chương 2–4 trình bày nguyên tắc, kiến trúc và cơ chế thực thi. Chương 5–6 khảo sát giải pháp, lợi ích và đánh đổi. Chương 7 phát triển phương án triển khai cổng nội bộ. Chương 8 trình bày mô hình OpenZiti và phạm vi chức năng tái hiện. Chương 9–11 trình bày phương pháp thực nghiệm, giới hạn và kết luận. Phụ lục cung cấp ma trận bằng chứng và thuật ngữ.
+Chương 1 xác định câu hỏi và phương pháp nghiên cứu. Chương 2–4 trình bày nguyên tắc, kiến trúc và cơ chế thực thi. Chương 5–6 khảo sát giải pháp, lợi ích và đánh đổi. Chương 7 phát triển phương án triển khai cổng nội bộ. Chương 8 trình bày mô hình OpenZiti và phạm vi chức năng tái hiện. Chương 9–11 trình bày kết quả kiểm chứng, giới hạn và kết luận. Phụ lục cung cấp ma trận bằng chứng và thuật ngữ.
 
 ## Mục lục
 
@@ -21,7 +21,7 @@ Chương 1 xác định câu hỏi và phương pháp nghiên cứu. Chương 2�
 - [Chương 6. Nhu cầu áp dụng và các đánh đổi](#chương-6-nhu-cầu-áp-dụng-và-các-đánh-đổi)
 - [Chương 7. Lộ trình áp dụng Zero Trust](#chương-7-lộ-trình-áp-dụng-zero-trust)
 - [Chương 8. Minh họa kiểm soát truy cập bằng OpenZiti](#chương-8-minh-họa-kiểm-soát-truy-cập-bằng-openziti)
-- [Chương 9. Phương pháp thực nghiệm và diễn giải kết quả](#chương-9-phương-pháp-thực-nghiệm-và-diễn-giải-kết-quả)
+- [Chương 9. Kết quả kiểm chứng demo](#chương-9-kết-quả-kiểm-chứng-demo)
 - [Chương 10. Thảo luận và giới hạn nghiên cứu](#chương-10-thảo-luận-và-giới-hạn-nghiên-cứu)
 - [Chương 11. Kết luận và hướng phát triển](#chương-11-kết-luận-và-hướng-phát-triển)
 - [Tài liệu tham khảo](#tài-liệu-tham-khảo)
@@ -565,9 +565,7 @@ Lỗi Bob chỉ có giá trị khi hạ tầng hoạt động và Alice đã tru
 
 ### 8.5 Trạng thái và giá trị minh họa
 
-Repository hiện có script triển khai và kiểm thử hỗ trợ, nhưng TC01 đến TC10 vẫn NOT RUN. Không có bằng chứng để kết luận Alice đã truy cập thành công, Bob đã bị chặn hoặc thu hồi đã có hiệu lực. Kết quả kỳ vọng chỉ xác định cách đánh giá, không thay thế quan sát thực tế.
-
-Nếu hoàn thành kiểm chứng, phần minh họa có thể hỗ trợ lập luận rằng identity và quyền service là hai điều kiện khác nhau, đồng thời giảm một đường vào backend bằng cách không publish cổng. Nó vẫn không chứng minh MFA, posture, DLP, bảo mật ứng dụng hoặc khả năng vận hành production.
+Lab Portal đã được chạy trên Kali và Windows. Chương 9 trình bày kết quả quan sát đối với quyền Dial và đường kết nối tới backend. Các phép thử này giới hạn ở truy cập dịch vụ và yêu cầu mới sau khi thay đổi policy [27].
 
 ### 8.6 Các chức năng Zero Trust được tái hiện
 
@@ -624,7 +622,7 @@ bash lab/openziti/scripts/04-policy-toggle.sh restore
 bash lab/openziti/scripts/05-collect-evidence.sh
 ```
 
-Khi kết thúc, đối chiếu trạng thái client và log với từng phép thử trong Phụ lục A. Lưu riêng các ảnh thực nghiệm với thời điểm và điều kiện đi kèm. Các Hình 1–3 là sơ đồ thiết kế. Ảnh chụp chạy thật cần được thêm sau khi nhóm có bằng chứng và đã rà soát nội dung nhạy cảm.
+Khi kết thúc, đối chiếu trạng thái client và log với từng phép thử trong Phụ lục A. Các Hình 1–3 là sơ đồ thiết kế. Đường dẫn đến ảnh và log của lần chạy được ghi trong ma trận kiểm thử [27].
 
 ### 8.8 Luồng Alice, Bob và các điểm quan sát
 
@@ -643,46 +641,26 @@ Bảng 17. Điểm quan sát và bằng chứng trong lab.
 | Máy khách HTTP | URL, mã HTTP hoặc loại lỗi, lần thử mới | Xác định hành vi nhìn từ client và điểm cần đối chiếu thêm. |
 | Docker và Nginx | Kiểm tra HTTP nội bộ, PortBindings và log đã lọc | Xác định backend còn hoạt động, cấu hình publish và yêu cầu quan sát được. |
 
-## Chương 9. Phương pháp thực nghiệm và diễn giải kết quả
+## Chương 9. Kết quả kiểm chứng demo
 
-### 9.1 Giả thuyết và cách kiểm soát biến
+### 9.1 Kết quả lab Portal
 
-H1 dự đoán sự khác nhau giữa danh tính hợp lệ có Dial và danh tính hợp lệ thiếu Dial. H2 dự đoán Nginx nhận HTTP trong mạng Docker trong khi Windows không kết nối trực tiếp tới cổng HTTP của VM. H3 dự đoán khả năng truy cập của Alice thay đổi khi quyền Dial bị thu hồi và được khôi phục. H1 và H3 có đối chứng dương để phân biệt tác động chính sách với lỗi hạ tầng. H2 kết hợp quan sát cấu hình host port với phép thử kết nối.
+Lab được chạy ngày 08/12/2026 trên một VM Kali dùng OpenZiti v2.0.9 và một máy khách Windows dùng Ziti Desktop Edge 2.12.0.0. Nhóm ghi nhận TC01–TC10 đều đạt. Bảng 18 tóm tắt các phép thử trực tiếp liên quan đến kiểm soát truy cập [27].
 
-Giữ nguyên máy Windows, VM, URL, nội dung trang, phiên bản client và đường mạng trong chuỗi Alice/Bob/Alice. Ghi lại identity đang bật trước mỗi phép thử và kiểm tra Bob đã xác thực được với Controller. Giữ nguyên identity Alice và topology trong chuỗi trước thu hồi, sau thu hồi và sau khôi phục. Một lỗi DNS riêng lẻ không đủ xác định vì sao kết nối thất bại. Cần đối chiếu trạng thái client, khả năng truy cập Controller, policy advisor và kết quả Alice trên cùng hạ tầng.
+Bảng 18. Kết quả truy cập Portal trên Kali và Windows.
 
-### 9.2 Trình tự và bằng chứng cho từng phép thử
-
-Trên Linux VM, nhóm chọn địa chỉ IP/DNS để Windows truy cập được hai cổng của OpenZiti. Chạy demo.sh lần đầu để tạo lab.env, điền địa chỉ quảng bá rồi chạy lại. Script dựng quickstart, tạo backend, service, policy và các JWT. Sau khi hạ tầng sẵn sàng, kiểm tra HTTP nội bộ và PortBindings, ghi phiên bản cùng image digest. Trên Windows, cài Desktop Edge, enroll từng identity và chỉ bật một identity ở mỗi lần thử. Hướng dẫn đầy đủ nằm trong DEPLOYMENT_RUNBOOK.md [14].
-
-Bảng 18. Thiết kế phép thử và dữ liệu cần quan sát.
-
-| Phép thử | Cách cô lập biến | Dấu hiệu kỳ vọng và bằng chứng |
+| Phép thử | Kết quả quan sát | Ma trận |
 |---|---|---|
-| Đường trực tiếp | Xác nhận Nginx hoạt động trong Docker. So docker port và phép thử TCP/80 từ Windows với TCP 1280/3022 đang hoạt động. | Backend không có cổng publish, Windows không kết nối được VM qua TCP/80. Lưu kết quả cả bên VM lẫn Windows. |
-| Alice và Bob | Giữ nguyên máy, URL, backend và đường mạng. Chỉ bật Alice rồi chỉ bật Bob. Xác nhận Alice truy cập được trên cùng hệ thống trước khi diễn giải kết quả Bob. | Alice nhận phản hồi HTTP thành công. Bob vẫn có identity hợp lệ nhưng không thiết lập được service session. Lưu trạng thái identity, policy advisor và phản hồi client. |
-| Thu hồi và khôi phục | Giữ Alice, xóa portal-dial, tạo kết nối mới. Khôi phục policy và thử lại. | Chuỗi kỳ vọng là thành công, bị từ chối, rồi thành công. Lưu thời điểm, trạng thái policy và từng lần thử. |
-| Quan sát | Ghép dấu thời gian của máy khách với ảnh ZAC, policy advisor và log đã rà soát. | Có bằng chứng cho danh tính, quyền và kết quả. Log lab chỉ hỗ trợ điều tra phạm vi thử nghiệm. |
+| Kiểm tra quyền | Alice có Dial, Bob không được cấp Dial, router có Bind. | TC04 |
+| Đối chứng Alice và Bob | Alice nhận HTTP 200. Khi chỉ bật Bob, hai yêu cầu lỗi DNS. Alice truy cập lại được khi bật lại trên cùng hạ tầng. | TC05–TC06 |
+| Đường trực tiếp | Nginx không có cổng publish. Windows không kết nối được TCP/80 của VM, còn TCP/1280 và TCP/3022 vẫn truy cập được. | TC03, TC08 |
+| Thu hồi và khôi phục | Khi Alice vẫn bật, hai yêu cầu mới thất bại sau khi gỡ quyền Dial. Router ghi nhận lỗi thiếu policy. Sau khi khôi phục, Alice nhận lại HTTP 200. | TC07, TC10 |
 
-Lỗi DNS, timeout hoặc service unavailable ở Bob chỉ có ý nghĩa khi đã kiểm tra đối chứng dương của Alice và xác nhận Bob đang kết nối Controller. Thử trên cùng một Windows giúp giữ đường mạng cố định. Nó vẫn giới hạn khả năng suy rộng sang nhiều thiết bị. Việc xóa portal-dial thu hồi quyền của mọi identity do policy đó chọn. Phép thử ở đây đo yêu cầu mới, còn kết thúc phiên đang mở là một quan sát riêng.
+### 9.2 Kết luận và phạm vi kiểm chứng
 
-### 9.3 Phương pháp đo độ trễ và thời gian thu hồi
+Quyền vào Portal thay đổi theo danh tính và Dial Policy. Thu hồi quyền chặn yêu cầu mới của Alice mà không cần vô hiệu hóa identity. Phép thử chưa đánh giá phiên đang mở, MFA hoặc trạng thái thiết bị.
 
-Có thể đo độ trễ bằng cùng một máy Windows, lệnh HTTP, trang Nginx và cấu hình mạng, với mỗi yêu cầu tạo kết nối mới nếu mục tiêu là đo chi phí thiết lập. Tách thời gian kết nối khỏi tổng thời gian phản hồi khi công cụ cung cấp cả hai. Ghi số lần thử, cách xử lý yêu cầu thất bại, trung vị và p95. So sánh hiệu năng với một đường cơ sở chỉ khi hai phép đo có điều kiện tương thích và đường cơ sở được dựng trong môi trường được kiểm soát riêng.
-
-Để đo thời gian thu hồi, ghi thời điểm thay đổi policy được xác nhận và thời điểm đầu tiên một yêu cầu mới của Alice bị chặn. Nếu thử theo chu kỳ, báo cả khoảng cách giữa các lần thử vì nó giới hạn độ phân giải của phép đo. Đối với một kết nối đang mở, giữ một phiên thử riêng và ghi thời điểm circuit đóng hoặc phiên còn hoạt động. Hai kết quả trả lời hai câu hỏi khác nhau. Ghi lỗi, lần lặp và giới hạn công cụ cùng dữ liệu quan sát.
-
-### 9.4 Tình trạng dữ liệu và giới hạn kết luận
-
-Ma trận TC01–TC10 vẫn ghi NOT RUN [14]. Bằng chứng hiện có là cấu hình và mã hỗ trợ chạy lại. Các dấu hiệu trong Bảng 18 là dự đoán dùng để thiết kế phép thử. Có thể dùng ma trận ở Phụ lục A để đối chiếu bằng chứng khi lab được chạy. Cần giữ riêng trường hợp bị chặn bởi policy, trường hợp hạ tầng không sẵn sàng và trường hợp chưa thử.
-
-### 9.5 Ghi dữ liệu và xử lý kết quả không nhất quán
-
-Mỗi lần thử ghi cùng một tập trường gồm mã phép thử, phiên bản và image digest, thời gian có múi giờ, VM và client dùng trong thử nghiệm, identity đang bật, trạng thái policy, lệnh hoặc thao tác, mã phản hồi hoặc lỗi và liên kết đến bằng chứng. Khi đối chiếu log giữa Windows và VM, hai đồng hồ cần có mốc thời gian nhất quán hoặc phải ghi độ lệch ước lượng. Ghi kết quả theo lần thử trước khi tổng hợp để phân biệt lần thất bại do quá trình khởi động, do đường mạng hoặc do thay đổi policy.
-
-Một lần thử Bob bị từ chối và Alice thành công có thể hỗ trợ giả thuyết H1. Nếu cả hai thất bại, dữ liệu chỉ cho biết kết nối chưa hoạt động trong điều kiện đó. Khi lặp lại, giữ các điều kiện chính và ghi rõ những gì đã sửa. Nếu sau revoke kết quả xen kẽ giữa thành công và thất bại, ghi toàn bộ chuỗi yêu cầu, kiểm tra yêu cầu cũ và mới, kiểm tra hiện diện của chính sách khác rồi mới diễn giải. Nếu TCP/80 của VM mở do một dịch vụ ngoài lab, đối chiếu phản hồi hoặc cấu hình để xác định chủ thể đang phục vụ tại cổng đó.
-
-Khi đã có dữ liệu, trình bày mỗi giả thuyết cùng các phép thử điều kiện tiên quyết, kết quả quan sát được và cách diễn giải. Giữ các lần thử thất bại trong nhật ký để người đọc hiểu những điều kiện nào làm thay đổi kết quả. Phụ lục A tóm tắt phạm vi bằng chứng, còn log chia sẻ cần lược bỏ thông tin xác thực và chỉ trích phần liên quan.
+Ops Console mới được thử với Controller mô phỏng. Kịch bản cấp quyền 60 giây trên hạ tầng thật vẫn chưa chạy (JIT01–JIT06) [27].
 
 ## Chương 10. Thảo luận và giới hạn nghiên cứu
 
@@ -696,7 +674,7 @@ Giá trị chính được phân tích trong bài viết là chuyển câu hỏi
 
 RQ1 được làm rõ qua việc vị trí mạng không mô tả đầy đủ danh tính, trạng thái và nhu cầu sử dụng. RQ2 được giải thích bằng tách vai trò quyết định, điều phối và thực thi cùng luồng thông tin hỗ trợ. RQ3 cho thấy cần phối hợp quản lý identity, thiết bị, truy cập ứng dụng, bảo vệ dữ liệu và quan sát.
 
-Đối với RQ4, lợi ích dự kiến là giới hạn phạm vi quyền và cải thiện khả năng giải thích quyết định; đánh đổi gồm tích hợp, quản lý tín hiệu, tính sẵn sàng và chi phí vận hành. Đối với RQ5, OpenZiti tạo tình huống minh họa identity và quyền service; hiệu quả thực tế của lab vẫn chờ bằng chứng chạy thử.
+Đối với RQ4, lợi ích dự kiến là giới hạn phạm vi quyền và cải thiện khả năng giải thích quyết định. Các đánh đổi gồm tích hợp, quản lý tín hiệu, tính sẵn sàng và chi phí vận hành. Đối với RQ5, kết quả Portal cho thấy việc kiểm tra danh tính và quyền theo dịch vụ có thể cho hai kết quả khác nhau trên cùng một máy khách [27].
 
 ### 10.3 Hạn chế của nghiên cứu
 
@@ -712,11 +690,11 @@ Do đó khả năng áp dụng không chỉ phụ thuộc tính năng nền tả
 
 ### 10.5 Chuyển kết quả của lab thành câu hỏi triển khai
 
-Nếu kết quả Alice/Bob đúng như dự kiến, thiết kế lab cho thấy hai danh tính hợp lệ trên cùng một máy có thể nhận hai kết quả khác nhau khi yêu cầu cùng một dịch vụ. Để áp dụng kết luận này vào cổng hồ sơ, cần chuyển từ một service đại diện sang danh mục tài nguyên thực tế. Một danh tính được mở cổng hồ sơ có thể cần thêm API đính kèm trên một hostname khác, nhưng không cần giao diện quản trị. Khi đặt cả cổng và giao diện quản trị dưới cùng một chính sách kết nối, việc quan sát Alice thành công ở lab không giúp phát hiện quyền thừa đó. Kiểm thử trên nhiều service sẽ cho biết phạm vi cấp quyền có phân biệt được các luồng hay không.
+Kết quả Alice/Bob cho thấy hai danh tính hợp lệ trên cùng một máy có thể nhận hai kết quả khác nhau khi yêu cầu cùng một dịch vụ [27]. Để áp dụng kết luận này vào cổng hồ sơ, cần chuyển từ một service đại diện sang danh mục tài nguyên thực tế. Một danh tính được mở cổng hồ sơ có thể cần thêm API đính kèm trên một hostname khác, nhưng không cần giao diện quản trị. Khi đặt cả cổng và giao diện quản trị dưới cùng một chính sách kết nối, việc quan sát Alice thành công ở lab không giúp phát hiện quyền thừa đó. Kiểm thử trên nhiều service sẽ cho biết phạm vi cấp quyền có phân biệt được các luồng hay không.
 
 Phép thử TCP/80 trên Windows cũng đặt ra câu hỏi về phạm vi quan sát. Nó kiểm tra một nguồn, một địa chỉ và một cổng. Trong doanh nghiệp, hệ thống có thể có thêm địa chỉ nội bộ, một proxy dành cho vận hành, đường đi từ mạng của connector hoặc đường tích hợp API. Nhóm có thể lập ma trận nguồn và đích được phép rồi thực hiện đối chứng ở mỗi vùng liên quan. Nếu một luồng tích hợp hợp lệ buộc phải tiếp cận backend theo đường riêng, ghi chủ sở hữu và kiểm soát của luồng đó. Kết quả về giảm bề mặt tiếp cận cần nêu rõ những đường đã kiểm tra và các đường còn được giữ cho nghiệp vụ.
 
-Một thay đổi policy có thể ảnh hưởng người dùng đồng thời ở nhiều phiên. Lab mới dự kiến kiểm tra yêu cầu mới của Alice sau khi quyền Dial thay đổi. Trong doanh nghiệp, quyết định ứng cứu còn phụ thuộc vào phiên tải tệp, kết nối API dài và thời điểm điểm thực thi nhận trạng thái đã cập nhật. Thử nghiệm tiếp theo có thể giữ một kết nối đang mở, chạy riêng loạt yêu cầu tạo kết nối mới, rồi ghi trạng thái của hai luồng trên cùng dòng thời gian. Khi thêm tín hiệu thiết bị, vẫn dùng thiết kế đối chứng này và chỉ thay điều kiện posture. Nhờ vậy có thể phân biệt chặn vì đổi nhóm quyền với chặn vì dữ liệu thiết bị.
+Một thay đổi policy có thể ảnh hưởng người dùng đồng thời ở nhiều phiên. Lab đã kiểm tra yêu cầu mới của Alice sau khi quyền Dial thay đổi [27]. Trong doanh nghiệp, quyết định ứng cứu còn phụ thuộc vào phiên tải tệp, kết nối API dài và thời điểm điểm thực thi nhận trạng thái đã cập nhật. Thử nghiệm tiếp theo có thể giữ một kết nối đang mở, chạy riêng loạt yêu cầu tạo kết nối mới, rồi ghi trạng thái của hai luồng trên cùng dòng thời gian. Khi thêm tín hiệu thiết bị, vẫn dùng thiết kế đối chứng này và chỉ thay điều kiện posture. Nhờ vậy có thể phân biệt chặn vì đổi nhóm quyền với chặn vì dữ liệu thiết bị.
 
 Để mở rộng phần quan sát, bản ghi của điểm thực thi cần ghép được với log ứng dụng bằng dấu thời gian và một mã yêu cầu phù hợp. Khi PEP từ chối, việc không thấy mã yêu cầu trong log ứng dụng là một dấu hiệu hỗ trợ nếu hệ thống log đang thu đủ dữ liệu. Khi PEP cho phép nhưng ứng dụng trả lỗi, mã yêu cầu giúp xác định lỗi tại lớp nghiệp vụ hoặc phụ thuộc backend. Thiết kế thu thập cần loại bỏ token và giá trị nhạy cảm, đồng thời giữ đủ ngữ cảnh để một người khác có thể lặp lại phép thử. Trong một chương trình Zero Trust, so sánh các mốc này qua nhiều đợt giúp phát hiện nơi thực thi khác với chính sách đã duyệt [1, 2, 17].
 
@@ -728,7 +706,7 @@ Bài viết tổng hợp nội dung nghiên cứu Zero Trust từ vấn đề ti
 
 Báo cáo khảo sát sáu hệ sinh thái giải pháp, trình bày lợi ích và đánh đổi, đồng thời đề xuất lộ trình bắt đầu từ tài nguyên có phạm vi rõ để thí điểm và đánh giá. Không có một cấu hình hoặc sản phẩm đơn lẻ tự thay thế toàn bộ chương trình Zero Trust.
 
-OpenZiti được dùng làm minh họa cho truy cập service dựa trên identity và policy. Phần mã và phương pháp kiểm chứng đã có trong repository, còn kết quả runtime chưa được xác nhận. Kết luận thực nghiệm chỉ được bổ sung sau khi hoàn tất các bài thử và lưu bằng chứng tương ứng.
+Kết quả lab Portal xác nhận quyền kết nối phụ thuộc vào danh tính và Dial Policy trong cấu hình đã thử. Khi gỡ hoặc khôi phục quyền Dial, hành vi của yêu cầu mới thay đổi tương ứng. Phép thử TCP/80 và kiểm tra Docker cũng xác nhận backend không có đường HTTP trực tiếp qua cổng host được thử [27].
 
 ### 11.2 Hướng nghiên cứu tiếp theo
 
@@ -738,7 +716,7 @@ Hướng thứ hai là nghiên cứu workload identity, nhiều ứng dụng và
 
 ### 11.3 Thứ tự mở rộng nghiên cứu
 
-Bước đầu là chạy lại chuỗi đối chứng và thu hồi trên môi trường đã ghi phiên bản. Sau đó thêm service thứ hai để kiểm tra quyền chéo, rồi mới bổ sung IdP và tín hiệu posture để cô lập ảnh hưởng của từng điều kiện. Một nghiên cứu triển khai dài hơn cần thêm kịch bản mất connector, khôi phục Controller và dữ liệu vận hành theo thời gian để đánh giá hiệu quả ngoài cấu hình một VM.
+Bước tiếp theo là kiểm chứng Ops Console trên hạ tầng thật. Khi đo hiệu năng, dùng cùng máy khách và nội dung phản hồi, rồi ghi số mẫu, trung vị và p95. Để đo độ trễ thu hồi, ghi thời điểm thay đổi policy và lần đầu yêu cầu mới bị chặn, cùng khoảng cách giữa các lần thử. Sau đó có thể bổ sung IdP và tín hiệu posture hoặc thử mất connector và khôi phục Controller để đánh giá khả năng vận hành ngoài cấu hình một VM.
 
 ## Tài liệu tham khảo
 
@@ -796,20 +774,23 @@ Danh mục kết hợp tài liệu kiến trúc, tài liệu kỹ thuật và m�
 
 [26] OpenZiti. Data Flow Explainer. https://netfoundry.io/docs/openziti/active/learn/core-concepts/data-flow-explainer/
 
+[27] Nhóm triển khai ZeroTrust. Ma trận kiểm thử OpenZiti trên Kali và Windows, ngày 08/12/2026, và trạng thái phần mở rộng JIT. https://github.com/ThanhThuw5206/ZeroTrust/blob/2f3d51427130e1bfefbcbe55c13f0144420aed4c/evidence/TEST_MATRIX.md
+
 ## Phụ lục A. Phạm vi kiểm chứng của phần minh họa
 
 Bảng A.1. Bằng chứng và tình trạng kiểm chứng.
 
 | Nhóm bằng chứng | Nội dung | Trạng thái |
 |---|---|---|
-| Hạ tầng | Controller, router và giao diện quản trị hoạt động | Chưa thực hiện |
-| Backend | Không publish cổng HTTP ra host | Chưa thực hiện |
-| Chính sách | Alice Dial, Bob không Dial và host Bind | Chưa thực hiện |
-| Đối chứng | Alice truy cập được và Bob bị từ chối | Chưa thực hiện |
-| Thay đổi quyền | Thu hồi và khôi phục tác động request mới | Chưa thực hiện |
-| Bằng chứng | Log và ảnh đã kiểm tra bí mật | Chưa thực hiện |
+| Hạ tầng | Trạng thái quickstart và ảnh trang đăng nhập ZAC | TC01–TC02 đạt |
+| Backend | Kết quả kiểm tra port binding và kết nối trực tiếp TCP/80 | TC03 và TC08 đạt |
+| Chính sách | Advisor, danh sách identity và log Router | TC04 đạt |
+| Đối chứng | Phản hồi HTTP của Alice và lỗi DNS của Bob | TC05–TC06 đạt |
+| Thay đổi quyền | Yêu cầu mới sau khi thu hồi và khôi phục | TC07 và TC10 đạt |
+| Bằng chứng | Ảnh và log đã rà soát thông tin nhạy cảm | TC09 đạt |
+| Ops Console | Các phép thử cấp quyền 60 giây và thu hồi tự động | JIT01–JIT06 chưa chạy trên hạ tầng thật |
 
-Phụ lục này định nghĩa bằng chứng cần có cho nghiên cứu tình huống. Hướng dẫn cài đặt và vận hành được quản lý riêng trong docs/DEPLOYMENT_RUNBOOK.md; danh sách TC01 đến TC10 nằm trong evidence/TEST_MATRIX.md. Không dùng hướng dẫn thao tác để thay cho kết quả thực nghiệm.
+Ma trận kiểm thử [27] ghi phiên bản, thời điểm và đường dẫn đến bằng chứng. Tệp gốc được giữ cục bộ. Hướng dẫn cài đặt và vận hành nằm trong docs/DEPLOYMENT_RUNBOOK.md.
 
 Khi cập nhật kết quả, ghi thời điểm, múi giờ, phiên bản server và client, topology, identity đang bật, policy, thao tác, kết quả quan sát và đường dẫn ảnh hoặc log. Loại bỏ JWT, khóa riêng, thông tin xác thực và mật khẩu khỏi bằng chứng chia sẻ.
 

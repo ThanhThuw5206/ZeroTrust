@@ -70,7 +70,8 @@ def annotate_report(document, manifest_path: Path):
             add_source_link(p,source['title'],source['url'])
         if record['note']:
             comment.add_paragraph(record['note'])
-        comment.add_paragraph('Ngày đối chiếu nguồn ' + manifest['review_date'] + '.')
+        review_date = record.get('review_date', manifest['review_date'])
+        comment.add_paragraph('Ngày đối chiếu nguồn ' + review_date + '.')
         for p in comment.paragraphs:
             p.paragraph_format.space_after = Pt(3)
             for run in p.runs:

@@ -102,6 +102,8 @@ def add_table(doc, rows):
     widths = [4.0,6.0,6.3] if n==3 else [16.3/n]*n
     if n==3 and rows[0][0] == 'Giai đoạn':
         widths=[3.2,7.1,6.0]
+    if rows[0] == ['Phép thử', 'Kết quả quan sát', 'Ma trận']:
+        widths=[3.9,9.9,2.5]
     if n==2: widths=[4.1,12.2]
     for c,w in zip(t.columns,widths):c.width=Cm(w)
     props=t._tbl.tblPr

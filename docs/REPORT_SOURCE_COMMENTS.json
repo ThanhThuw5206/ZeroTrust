@@ -129,6 +129,10 @@
     "repo-toggle": {
       "title": "Mã nguồn dự án lab/openziti/scripts/04-policy-toggle.sh",
       "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/48b1c686bc86d85aa014983c17480fe2a3554f17/lab/openziti/scripts/04-policy-toggle.sh"
+    },
+    "27": {
+      "title": "Ma trận kiểm thử OpenZiti trên Kali và Windows, ngày 08/12/2026, và trạng thái phần mở rộng JIT.",
+      "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/2f3d51427130e1bfefbcbe55c13f0144420aed4c/evidence/TEST_MATRIX.md"
     }
   },
   "comments": [
@@ -515,7 +519,7 @@
         "repo-config"
       ],
       "locator": "Service policies và script 02-configure-demo.sh",
-      "note": "Đã sửa câu văn để nêu đây là quyền dự kiến theo mã cấu hình. Chưa xác nhận trạng thái runtime."
+      "note": "Các vai trò lấy từ cấu hình. Kết quả quan sát được trình bày tại Chương 9."
     },
     {
       "section": "8.2 Kiến trúc và ranh giới",
@@ -543,19 +547,20 @@
       "section": "8.4 Chuỗi kiểm chứng",
       "sources": [
         "repo-toggle",
-        "repo-client",
-        "repo-matrix"
+        "27"
       ],
       "locator": "Mã thu hồi, client test và ma trận TC01 đến TC10",
-      "note": "Xóa portal-dial tác động mọi identity được policy đó cấp quyền. Lưu ý rà soát mã: nhánh Bob có Write-Error trong try và catch cũng trả PASS candidate; vì vậy không dùng riêng exit code của client script để xác nhận Bob bị chặn."
+      "note": "Xóa portal-dial tác động mọi identity được policy đó cấp quyền. Kết luận Bob dựa trên policy advisor và đối chứng Alice.",
+      "review_date": "09/12/2026"
     },
     {
       "section": "8.5 Trạng thái và giá trị minh họa",
       "sources": [
-        "repo-matrix"
+        "27"
       ],
       "locator": "Trạng thái thực tế trong TEST_MATRIX.md",
-      "note": "Đối chiếu ngày 28/11/2026: mọi TC vẫn NOT RUN. Đây là bằng chứng về trạng thái tài liệu, không phải bằng chứng chạy hệ thống."
+      "note": "Ma trận ghi kết quả thực nghiệm ngày 08/12/2026.",
+      "review_date": "09/12/2026"
     },
     {
       "section": "10.1 Giá trị của cách tiếp cận Zero Trust",
@@ -570,18 +575,21 @@
       "sources": [
         "1",
         "16",
-        "17"
+        "17",
+        "27"
       ],
       "locator": "Tổng hợp các chương 2 đến 9",
-      "note": "Câu trả lời RQ tổng hợp từ nghiên cứu. Riêng kết quả OpenZiti chưa được chứng minh bằng thực nghiệm."
+      "note": "RQ5 dùng kết quả lab Portal. Các câu hỏi còn lại tổng hợp phân tích kiến trúc.",
+      "review_date": "09/12/2026"
     },
     {
       "section": "10.3 Hạn chế của nghiên cứu",
       "sources": [
-        "repo-matrix"
+        "27"
       ],
       "locator": "Phạm vi hiện thực và trạng thái nghiệm thu của dự án",
-      "note": "Giới hạn do nhóm tự đánh giá: không benchmark thương mại, chưa định lượng thị trường, chưa xác nhận runtime."
+      "note": "Lab một VM và một máy khách. Phần khảo sát chưa định lượng thị trường hay benchmark giải pháp thương mại.",
+      "review_date": "09/12/2026"
     },
     {
       "section": "10.4 Điều kiện để áp dụng thực tế",
@@ -603,10 +611,11 @@
     {
       "section": "Phụ lục A. Phạm vi kiểm chứng của phần minh họa",
       "sources": [
-        "repo-matrix"
+        "27"
       ],
       "locator": "TC01 đến TC10",
-      "note": "Bảng phụ lục rút gọn từ ma trận; toàn bộ trạng thái vẫn chưa thực hiện."
+      "note": "TC01–TC10 là demo gốc. JIT01–JIT06 thuộc phần mở rộng.",
+      "review_date": "09/12/2026"
     },
     {
       "section": "Phụ lục B. Danh mục thuật ngữ",
@@ -657,20 +666,22 @@
       "note": ""
     },
     {
-      "section": "9.1 Giả thuyết và cách kiểm soát biến",
+      "section": "9.1 Kết quả lab Portal",
       "locator": "Mã lab và ma trận thử nghiệm",
       "sources": [
-        "14"
+        "27"
       ],
-      "note": ""
+      "note": "Bảng tổng hợp TC03, TC04, TC05, TC06, TC07, TC08 và TC10.",
+      "review_date": "09/12/2026"
     },
     {
-      "section": "9.2 Trình tự và bằng chứng cho từng phép thử",
+      "section": "9.2 Kết luận và phạm vi kiểm chứng",
       "locator": "Runbook và ma trận thử nghiệm của repo",
       "sources": [
-        "14"
+        "27"
       ],
-      "note": ""
+      "note": "Tách kết quả Portal trên hạ tầng thật khỏi phần mở rộng JIT chỉ thử với Controller mô phỏng.",
+      "review_date": "09/12/2026"
     }
   ]
 }
