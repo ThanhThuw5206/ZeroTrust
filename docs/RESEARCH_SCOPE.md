@@ -1,15 +1,15 @@
 # Phạm vi nghiên cứu và sản phẩm bàn giao
 
-Tài liệu chính: `docs/Zero_Trust_OpenZiti_Project_Plan_and_Demo.md`.
+Tài liệu chính: `docs/BAO_CAO_ZERO_TRUST.md`. Kịch bản demo: `docs/Zero_Trust_OpenZiti_Project_Plan_and_Demo.md`.
 
 | Yêu cầu | Nội dung cần trình bày | Vị trí trong tài liệu |
 |---|---|---|
-| Định nghĩa | Không có tin cậy ngầm; xác thực và phân quyền theo từng tài nguyên | 7.2–7.3 |
-| Kiến trúc | NIST SP 800-207; PE, PA, PEP; control plane/data plane; nguồn tín hiệu | 7.4–7.6 |
-| Giải pháp hãng | Microsoft, Zscaler, Cloudflare, Palo Alto, Cisco, Fortinet và OpenZiti | 8.1–8.2 |
-| Thị trường | Động lực, rào cản, phạm vi số liệu và tránh trộn ZTA/ZTNA/SASE | 8.3 |
-| Ưu/nhược điểm | Giảm bề mặt tấn công/lateral movement; đổi lại tăng độ phức tạp, chi phí và phụ thuộc telemetry | 8.4–8.5 |
-| Triển khai mã nguồn mở | OpenZiti controller/router/tunneler, Nginx private, Alice allow, Bob deny, revoke | 9–11 và repo `lab/` |
+| Định nghĩa | Không có tin cậy ngầm; xác thực và phân quyền theo từng tài nguyên | Báo cáo đồ án |
+| Kiến trúc | NIST SP 800-207; PE, PA, PEP; control plane/data plane; nguồn tín hiệu | Báo cáo đồ án |
+| Giải pháp hãng | Microsoft, Zscaler, Cloudflare, Palo Alto, Cisco, Fortinet và OpenZiti | Báo cáo đồ án |
+| Thị trường | Động lực, rào cản, phạm vi số liệu và tránh trộn ZTA/ZTNA/SASE | Báo cáo đồ án |
+| Ưu/nhược điểm | Giảm bề mặt tấn công/lateral movement; độ phức tạp, chi phí và phụ thuộc telemetry | Báo cáo đồ án |
+| Triển khai mã nguồn mở | OpenZiti controller/router/tunneler, Nginx private, Alice allow, Bob deny, revoke | Kịch bản demo và `lab/` |
 
 ## Luận điểm demo phải chứng minh
 
