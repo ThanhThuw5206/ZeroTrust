@@ -203,7 +203,7 @@
       "note": "Ba nguyên tắc ở đây theo hướng dẫn Microsoft, không phải danh sách nguyên tắc mang cùng tên trong NIST. Tên assume compromise trên trang hiện tại trước đây dùng assume breach."
     },
     {
-      "section": "2.7 Trust và vòng đời quyết định truy cập",
+      "section": "2.7 Mức tin cậy và vòng đời truy cập",
       "sources": [
         "1"
       ],
@@ -318,7 +318,7 @@
       "note": "Đã chuẩn hóa định nghĩa RBAC và ABAC. Các ví dụ trong bảng do nhóm xây dựng, không phải phân quyền thực của một tổ chức."
     },
     {
-      "section": "4.4 Trạng thái thiết bị và kiểm soát endpoint",
+      "section": "4.4 Trạng thái và bảo vệ thiết bị đầu cuối",
       "sources": [
         "1"
       ],
@@ -480,7 +480,7 @@
       "note": "Lộ trình đề xuất dựa trên phân tích rủi ro và tài nguyên. Không bê nguyên một mô hình mẫu để áp dụng mọi tổ chức."
     },
     {
-      "section": "7.2 Lập danh mục và mô tả dòng truy cập",
+      "section": "7.2 Lập danh mục tài nguyên và đường truy cập",
       "sources": [
         "1"
       ],
@@ -554,7 +554,7 @@
       "review_date": "09/12/2026"
     },
     {
-      "section": "8.5 Trạng thái và giá trị minh họa",
+      "section": "8.5 Phạm vi kiểm chứng Portal",
       "sources": [
         "27"
       ],
@@ -630,7 +630,7 @@
       "note": "Các định nghĩa ngắn nhằm thống nhất cách dùng trong báo cáo, không phải bản dịch thuật ngữ tiêu chuẩn đầy đủ."
     },
     {
-      "section": "4.9 Ánh xạ chức năng với cơ chế và lợi ích",
+      "section": "4.9 Chức năng và lợi ích khi áp dụng",
       "locator": "NIST SP 800-207 và các trụ cột của CISA ZTMM",
       "sources": [
         "1",
