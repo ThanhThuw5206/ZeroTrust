@@ -25,6 +25,19 @@ Kiểm tra lại trước PR lúc **20:46–20:48 cùng ngày**: 23 kiểm tra h
 
 Log còn các lỗi TLS `unknown certificate` khi trình duyệt chưa chấp nhận CA của lab, `EOF` từ lượt kiểm tra TCP và lỗi từ chối quyền trong bài revoke; đã giữ nguyên làm bằng chứng. Không kiểm thử packet capture, MFA hoặc device posture trong lượt này.
 
+## Kiểm thử mở rộng JIT
+
+Đã kiểm tra dashboard HTTP và vòng đời policy với Controller mô phỏng. Ma trận dưới đây cần xác nhận bằng Controller thật và Windows chạy Ziti Desktop Edge.
+
+| ID | Phép thử | Kỳ vọng | Trạng thái tích hợp |
+|---|---|---|---|
+| JIT01 | Chỉ Alice bật trước khi duyệt | Portal HTTP 200, Ops không nhận HTTP | NOT RUN |
+| JIT02 | Duyệt quyền từ dashboard | Controller có Dial tạm thời cho Alice, Ops HTTP 200 | NOT RUN |
+| JIT03 | Chỉ Bob bật trong cửa sổ cấp quyền | Ops không nhận HTTP, Bob vẫn kết nối Controller | NOT RUN |
+| JIT04 | Chờ hết thời gian với Alice đang bật | Policy biến mất, request mới tới Ops thất bại, Portal HTTP 200 | NOT RUN |
+| JIT05 | Đóng tab dashboard khi quyền còn hiệu lực | Tiến trình VM tiếp tục thu hồi theo đồng hồ máy chủ | NOT RUN |
+| JIT06 | Thu hồi thủ công hoặc khởi động lại sau khi tiến trình bị dừng | Sau khi Controller xác nhận, không còn policy JIT | NOT RUN |
+
 ## Mẫu ghi nhận
 
 ```text
