@@ -133,11 +133,19 @@
     "27": {
       "title": "Ma trận kiểm thử OpenZiti trên Kali và Windows, ngày 08/12/2026, và trạng thái phần mở rộng JIT.",
       "url": "https://github.com/ThanhThuw5206/ZeroTrust/blob/2f3d51427130e1bfefbcbe55c13f0144420aed4c/evidence/TEST_MATRIX.md"
+    },
+    "28": {
+      "title": "Dell’Oro Group. SASE Revenue Grows Above 20 Percent as SD-WAN Reaccelerates in 2Q 2026. 15/09/2026.",
+      "url": "https://www.delloro.com/newsroom/sase-revenue-grows-above-20-percent-as-sd-wan-reaccelerates-in-2q-2026/"
+    },
+    "29": {
+      "title": "OpenZiti Project. Kho mã OpenZiti và giấy phép Apache 2.0.",
+      "url": "https://github.com/openziti/ziti/blob/main/LICENSE"
     }
   },
   "comments": [
     {
-      "section": "1.1 Bối cảnh và lý do chọn đề tài",
+      "section": "3.1 Nhu cầu triển khai",
       "sources": [
         "1"
       ],
@@ -145,7 +153,7 @@
       "note": "Đoạn tổng hợp bối cảnh từ tài liệu kiến trúc; ví dụ và lý do chọn đề tài là phần diễn giải của nhóm."
     },
     {
-      "section": "1.5 Phương pháp và đóng góp",
+      "section": "1.3 Phạm vi và câu hỏi nghiên cứu",
       "sources": [
         "1",
         "17"
@@ -154,7 +162,7 @@
       "note": "Mục tiêu, câu hỏi nghiên cứu và phương pháp là lựa chọn của nhóm; các nguồn là cơ sở lý thuyết, không chứng minh đã làm thực nghiệm."
     },
     {
-      "section": "2.1 Khái niệm và nguyên tắc",
+      "section": "1.1 Định nghĩa Zero Trust, ZTA và ZTNA",
       "sources": [
         "1"
       ],
@@ -162,7 +170,7 @@
       "note": "Định nghĩa ZTA dựa trên NIST. ZTNA được dùng theo phạm vi truy cập ứng dụng; không đồng nhất với toàn bộ ZTA."
     },
     {
-      "section": "2.2 Xác thực và phân quyền",
+      "section": "1.2 Xác thực, phân quyền và ba nguyên tắc thiết kế",
       "sources": [
         "5"
       ],
@@ -170,7 +178,7 @@
       "note": "Đối chiếu sự khác nhau giữa API session, service session và service policy. Tài liệu Latest không thay thế kiểm tra phiên bản chạy thực tế."
     },
     {
-      "section": "2.3 So sánh kiểm soát theo mạng và tài nguyên",
+      "section": "1.6 So sánh kiểm soát theo mạng và theo tài nguyên",
       "sources": [
         "1"
       ],
@@ -178,7 +186,7 @@
       "note": "Bảng do nhóm tổng hợp theo hai cách thiết kế; không phải bảng chấm điểm mọi VPN và không phải benchmark."
     },
     {
-      "section": "2.4 Bề mặt tấn công và ranh giới bảo vệ",
+      "section": "1.7 Mô hình đe dọa và phạm vi bảo vệ",
       "sources": [
         "1"
       ],
@@ -186,40 +194,44 @@
       "note": "Diễn giải giới hạn bảo vệ; không suy ra hệ thống không thể bị xâm nhập."
     },
     {
-      "section": "2.5 Quan hệ với các biện pháp khác",
+      "section": "1.7 Mô hình đe dọa và phạm vi bảo vệ",
       "sources": [
         "2",
         "23"
       ],
       "locator": "Cấu trúc năm trụ cột và ba năng lực xuyên suốt của ZTMM v2",
-      "note": "PDF CISA là nguồn gốc; lần rà soát này máy chủ trả HTTP 403 khi tải trực tiếp. Đã đối chiếu thông tin cấu trúc bằng nội dung được lập chỉ mục của CISA và trang Microsoft Learn bổ sung; không tuyên bố đã đọc lại toàn bộ PDF trong lần này."
+      "note": "PDF CISA là nguồn gốc; lần rà soát này máy chủ trả HTTP 403 khi tải trực tiếp. Đã đối chiếu thông tin cấu trúc bằng nội dung được lập chỉ mục của CISA và trang Microsoft Learn bổ sung; không tuyên bố đã đọc lại toàn bộ PDF trong lần này.",
+      "anchor": "Kiểm soát truy cập ứng dụng đi cùng bảo vệ thiết bị đầu cuối, quản lý bí mật, cập nhật phần mềm và quản lý tài khoản quản trị. CISA chia mô hình trưởng thành Zero Trust thành năm trụ cột gồm danh tính, thiết bị, mạng, ứng dụng và workload, và dữ liệu. Quan sát và phân tích, tự động hóa và điều phối, và quản trị hỗ trợ cả năm trụ cột [2, 23]."
     },
     {
-      "section": "2.6 Ba nguyên tắc trong thiết kế bảo mật",
+      "section": "1.2 Xác thực, phân quyền và ba nguyên tắc thiết kế",
       "sources": [
         "15"
       ],
       "locator": "Zero Trust principles",
-      "note": "Ba nguyên tắc ở đây theo hướng dẫn Microsoft, không phải danh sách nguyên tắc mang cùng tên trong NIST. Tên assume compromise trên trang hiện tại trước đây dùng assume breach."
+      "note": "Ba nguyên tắc ở đây theo hướng dẫn Microsoft, không phải danh sách nguyên tắc mang cùng tên trong NIST. Tên assume compromise trên trang hiện tại trước đây dùng assume breach.",
+      "anchor": "Microsoft mô tả ba nguyên tắc gồm xác minh rõ ràng, cấp quyền tối thiểu và chuẩn bị cho khả năng đã bị xâm nhập. Khi ra quyết định, hệ thống xét thông tin về chủ thể, thiết bị, tài nguyên và rủi ro. Quyền chỉ nên kéo dài trong thời gian cần thiết [15]."
     },
     {
-      "section": "2.7 Mức tin cậy và vòng đời truy cập",
+      "section": "1.2 Xác thực, phân quyền và ba nguyên tắc thiết kế",
       "sources": [
         "1"
       ],
       "locator": "Mục 2.1 và 3.3 Trust Algorithm",
-      "note": "Phần trước, trong và sau phiên là cách nhóm tổ chức phân tích, không khẳng định mọi giải pháp tái xác thực trên từng gói tin."
+      "note": "Phần trước, trong và sau phiên là cách nhóm tổ chức phân tích, không khẳng định mọi giải pháp tái xác thực trên từng gói tin.",
+      "anchor": "Trong báo cáo, mức tin cậy gắn với một hành động và điều kiện cụ thể. Cùng một tài khoản có thể đọc tài liệu thường, nhưng cần qua bước kiểm tra bổ sung trước khi xuất dữ liệu nhạy cảm."
     },
     {
-      "section": "2.8 Những cách hiểu cần tránh",
+      "section": "1.1 Định nghĩa Zero Trust, ZTA và ZTNA",
       "sources": [
         "15"
       ],
       "locator": "Challenging traditional assumptions và Key shifts",
-      "note": "Diễn giải của nhóm về giới hạn của một sản phẩm hoặc một lần đăng nhập."
+      "note": "Diễn giải của nhóm về giới hạn của một sản phẩm hoặc một lần đăng nhập.",
+      "anchor": "Một hệ thống Zero Trust vẫn dựa vào nguồn danh tính, khóa, chính sách và thành phần thực thi. Kiến trúc cần chỉ rõ căn cứ cấp quyền, phạm vi, thời hạn và bằng chứng để kiểm tra quyết định đó."
     },
     {
-      "section": "3.1 Các thành phần quyết định và thực thi",
+      "section": "1.4 Các thành phần của kiến trúc tham chiếu NIST",
       "sources": [
         "1"
       ],
@@ -236,23 +248,25 @@
       "anchor": "Hình 1. Mô hình chức năng quyết định và thực thi truy cập, diễn giải từ NIST SP 800-207 [1]."
     },
     {
-      "section": "3.2 Từ nguyên tắc tới thiết kế",
+      "section": "1.6 So sánh kiểm soát theo mạng và theo tài nguyên",
       "sources": [
         "1"
       ],
       "locator": "Mục 2.1 Tenets of Zero Trust",
-      "note": "Đoạn tóm tắt các nguyên tắc; tình huống ứng dụng nhân sự phía sau là ví dụ tự xây dựng."
+      "note": "Đoạn tóm tắt các nguyên tắc; tình huống ứng dụng nhân sự phía sau là ví dụ tự xây dựng.",
+      "anchor": "Theo NIST, hệ thống cần bảo vệ tài nguyên và đường truyền, cấp quyền theo phiên và đánh giá chủ thể cùng thiết bị theo chính sách động. Hệ thống xác thực và phân quyền trước khi cho truy cập, rồi dùng dữ liệu vận hành để cải thiện kiểm soát [1]."
     },
     {
-      "section": "3.3 Tài sản và mô hình đe dọa",
+      "section": "1.7 Mô hình đe dọa và phạm vi bảo vệ",
       "sources": [
         "1"
       ],
       "locator": "Mục 5.1 đến 5.5",
-      "note": "Bảng đe dọa là tổng hợp của nhóm theo phạm vi báo cáo, không phải danh sách đầy đủ mọi tấn công."
+      "note": "Bảng đe dọa là tổng hợp của nhóm theo phạm vi báo cáo, không phải danh sách đầy đủ mọi tấn công.",
+      "anchor": "Tài sản cần bảo vệ gồm dữ liệu ứng dụng, thông tin xác thực, khóa và chứng thư, chính sách, nhật ký và quyền quản trị. Mô hình xem xét các trường hợp tài khoản bị chiếm, thiết bị không an toàn, người nội bộ lạm dụng quyền và kết nối đi ngoài đường thiết kế."
     },
     {
-      "section": "3.4 Luồng xử lý yêu cầu",
+      "section": "1.5 Luồng quyết định, chính sách và tín hiệu",
       "sources": [
         "1"
       ],
@@ -260,33 +274,36 @@
       "note": "Trình tự diễn giải của nhóm; hiệu lực thu hồi đối với phiên cũ phải kiểm tra theo sản phẩm và phiên bản."
     },
     {
-      "section": "3.5 Chính sách và ngữ cảnh của yêu cầu",
+      "section": "1.5 Luồng quyết định, chính sách và tín hiệu",
       "sources": [
         "19"
       ],
       "locator": "Executive Summary và phần khái niệm ABAC",
-      "note": "Bộ chủ thể, tài nguyên, hành động và môi trường có căn cứ từ ABAC; ví dụ nhà thầu là tình huống giả định của nhóm."
+      "note": "Bộ chủ thể, tài nguyên, hành động và môi trường có căn cứ từ ABAC; ví dụ nhà thầu là tình huống giả định của nhóm.",
+      "anchor": "Báo cáo mô tả mỗi yêu cầu qua bốn trường: chủ thể, tài nguyên, hành động và ngữ cảnh. Chính sách dựa vào các trường này để cấp quyền, từ chối hoặc yêu cầu thêm điều kiện. Đây là cách phân tích dùng trong báo cáo, còn từng sản phẩm có thể triển khai theo cách riêng."
     },
     {
-      "section": "3.6 Nguồn tín hiệu và chất lượng thông tin",
+      "section": "1.5 Luồng quyết định, chính sách và tín hiệu",
       "sources": [
         "1",
         "19"
       ],
       "locator": "NIST 800-207 mục 3.3 và 3.4; NIST 800-162 phần quản lý thuộc tính",
-      "note": "Danh mục tín hiệu và câu hỏi chất lượng là cách nhóm tổng hợp, không phải yêu cầu thu thập mọi trường dữ liệu."
+      "note": "Danh mục tín hiệu và câu hỏi chất lượng là cách nhóm tổng hợp, không phải yêu cầu thu thập mọi trường dữ liệu.",
+      "anchor": "Danh tính, công cụ quản lý thiết bị, ứng dụng và nhật ký đều có thể cung cấp tín hiệu. Với mỗi nguồn, cần biết ai quản lý, cập nhật lúc nào và hệ thống xử lý ra sao khi nguồn ngừng phản hồi. Dữ liệu quá cũ có thể khiến chính sách cấp quyền dựa trên một trạng thái đã thay đổi."
     },
     {
-      "section": "3.7 Lựa chọn điểm thực thi",
+      "section": "1.4 Các thành phần của kiến trúc tham chiếu NIST",
       "sources": [
         "1",
         "16"
       ],
       "locator": "NIST 800-207 mục 3.2; NIST 800-207A Abstract",
-      "note": "Đối chiếu mô hình agent/gateway, portal và danh tính dịch vụ. Không suy rộng quyền người dùng sang mọi workload."
+      "note": "Đối chiếu mô hình agent/gateway, portal và danh tính dịch vụ. Không suy rộng quyền người dùng sang mọi workload.",
+      "anchor": "Có thể đặt điểm thực thi gần người dùng, trước ứng dụng hoặc trong hạ tầng workload. Vị trí đó quyết định đoạn lưu lượng nào được bảo vệ, hệ thống quan sát được giao thức nào và liệu còn đường truy cập vòng qua điểm kiểm soát hay không. Cần vẽ luồng dữ liệu trước khi kết luận về mã hóa hoặc cô lập."
     },
     {
-      "section": "3.8 Khả dụng của kiến trúc bảo mật",
+      "section": "4.4 Phụ thuộc hạ tầng và rủi ro khi vận hành",
       "sources": [
         "1"
       ],
@@ -294,7 +311,7 @@
       "note": "Nhận định về rủi ro control plane và gián đoạn; không xác nhận lab có HA."
     },
     {
-      "section": "4.1 Quản lý danh tính và vòng đời tài khoản",
+      "section": "2.9 Danh tính, MFA và chính sách theo vai trò",
       "sources": [
         "21"
       ],
@@ -302,23 +319,25 @@
       "note": "Nguồn bổ sung khi rà soát cho tạo, sửa, hết hạn và thu hồi tài khoản. Đề xuất vận hành trong báo cáo chưa được thực thi tại doanh nghiệp."
     },
     {
-      "section": "4.2 Xác thực nhiều yếu tố và truy cập có điều kiện",
+      "section": "2.9 Danh tính, MFA và chính sách theo vai trò",
       "sources": [
         "18"
       ],
       "locator": "Mục 2.2 AAL2 và 3 Authenticator Requirements",
-      "note": "Đã làm rõ MFA phải sử dụng các loại yếu tố khác nhau. Ví dụ truy cập có điều kiện là đề xuất; lab chưa cấu hình MFA."
+      "note": "Đã làm rõ MFA phải sử dụng các loại yếu tố khác nhau. Ví dụ truy cập có điều kiện là đề xuất; lab chưa cấu hình MFA.",
+      "anchor": "Xác thực nhiều yếu tố (MFA) yêu cầu ít nhất hai loại yếu tố, chẳng hạn điều người dùng biết và một phương tiện người dùng sở hữu. Hai mật khẩu vẫn chỉ là một loại yếu tố. Với tài nguyên nhạy cảm, MFA tăng độ tin cậy của danh tính. Chính sách vẫn quyết định quyền trên tài nguyên [18]."
     },
     {
-      "section": "4.3 Quản lý quyền theo vai trò và thuộc tính",
+      "section": "2.9 Danh tính, MFA và chính sách theo vai trò",
       "sources": [
         "19"
       ],
       "locator": "Executive Summary và phần RBAC và ABAC",
-      "note": "Đã chuẩn hóa định nghĩa RBAC và ABAC. Các ví dụ trong bảng do nhóm xây dựng, không phải phân quyền thực của một tổ chức."
+      "note": "Đã chuẩn hóa định nghĩa RBAC và ABAC. Các ví dụ trong bảng do nhóm xây dựng, không phải phân quyền thực của một tổ chức.",
+      "anchor": "RBAC gắn quyền với vai trò rồi gán vai trò cho người dùng. ABAC xét các thuộc tính của chủ thể, tài nguyên, hành động và môi trường [19]. Cả hai cần nguồn thông tin cập nhật và quy trình rà soát để người đổi vai trò không giữ lại quyền cũ."
     },
     {
-      "section": "4.4 Trạng thái và bảo vệ thiết bị đầu cuối",
+      "section": "2.10 Thiết bị, phân đoạn mạng và mã hóa",
       "sources": [
         "1"
       ],
@@ -326,24 +345,26 @@
       "note": "Các điều kiện thiết bị chỉ là ví dụ lựa chọn theo rủi ro; chưa triển khai posture trong lab."
     },
     {
-      "section": "4.5 Phân đoạn và truy cập ứng dụng",
+      "section": "2.10 Thiết bị, phân đoạn mạng và mã hóa",
       "sources": [
         "1"
       ],
       "locator": "Mục 3.1 Approaches và 3.2 Deployed Variations",
-      "note": "Phần chọn giao thức và client là phân tích thiết kế; không coi phân đoạn mạng tự động tạo tin cậy cho thiết bị bên trong."
+      "note": "Phần chọn giao thức và client là phân tích thiết kế; không coi phân đoạn mạng tự động tạo tin cậy cho thiết bị bên trong.",
+      "anchor": "Phân đoạn mạng giới hạn đường kết nối giữa các vùng hoặc nhóm tài nguyên. Chính sách theo ứng dụng áp dụng thêm ở từng dịch vụ. Hai lớp bổ sung cho nhau nếu vị trí trong một vùng vẫn cần đi kèm quyền phù hợp."
     },
     {
-      "section": "4.6 PKI và bảo vệ đường truyền",
+      "section": "2.10 Thiết bị, phân đoạn mạng và mã hóa",
       "sources": [
         "20",
         "4"
       ],
       "locator": "OpenZiti PKI và Services phần Proxied applications",
-      "note": "Nguồn PKI bổ sung khi rà soát. Đoạn proxy tới ứng dụng cần bảo vệ riêng; TLS tới proxy không tự mã hóa đoạn cuối."
+      "note": "Nguồn PKI bổ sung khi rà soát. Đoạn proxy tới ứng dụng cần bảo vệ riêng; TLS tới proxy không tự mã hóa đoạn cuối.",
+      "anchor": "PKI liên kết danh tính với khóa công khai để các thành phần dùng chứng thư có thể xác minh nhau [20]. Đội vận hành vẫn phải bảo vệ khóa riêng, quản lý thời hạn, cấp lại chứng thư và kiểm soát CA. Nếu CA hoặc khóa quản trị bị chiếm, những kết nối dựa vào chứng thư đó cũng có thể bị ảnh hưởng."
     },
     {
-      "section": "4.7 Quan sát và phản ứng với sự cố",
+      "section": "2.11 Nhật ký, ứng cứu và quyền bên trong ứng dụng",
       "sources": [
         "21"
       ],
@@ -351,15 +372,16 @@
       "note": "Nguồn bổ sung khi rà soát cho log và phản ứng. Các phản ứng tự động là phương án đề xuất, không phải năng lực đã bật."
     },
     {
-      "section": "4.8 Bảo vệ dữ liệu và phân quyền nghiệp vụ",
+      "section": "2.11 Nhật ký, ứng cứu và quyền bên trong ứng dụng",
       "sources": [
         "21"
       ],
       "locator": "AC-3 Access Enforcement và AC-6 Least Privilege",
-      "note": "Ba lớp đánh giá là cách nhóm tổ chức lập luận. Quyền kết nối của OpenZiti không thay thế phân quyền dữ liệu bên trong ứng dụng."
+      "note": "Ba lớp đánh giá là cách nhóm tổ chức lập luận. Quyền kết nối của OpenZiti không thay thế phân quyền dữ liệu bên trong ứng dụng.",
+      "anchor": "Quyền kết nối đưa người dùng tới ứng dụng. Ứng dụng vẫn phải kiểm tra họ được thao tác trên dữ liệu nào, có được xuất dữ liệu không và cần ghi lại thao tác nào. Ví dụ, quyền mở cổng nhân sự không mặc nhiên cho phép một nhân viên xem hồ sơ của tất cả đồng nghiệp."
     },
     {
-      "section": "5.1 Tiêu chí khảo sát",
+      "section": "2.1 Tiêu chí so sánh",
       "sources": [
         "1"
       ],
@@ -367,7 +389,7 @@
       "note": "Tiêu chí so sánh do nhóm chọn. Nội dung hãng chứng minh thiết kế được công bố, không phải đánh giá độc lập về hiệu quả."
     },
     {
-      "section": "5.2 Microsoft",
+      "section": "2.2 Microsoft Entra Private Access",
       "sources": [
         "7"
       ],
@@ -375,7 +397,7 @@
       "note": "Nguồn hỗ trợ truy cập per-app, private network connector, gán user/group và Conditional Access. Phần phù hợp với tổ chức là nhận định của nhóm."
     },
     {
-      "section": "5.3 Zscaler",
+      "section": "2.3 Zscaler Private Access",
       "sources": [
         "8"
       ],
@@ -383,7 +405,7 @@
       "note": "Đã thay link trợ giúp chỉ trả trang yêu cầu JavaScript bằng data sheet chính thức đọc được. Không dùng các tuyên bố quảng bá trong data sheet làm kết quả đo."
     },
     {
-      "section": "5.4 Cloudflare",
+      "section": "2.4 Cloudflare Access và Tunnel",
       "sources": [
         "9"
       ],
@@ -391,7 +413,7 @@
       "note": "Nguồn hỗ trợ clientless browser access, tunnel và access policies. Phạm vi ví dụ web không đại diện mọi giao thức."
     },
     {
-      "section": "5.5 Palo Alto Networks",
+      "section": "2.5 Palo Alto Networks Prisma Access",
       "sources": [
         "10"
       ],
@@ -399,7 +421,7 @@
       "note": "Nguồn hỗ trợ vai trò connector nối tới private apps. Bố trí và tiêu chí đánh giá còn lại là phân tích của nhóm."
     },
     {
-      "section": "5.6 Cisco",
+      "section": "2.6 Cisco Secure Access",
       "sources": [
         "11"
       ],
@@ -407,7 +429,7 @@
       "note": "Data sheet cập nhật 17/11/2026 công bố lựa chọn cloud hoặc local enforcement; báo cáo không xác nhận bằng thử nghiệm Cisco."
     },
     {
-      "section": "5.7 Fortinet",
+      "section": "2.7 Fortinet FortiSASE và FortiGate",
       "sources": [
         "12"
       ],
@@ -415,16 +437,17 @@
       "note": "Đã thay link Latest trả 403 bằng PDF chính thức có phiên bản. Chỉ mô tả kiến trúc trong bản 23.3.16, không xác nhận toàn bộ tính năng FortiSASE năm 2026."
     },
     {
-      "section": "6.1 Các tình huống áp dụng",
+      "section": "3.1 Nhu cầu triển khai",
       "sources": [
         "1",
         "16"
       ],
       "locator": "NIST 800-207 mục 4 Deployment Scenarios; NIST 800-207A Abstract",
-      "note": "Tình huống là phân tích áp dụng; không phải dữ liệu khảo sát tỷ lệ triển khai."
+      "note": "Tình huống là phân tích áp dụng; không phải dữ liệu khảo sát tỷ lệ triển khai.",
+      "anchor": "Nghiên cứu xét các nhu cầu khác nhau: nhân viên dùng ứng dụng nội bộ từ xa, nhà thầu cần một tài nguyên, nhóm phát triển dùng công cụ riêng và dịch vụ gọi lẫn nhau. Mỗi trường hợp cần chỉ rõ chủ thể và tài nguyên mà chủ thể đó được phép dùng."
     },
     {
-      "section": "6.2 Khảo sát thị trường theo nhóm giải pháp",
+      "section": "3.2 Các phân khúc sản phẩm",
       "sources": [
         "7",
         "8",
@@ -437,7 +460,7 @@
       "note": "Cách chia nhóm do nhóm đề xuất, có giao thoa. Không có nguồn doanh thu, CAGR hoặc thị phần; báo cáo không công bố các con số đó."
     },
     {
-      "section": "6.3 Lợi ích về kiểm soát quyền",
+      "section": "4.1 Ưu điểm về quyền tối thiểu và giới hạn ảnh hưởng",
       "sources": [
         "15",
         "21"
@@ -446,16 +469,17 @@
       "note": "Lợi ích suy ra từ mô hình và quản lý quyền; chưa đo mức giảm sự cố."
     },
     {
-      "section": "6.4 Lợi ích về giới hạn ảnh hưởng",
+      "section": "4.1 Ưu điểm về quyền tối thiểu và giới hạn ảnh hưởng",
       "sources": [
         "15",
         "21"
       ],
       "locator": "Zero Trust outcomes; AC-6 và AU-9",
-      "note": "Nhận định về giới hạn phạm vi ảnh hưởng; không khẳng định loại bỏ hoàn toàn di chuyển ngang."
+      "note": "Nhận định về giới hạn phạm vi ảnh hưởng; không khẳng định loại bỏ hoàn toàn di chuyển ngang.",
+      "anchor": "Khi một danh tính bị chiếm, giới hạn các đường kết nối có thể giảm số tài nguyên mà người dùng danh tính đó tiếp cận được. Phạm vi thiệt hại còn tùy thao tác được phép trong ứng dụng, đặc biệt là xuất dữ liệu và dùng chức năng quản trị."
     },
     {
-      "section": "6.5 Chi phí và rào cản",
+      "section": "4.3 Nhược điểm về chi phí và tích hợp",
       "sources": [
         "19"
       ],
@@ -463,15 +487,16 @@
       "note": "Tham khảo vấn đề quản lý thuộc tính và chuyển đổi; danh mục chi phí tổng thể là phân tích của nhóm, chưa có số liệu TCO."
     },
     {
-      "section": "6.6 Đánh đổi bảo mật và khả dụng",
+      "section": "4.4 Phụ thuộc hạ tầng và rủi ro khi vận hành",
       "sources": [
         "1"
       ],
       "locator": "Mục 5 Threats Associated with ZTA",
-      "note": "Bảng đánh đổi được tổng hợp cho đồ án. Chưa kiểm thử sự cố hoặc định lượng tính sẵn sàng."
+      "note": "Bảng đánh đổi được tổng hợp cho đồ án. Chưa kiểm thử sự cố hoặc định lượng tính sẵn sàng.",
+      "anchor": "Chọn giải pháp theo rủi ro cụ thể và khả năng vận hành. Với từng cơ chế, xác định vấn đề nó cần giải quyết, ai phụ trách và dữ liệu nào cho thấy nó hoạt động đúng."
     },
     {
-      "section": "7.1 Tiếp cận theo tài nguyên và rủi ro",
+      "section": "C.1 Chọn tài nguyên thí điểm và lập danh mục",
       "sources": [
         "1",
         "17"
@@ -480,15 +505,16 @@
       "note": "Lộ trình đề xuất dựa trên phân tích rủi ro và tài nguyên. Không bê nguyên một mô hình mẫu để áp dụng mọi tổ chức."
     },
     {
-      "section": "7.2 Lập danh mục tài nguyên và đường truy cập",
+      "section": "C.1 Chọn tài nguyên thí điểm và lập danh mục",
       "sources": [
         "1"
       ],
       "locator": "Mục 7.3.1 đến 7.3.3",
-      "note": "Nhóm cụ thể hóa các trường của danh mục; danh sách này là đề xuất cho bài toán, không trích nguyên văn chuẩn."
+      "note": "Nhóm cụ thể hóa các trường của danh mục; danh sách này là đề xuất cho bài toán, không trích nguyên văn chuẩn.",
+      "anchor": "Với mỗi tài nguyên, ghi chủ sở hữu, nhóm người dùng, giao thức, loại dữ liệu, thời gian cần quyền và các đường truy cập hiện có. Kiểm kê cả cổng quản trị, API, các đường trực tiếp và tài khoản dùng chung. Một đường phụ còn mở có thể cho phép đi vòng qua chính sách của đường chính."
     },
     {
-      "section": "7.3 Thiết kế chính sách ban đầu",
+      "section": "C.2 Chính sách và kiến trúc đích",
       "sources": [
         "1",
         "21"
@@ -497,7 +523,7 @@
       "note": "Ví dụ đối tác và bảo trì là giả định. Quyền tạm thời cần được xác định thời hạn và trách nhiệm."
     },
     {
-      "section": "7.4 Thí điểm và chuyển đổi",
+      "section": "C.3 Thí điểm, chuyển lưu lượng và quay lui",
       "sources": [
         "1"
       ],
@@ -505,7 +531,7 @@
       "note": "Bảng sáu giai đoạn là tổng hợp của nhóm; không phải danh sách giai đoạn sao chép nguyên bản từ NIST."
     },
     {
-      "section": "7.5 Quản trị và phân công trách nhiệm",
+      "section": "C.4 Tích hợp và vận hành",
       "sources": [
         "21"
       ],
@@ -513,16 +539,16 @@
       "note": "Vai trò được đề xuất cho tổ chức giả định; không mô tả cơ cấu nhân sự đã tồn tại."
     },
     {
-      "section": "8.1 Mục đích minh họa",
+      "section": "5.1 Mục tiêu, phạm vi và lựa chọn mã nguồn mở",
       "sources": [
         "6",
         "repo-config"
       ],
       "locator": "Service policies và script 02-configure-demo.sh",
-      "note": "Các vai trò lấy từ cấu hình. Kết quả quan sát được trình bày tại Chương 9."
+      "note": "Các vai trò lấy từ cấu hình. Kết quả quan sát được trình bày tại mục 5.6."
     },
     {
-      "section": "8.2 Kiến trúc và ranh giới",
+      "section": "5.2 Sơ đồ và ranh giới mạng",
       "sources": [
         "repo-env",
         "repo-compose",
@@ -533,7 +559,7 @@
       "note": "Các giá trị cổng và tên đối tượng lấy từ mã dự án, không phải cổng bắt buộc của mọi OpenZiti. Không publish port không bảo đảm chặn direct routing trong mọi chế độ Docker."
     },
     {
-      "section": "8.3 Các đối tượng chính sách",
+      "section": "5.3 Danh tính, dịch vụ và chính sách",
       "sources": [
         "repo-config",
         "3",
@@ -544,7 +570,7 @@
       "note": "Bảng ghi ý định của script. Quyền hiệu lực còn phụ thuộc đối tượng đã tồn tại, policy khác và router hoạt động."
     },
     {
-      "section": "8.4 Chuỗi kiểm chứng",
+      "section": "5.5 Đường đi của yêu cầu và dữ liệu cần ghi",
       "sources": [
         "repo-toggle",
         "27"
@@ -554,7 +580,7 @@
       "review_date": "09/12/2026"
     },
     {
-      "section": "8.5 Phạm vi kiểm chứng Portal",
+      "section": "5.6 Kết quả quan sát trên Kali và Windows",
       "sources": [
         "27"
       ],
@@ -563,27 +589,28 @@
       "review_date": "09/12/2026"
     },
     {
-      "section": "10.1 Giá trị của cách tiếp cận Zero Trust",
+      "section": "4.1 Ưu điểm về quyền tối thiểu và giới hạn ảnh hưởng",
       "sources": [
         "15"
       ],
       "locator": "Zero Trust principles và outcomes",
-      "note": "Kết luận phân tích của nhóm; không phải kết quả so sánh thực nghiệm."
+      "note": "Kết luận phân tích của nhóm; không phải kết quả so sánh thực nghiệm.",
+      "anchor": "Với Zero Trust, câu hỏi khi xét quyền là “ai được làm gì trên tài nguyên này, trong điều kiện nào?”. Cách hỏi đó buộc nhóm ghi rõ căn cứ cấp quyền và ai chịu trách nhiệm vận hành. Khi đối chiếu từng quyền với công việc, quyền thừa dễ lộ ra hơn."
     },
     {
-      "section": "10.2 Trả lời các câu hỏi nghiên cứu",
+      "section": "Kết luận",
       "sources": [
         "1",
         "16",
         "17",
         "27"
       ],
-      "locator": "Tổng hợp các chương 2 đến 9",
-      "note": "RQ5 dùng kết quả lab Portal. Các câu hỏi còn lại tổng hợp phân tích kiến trúc.",
+      "locator": "Tổng hợp các chương 1 đến 5",
+      "note": "Kết luận thực nghiệm giới hạn ở cấu hình OpenZiti Portal đã chạy.",
       "review_date": "09/12/2026"
     },
     {
-      "section": "10.3 Hạn chế của nghiên cứu",
+      "section": "5.7 Chức năng Zero Trust được kiểm chứng và giới hạn",
       "sources": [
         "27"
       ],
@@ -592,15 +619,16 @@
       "review_date": "09/12/2026"
     },
     {
-      "section": "10.4 Điều kiện để áp dụng thực tế",
+      "section": "4.4 Phụ thuộc hạ tầng và rủi ro khi vận hành",
       "sources": [
         "1"
       ],
       "locator": "Mục 7 Migrating to a Zero Trust Architecture",
-      "note": "Điều kiện vận hành được nhóm tổng hợp; chưa có nghiên cứu triển khai doanh nghiệp dài hạn."
+      "note": "Điều kiện vận hành được nhóm tổng hợp; chưa có nghiên cứu triển khai doanh nghiệp dài hạn.",
+      "anchor": "Khi triển khai, xác định tài nguyên quan trọng, người phụ trách quyền, nguồn dữ liệu dùng để ra quyết định và cách xử lý sự cố. Kiểm tra đường mới cùng các đường cũ để tìm lối vào còn mở. Rà lại chính sách khi nhân sự, ứng dụng hoặc mức rủi ro thay đổi."
     },
     {
-      "section": "11.2 Hướng nghiên cứu tiếp theo",
+      "section": "5.8 Hướng mở rộng phép thử",
       "sources": [
         "16",
         "18"
@@ -630,7 +658,7 @@
       "note": "Các định nghĩa ngắn nhằm thống nhất cách dùng trong báo cáo, không phải bản dịch thuật ngữ tiêu chuẩn đầy đủ."
     },
     {
-      "section": "4.9 Chức năng và lợi ích khi áp dụng",
+      "section": "4.2 Lợi ích theo từng cơ chế",
       "locator": "NIST SP 800-207 và các trụ cột của CISA ZTMM",
       "sources": [
         "1",
@@ -639,25 +667,27 @@
       "note": ""
     },
     {
-      "section": "7.7 Kiến trúc đích và chính sách cho cổng nội bộ",
+      "section": "C.2 Chính sách và kiến trúc đích",
       "locator": "Thiết kế ZTA tham chiếu và các ví dụ triển khai",
       "sources": [
         "1",
         "2",
         "17"
       ],
-      "note": ""
+      "note": "",
+      "anchor": "Phương án dành cho một cổng web phục vụ nhân viên và nhóm vận hành. Yêu cầu đi qua điểm thực thi (PEP), có thể là gateway ZTNA hoặc overlay kết hợp connector. Nhà cung cấp danh tính (IdP) gửi danh tính và nhóm quyền. Nếu thiết bị được quản lý, hệ thống dùng thêm tín hiệu từ MDM hoặc EDR. Thành phần quyết định áp chính sách cho tài nguyên, còn backend chỉ nhận kết nối từ nguồn đã duyệt. Với dữ liệu nhạy cảm, duy trì TLS tới backend và kiểm quyền thao tác ngay trong ứng dụng [1], [2], [17]."
     },
     {
-      "section": "7.8 Kế hoạch chuyển đổi và vận hành theo giai đoạn",
+      "section": "C.3 Thí điểm, chuyển lưu lượng và quay lui",
       "locator": "NIST SP 1800-35 và phân tích áp dụng",
       "sources": [
         "17"
       ],
-      "note": ""
+      "note": "",
+      "anchor": "Với dịch vụ cần khả dụng cao, đặt PEP và connector ở các miền lỗi khác nhau, thử chuyển dự phòng và kiểm tra chính sách còn đồng bộ. Quy định cách xử lý khi tín hiệu thiết bị quá cũ hoặc IdP gián đoạn. Giao diện quản trị nhạy cảm nên từ chối khi hệ thống chưa xác minh được điều kiện. Quyền khẩn cấp dùng tài khoản riêng, được theo dõi và thu hồi sau khi dùng. Khi quay lui, giới hạn nguồn và thời gian mở lại đường cũ [17]."
     },
     {
-      "section": "8.6 Các chức năng Zero Trust được tái hiện",
+      "section": "5.7 Chức năng Zero Trust được kiểm chứng và giới hạn",
       "locator": "Đối chiếu chức năng của NIST với ma trận thử nghiệm của repo",
       "sources": [
         "1",
@@ -666,7 +696,7 @@
       "note": ""
     },
     {
-      "section": "9.1 Kết quả lab Portal",
+      "section": "5.6 Kết quả quan sát trên Kali và Windows",
       "locator": "Mã lab và ma trận thử nghiệm",
       "sources": [
         "27"
@@ -675,13 +705,31 @@
       "review_date": "09/12/2026"
     },
     {
-      "section": "9.2 Kết luận và phạm vi kiểm chứng",
+      "section": "5.7 Chức năng Zero Trust được kiểm chứng và giới hạn",
       "locator": "Runbook và ma trận thử nghiệm của repo",
       "sources": [
         "27"
       ],
       "note": "Tách kết quả Portal trên hạ tầng thật khỏi phần mở rộng JIT chỉ thử với Controller mô phỏng.",
-      "review_date": "09/12/2026"
+      "review_date": "09/12/2026",
+      "anchor": "Quyền vào Portal phụ thuộc vào danh tính và Dial Policy. Khi nhóm gỡ quyền, yêu cầu mới của Alice bị chặn dù danh tính vẫn hoạt động. Lab chưa kiểm tra việc ngắt phiên đã mở, MFA hay trạng thái thiết bị."
+    },
+    {
+      "section": "3.3 Quy mô tham chiếu và giới hạn số liệu",
+      "sources": [
+        "28",
+        "17"
+      ],
+      "locator": "Doanh thu SASE quý II/2026 và số mô hình triển khai mẫu năm 2025",
+      "note": "SASE rộng hơn ZTNA. Số mô hình mẫu không biểu thị tỷ lệ áp dụng."
+    },
+    {
+      "section": "2.8 Đối chiếu các giải pháp và lựa chọn OpenZiti",
+      "sources": [
+        "29"
+      ],
+      "locator": "Giấy phép Apache 2.0 của kho mã lõi",
+      "note": "Giấy phép được đọc từ tệp LICENSE của OpenZiti."
     }
   ]
 }

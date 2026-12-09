@@ -268,9 +268,9 @@ def build():
             if reference:
                 p=d.add_paragraph(reference[1] + ' ', style='Report Reference')
                 add_source_link(p, 'Nguồn trực tuyến', reference[2])
-            elif re.match(r'^Bảng (?:[AB]\.)?\d+\.', line):
+            elif re.match(r'^Bảng (?:[A-Z]\.)?\d+\.', line):
                 d.add_paragraph(line, style='Report Table Caption')
-            elif re.match(r'^Hình \d+\.', line):
+            elif re.match(r'^Hình (?:[A-Z]\.)?\d+\.', line):
                 d.add_paragraph(line, style='Caption')
             elif line.startswith('**Từ khóa.**'):
                 p=d.add_paragraph(style='Report Front Text')
