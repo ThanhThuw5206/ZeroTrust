@@ -48,7 +48,7 @@ Kết thúc: Alice bật, Bob tắt, không còn policy `ops-jit-demo-alice`; Po
 
 ### Kiểm tra bản tối ưu local
 
-Đã kiểm tra lại với watcher Alice chạy liên tục bằng `-Watch -Record`. Watcher tự refresh khi nhận `grantId` mới; phép thử HTTP được gắn đúng lượt cấp quyền và dashboard chỉ báo sẵn sàng khi nhận Alice Ops HTTP 200 của lượt đó. Bằng chứng giữ local tại `raw/20261209-jit-optimization/`.
+Đã kiểm tra lại phiên bản tối ưu ghi trong commit `f8f3baa` ngày 09/12/2026 với watcher Alice chạy liên tục bằng `-Watch -Record`. Watcher tự refresh khi nhận `grantId` mới. Phép thử HTTP được gắn đúng lượt cấp quyền và dashboard chờ Alice nhận Ops HTTP 200 của lượt đó. Bằng chứng giữ local tại `raw/20261209-jit-optimization/`.
 
 | Lượt đo | Dashboard nhận HTTP 200 của grant hiện tại sau phản hồi cấp quyền | Thời gian còn lại |
 |---|---:|---:|
@@ -63,6 +63,10 @@ Các kết quả trên là ba lượt đã quan sát, không chứng minh loại
 Kiểm thử cuối đạt **6 test watcher trên Windows + 13 test backend**, gồm IPC không phản hồi bị timeout và watcher tiếp tục phép thử, probe cũ không được gán thành grant mới, deadline không bị kéo dài. Khi triển khai, phát hiện dashboard nền kế thừa SIGINT ignored làm handler SIGTERM cũ không dừng được; handler đã được sửa và kiểm thử thật xác nhận SIGTERM dừng dashboard nền, gỡ grant đang hoạt động rồi khởi động lại inactive. Bằng chứng: `server/sigterm-shutdown.json`, `server/after-sigterm-policy.json`, log/unit test trong bộ kết quả.
 
 Kết thúc lượt tối ưu: Alice bật, Bob tắt, không có policy JIT; bảy container có trước lượt tối ưu giữ nguyên ID và tiếp tục chạy. Không chạy lại phép thử đóng tab của JIT05 trong lượt tối ưu này; worker thu hồi không phụ thuộc HTTP đã được kiểm tra trong bộ test backend.
+
+### Rà soát trước khi hợp nhất
+
+Ngày 10/12/2026, kiểm tra trên Windows đạt 15 test backend và 6 test watcher với Controller và Ziti IPC mô phỏng. Hai phép thử hồi quy kiểm tra mốc HTTP 200 của lượt đang cấp, kể cả khi kết quả đến trễ, lỗi mới, cấp lại hoặc đã đến hạn. Kiểm tra cú pháp JavaScript đạt. Các số đo ở trên thuộc `f8f3baa`. Máy rà soát không kết nối được VM lab để đo lại sau thay đổi hiển thị.
 
 ## Mẫu ghi nhận
 

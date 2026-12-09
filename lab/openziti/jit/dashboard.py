@@ -89,6 +89,7 @@ class Lease:
         self.probes = {}
         self.state = "inactive"
         self.grant_id = None
+        self.ops_confirmed = False
         self.closing = False
         self.deadline = 0
         self.next_retry = 0
@@ -117,6 +118,7 @@ class Lease:
                 self.expire_if_due()
                 raise
             self.deadline = self.clock() + LEASE_SECONDS
+            self.ops_confirmed = False
             self.state = "active"
             self.record("granted", "Controller xác nhận policy Dial của Alice trong 60 giây.")
             return True
@@ -161,10 +163,12 @@ class Lease:
 
     def snapshot(self):
         with self.lock:
+            remaining = max(0, math.ceil(self.deadline - self.clock()))
             return {
                 "token": self.token, "state": self.state, "grantId": self.grant_id,
                 "leaseSeconds": LEASE_SECONDS,
-                "remaining": max(0, math.ceil(self.deadline - self.clock())),
+                "remaining": remaining,
+                "opsConfirmed": self.state == "active" and remaining > 0 and self.ops_confirmed,
                 "events": list(self.events), "probes": list(self.probes.values()),
             }
 
@@ -181,6 +185,10 @@ class Lease:
         if grant_id is not None and (not isinstance(grant_id, str) or not 0 < len(grant_id) <= 128):
             raise ValueError
         with self.lock:
+            if (self.state == "active" and self.clock() < self.deadline
+                    and grant_id == self.grant_id and identity == "Alice"
+                    and service == "ops" and code == 200 and exit_code == 0):
+                self.ops_confirmed = True
             self.probes[(identity, service)] = {
                 "identity": identity, "service": service, "code": code, "exitCode": exit_code,
                 "grantId": grant_id,

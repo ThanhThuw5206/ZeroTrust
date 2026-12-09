@@ -10,7 +10,6 @@ let state = null;
 let polling = false;
 
 const labels = {
-  active: "Controller đã cấp Dial",
   inactive: "Không có policy JIT",
   revoking: "Đang chờ Controller xác nhận thu hồi"
 };
@@ -36,13 +35,11 @@ function list(id, rows, empty) {
 function render(data) {
   token = data.token;
   state = data.state;
-  const opsReady = state === "active" && data.grantId && data.probes.some(x =>
-    x.identity === "Alice" && x.service === "ops" && x.grantId === data.grantId &&
-    x.code === 200 && x.exitCode === 0
-  );
-  const value = state === "active"
-    ? (opsReady ? "Ops sẵn sàng · HTTP 200" : "Đã cấp Dial · Đang chờ Ops sẵn sàng")
-    : labels[state];
+  let value = labels[state];
+  if (state === "active") {
+    if (data.remaining === 0) value = "Đã hết 60 giây · Đang chờ thu hồi";
+    else value = data.opsConfirmed ? "Ops đã phản hồi · HTTP 200" : "Đã cấp Dial · Đang chờ Ops sẵn sàng";
+  }
   if (status.textContent !== value) status.textContent = value;
   document.querySelector("#clock").textContent = state === "inactive"
     ? "—" : `00:${String(data.remaining).padStart(2, "0")}`.replace("00:60", "01:00");

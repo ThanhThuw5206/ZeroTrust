@@ -39,7 +39,7 @@ powershell -ExecutionPolicy Bypass -File .\lab\client\Watch-ZitiJit.ps1 -Identit
 
 Giữ watcher Alice chạy với `-Watch -Record` trước khi bấm cấp quyền. Mỗi lượt cấp quyền mới có `grantId` riêng; watcher kiểm tra Alice là identity duy nhất đang bật rồi yêu cầu Ziti Desktop Edge refresh dịch vụ một lần. Watcher không bật/tắt identity và không đổi quyền của Bob. Mỗi lệnh IPC có timeout 2 giây; nếu refresh thất bại hoặc không phản hồi, phép thử HTTP vẫn tiếp tục và có cảnh báo.
 
-Khi Controller đã cấp Dial, dashboard hiển thị **Đang chờ Ops sẵn sàng**. Chỉ khi nhận HTTP 200 thành công của Alice cho đúng `grantId` hiện tại mới hiển thị **Ops sẵn sàng**; kết quả cũ không được dùng cho lượt cấp lại. Đồng hồ vẫn tính 60 giây từ lúc Controller xác nhận policy, kể cả thời gian chờ cập nhật; HTTP 200 không gia hạn quyền. Nếu không chạy watcher với `-Record`, dashboard không có kết quả mới để xác nhận trạng thái sẵn sàng.
+Khi Controller đã cấp Dial, dashboard hiển thị **Đang chờ Ops sẵn sàng**. Lần đầu nhận HTTP 200 thành công của Alice cho đúng `grantId` trước hạn, dashboard ghi nhận **Ops đã phản hồi · HTTP 200** cho lượt đó. Xem danh sách phép thử để biết kết quả mới nhất. Khi cấp lại, dashboard chờ một HTTP 200 của lượt mới. Đồng hồ tính 60 giây từ lúc Controller xác nhận policy, gồm cả thời gian chờ đồng bộ. Nếu không chạy watcher với `-Record`, dashboard thiếu dữ liệu xác nhận phản hồi từ Windows.
 
 Dashboard tách **trạng thái policy** khỏi **kết quả phép thử HTTP từ Windows**. Tên identity trên phép thử do người thao tác khai báo, nên cần đối chiếu với Desktop Edge. Mã HTTP `0` biểu thị không nhận được phản hồi HTTP. Đối chiếu connectivity và Alice đối chứng trước khi quy lỗi về quyền.
 

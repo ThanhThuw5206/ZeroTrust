@@ -64,6 +64,7 @@ class LeaseTests(unittest.TestCase):
         snapshot = self.lease.snapshot()
         self.assertEqual(snapshot["remaining"], 33)
         self.assertEqual(snapshot["probes"][0].get("grantId"), "p1")
+        self.assertTrue(snapshot["opsConfirmed"])
         self.now += 33
         self.lease.expire_if_due()
         self.assertEqual(self.lease.snapshot()["state"], "inactive")
@@ -75,6 +76,35 @@ class LeaseTests(unittest.TestCase):
         snapshot = self.lease.snapshot()
         self.assertEqual(snapshot.get("grantId"), "p1")
         self.assertEqual(snapshot["probes"][0].get("grantId"), "old-grant")
+        self.assertFalse(snapshot["opsConfirmed"])
+
+    def test_first_success_is_preserved_only_for_the_current_grant(self):
+        self.assertTrue(self.lease.grant())
+        success = {"identity": "Alice", "service": "ops", "code": 200,
+                   "exitCode": 0, "grantId": "p1"}
+        self.lease.observe({**success, "identity": "Bob"})
+        self.lease.observe({**success, "service": "portal"})
+        self.lease.observe({**success, "exitCode": 56})
+        self.assertFalse(self.lease.snapshot()["opsConfirmed"])
+        self.lease.observe(success)
+        self.lease.observe({**success, "grantId": "old-grant"})
+        self.lease.observe({**success, "code": 0, "exitCode": 6})
+        self.assertTrue(self.lease.snapshot()["opsConfirmed"])
+        self.assertEqual(self.lease.snapshot()["probes"][-1]["code"], 0)
+        self.now += 60
+        self.assertFalse(self.lease.snapshot()["opsConfirmed"])
+        self.lease.expire_if_due()
+        self.controller.grant.return_value = "p2"
+        self.assertTrue(self.lease.grant())
+        self.lease.observe(success)
+        self.assertFalse(self.lease.snapshot()["opsConfirmed"])
+
+    def test_probe_received_at_deadline_cannot_confirm_readiness(self):
+        self.assertTrue(self.lease.grant())
+        self.now += 60
+        self.lease.observe({"identity": "Alice", "service": "ops", "code": 200,
+                            "exitCode": 0, "grantId": "p1"})
+        self.assertFalse(self.lease.ops_confirmed)
 
     def test_invalid_probe_grant_id_is_rejected(self):
         with self.assertRaises(ValueError):
