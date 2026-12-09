@@ -66,8 +66,10 @@ class Controller:
             "create", "service-policy", POLICY, "Dial",
             "--identity-roles", f"@{IDENTITY}", "--service-roles", f"@{SERVICE}",
         )
-        if self.policy_id() is None:
+        policy_id = self.policy_id()
+        if policy_id is None:
             raise ControllerError("Controller chưa xác nhận chính sách JIT.")
+        return policy_id
 
     def revoke(self):
         policy_id = self.policy_id()
@@ -86,6 +88,7 @@ class Lease:
         self.events = deque(maxlen=30)
         self.probes = {}
         self.state = "inactive"
+        self.grant_id = None
         self.closing = False
         self.deadline = 0
         self.next_retry = 0
@@ -108,7 +111,7 @@ class Lease:
                 return False
             self.record("approved", "Người vận hành duyệt quyền Ops cho Alice.")
             try:
-                self.controller.grant()
+                self.grant_id = self.controller.grant()
             except ControllerError:
                 self.begin_revoke("Dọn policy sau khi cấp quyền chưa được xác nhận.")
                 self.expire_if_due()
@@ -138,6 +141,7 @@ class Lease:
             self.next_retry = self.clock() + 3
         else:
             self.state = "inactive"
+            self.grant_id = None
             self.deadline = 0
             self.record("revoked", "Controller xác nhận policy JIT đã bị gỡ.")
 
@@ -158,7 +162,8 @@ class Lease:
     def snapshot(self):
         with self.lock:
             return {
-                "token": self.token, "state": self.state, "leaseSeconds": LEASE_SECONDS,
+                "token": self.token, "state": self.state, "grantId": self.grant_id,
+                "leaseSeconds": LEASE_SECONDS,
                 "remaining": max(0, math.ceil(self.deadline - self.clock())),
                 "events": list(self.events), "probes": list(self.probes.values()),
             }
@@ -166,15 +171,19 @@ class Lease:
     def observe(self, data):
         identity, service = data.get("identity"), data.get("service")
         code, exit_code = data.get("code"), data.get("exitCode")
+        grant_id = data.get("grantId")
         if identity not in ("Alice", "Bob") or service not in ("portal", "ops"):
             raise ValueError
         if type(code) is not int or (code != 0 and not 100 <= code <= 599):
             raise ValueError
         if type(exit_code) is not int or not 0 <= exit_code <= 255:
             raise ValueError
+        if grant_id is not None and (not isinstance(grant_id, str) or not 0 < len(grant_id) <= 128):
+            raise ValueError
         with self.lock:
             self.probes[(identity, service)] = {
                 "identity": identity, "service": service, "code": code, "exitCode": exit_code,
+                "grantId": grant_id,
                 "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             }
 
@@ -277,7 +286,7 @@ def main():
             lease = Lease(controller)
             stop = threading.Event()
             worker = threading.Thread(target=lease.tick, args=(stop,), daemon=True)
-            signal.signal(signal.SIGTERM, lambda *_: signal.raise_signal(signal.SIGINT))
+            signal.signal(signal.SIGTERM, signal.default_int_handler)
             with ThreadingHTTPServer(("127.0.0.1", PORT), handler_for(lease)) as server:
                 print(f"Dashboard: http://{HOST}", flush=True)
                 worker.start()
