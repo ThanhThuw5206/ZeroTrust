@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Điều hành truy cập · OpenZiti</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">OPENZITI LAB</p>
+      <h1>Điều hành truy cập</h1>
+      <p class="subtle">Cấp quyền tạm thời để Alice vào Ops Console.</p>
+    </header>
+    <section class="panel lease" aria-labelledby="lease-title">
+      <div>
+        <h2 id="lease-title">Quyền Ops của Alice</h2>
+        <output id="status" role="status">Đang kết nối dashboard</output>
+      </div>
+      <span id="clock" class="clock" aria-label="Thời gian còn lại">—</span>
+      <div class="controls">
+        <button id="grant" disabled>Cấp quyền 60 giây</button>
+        <button id="revoke" class="secondary" disabled>Thu hồi ngay</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <h2>Ma trận quyền dự kiến</h2>
+        <table>
+          <thead><tr><th scope="col">Danh tính</th><th scope="col">Portal</th><th scope="col">Ops Console</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Alice</th><td>Có Dial</td><td id="alice-ops">—</td></tr>
+            <tr><th scope="row">Bob</th><td>Không có Dial</td><td>Không có Dial</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel">
+        <h2>Phép thử từ Windows</h2>
+        <p class="subtle">Danh tính do người thao tác khai báo. Dấu thời gian là lúc dashboard nhận kết quả.</p>
+        <ul id="probes" class="entries"><li>Chưa nhận phép thử.</li></ul>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Nhật ký chính sách</h2>
+      <ol id="events" class="entries"><li>Chưa nhận sự kiện.</li></ol>
+    </section>
+  </main>
+</body>
+</html>

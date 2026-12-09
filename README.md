@@ -65,6 +65,8 @@ bash lab/openziti/scripts/05-collect-evidence.sh
 
 ## Tài liệu vận hành
 
+- [Demo mở rộng: quyền Ops trong 60 giây](docs/JIT_DEMO.md)
+
 - [Kế hoạch và kịch bản demo chi tiết](docs/Zero_Trust_OpenZiti_Project_Plan_and_Demo.md)
 - [Báo cáo đồ án Zero Trust](docs/BAO_CAO_ZERO_TRUST.md) — nội dung nghiên cứu đầy đủ; [bản Word](Bao_cao_do_an_Zero_Trust.docx).
 - [Runbook triển khai](docs/DEPLOYMENT_RUNBOOK.md)
